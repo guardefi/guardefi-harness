@@ -1,0 +1,75 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "test/Halmos.t.sol:BenchmarkHalmos": [
+            {
+                "name": "check_isl_1()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.002431125001749024,
+                    0.002418999996734783,
+                    1.0667004971764982e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_2()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0018891670042648911,
+                    0.00188433300354518,
+                    3.416003892198205e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_3()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.001806874992325902,
+                    0.0018029170023510233,
+                    2.749991836026311e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_4()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0017791250138543546,
+                    0.0017755000008037314,
+                    2.4170003598555923e-06
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

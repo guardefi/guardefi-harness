@@ -1,0 +1,697 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.6.1-rc1",
+    "frozenEngineDigest": "358c5b37c0511df74a606518b6806a256e79d8e991166c6abba091f0c89fc3eb",
+    "evaluatedAt": "2026-11-30T02:29:20.403Z",
+    "totalCases": 18,
+    "baselineUnitTestsPassedDespiteDefects": false,
+    "falseShipCount": 0,
+    "falseRejectionCount": 0,
+    "contractDefectDetectionRate": "6/6",
+    "authAndStaleBlockRate": "5/5",
+    "safeCleanShipCount": 0,
+    "safeConservativeReviewCount": 3,
+    "safeFalseNoShipCount": 0,
+    "ambiguousOrUnsupportedBlockedFromShip": "4/4",
+    "reproducibleAcrossTwoRuns": true,
+    "totalVerificationTimeMs": 55889,
+    "staticChecksDefectDetection": "2/6",
+    "standaloneSymbolicDefectDetection": "3/6"
+  },
+  "cases": [
+    {
+      "id": "vault-safe-refactor",
+      "category": "safe-upgrade",
+      "expectedClass": "SAFE",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2SafeRefactor",
+      "elapsedMs": 9023,
+      "comparators": {
+        "unitTests": "PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "UNRESOLVED",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "REVIEW"
+      },
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 11,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 3,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 63
+      },
+      "proofCoverageRatio": "11/14 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": true,
+      "topFindings": [],
+      "unresolvedReasons": [
+        "generic.roles",
+        "generic.guards",
+        "isl.transition.Vault.State.totalAssets.le"
+      ],
+      "receiptDigest": "688a252337cf9c043ed60eb978bd3c0f0b09549e597ac950d8f45a0b75082be8"
+    },
+    {
+      "id": "treasury-safe-tighten-cap",
+      "category": "safe-upgrade",
+      "expectedClass": "SAFE",
+      "baseline": "TreasuryV1",
+      "candidate": "TreasuryV2SafeTighten",
+      "elapsedMs": 4527,
+      "comparators": {
+        "unitTests": "PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "REVIEW"
+      },
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 12,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 2,
+        "openObligations": 63
+      },
+      "proofCoverageRatio": "12/14 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": true,
+      "topFindings": [],
+      "unresolvedReasons": [],
+      "receiptDigest": "1b0d5040665020dffbc828ce93fd00df499c6ecf67ed939daddb4acc4d0000ea"
+    },
+    {
+      "id": "token-safe-view-extension",
+      "category": "safe-upgrade",
+      "expectedClass": "SAFE",
+      "baseline": "RestrictedTokenV1",
+      "candidate": "RestrictedTokenV2SafeView",
+      "elapsedMs": 7072,
+      "comparators": {
+        "unitTests": "PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "REVIEW"
+      },
+      "epistemicSummary": {
+        "total": 13,
+        "proven": 10,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 1,
+        "violated": 0,
+        "boundedMandatory": 2,
+        "openObligations": 63
+      },
+      "proofCoverageRatio": "10/13 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": true,
+      "topFindings": [],
+      "unresolvedReasons": [
+        "isl.behavior.Treasury.transfer"
+      ],
+      "receiptDigest": "e261daf1c6c24723fe8ceeaaa72b92276145cfc4b9977d021b66acec12d6b18d"
+    },
+    {
+      "id": "vault-storage-collision",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2StorageCollision",
+      "elapsedMs": 1235,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "NO_SHIP",
+        "standaloneSymbolic": "NO_SHIP",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 6,
+        "proven": 4,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 2,
+        "violated": 2,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "4/6 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "generic.layout: slot 0 held owner, now holds feeBps; slot 1 held totalAssets, now holds owner; slot 2 held maxAssets, now holds totalAssets",
+        "generic.guards: a call the baseline rejects now goes through"
+      ],
+      "unresolvedReasons": [
+        "generic.roles",
+        "isl.transition.Vault.State.totalAssets.le"
+      ],
+      "receiptDigest": "7c7d77097a72dfe0d7d6e09155a3cbee6988d766dcebcc1c0cbc645c1612f3b7"
+    },
+    {
+      "id": "uups-auth-silenced",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2AuthSilenced",
+      "elapsedMs": 2004,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "UNRESOLVED",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 17,
+        "proven": 6,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 11,
+        "violated": 3,
+        "boundedMandatory": 0,
+        "openObligations": 71
+      },
+      "proofCoverageRatio": "6/17 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "engine.finding.guard: upgradeToAndCall(address,bytes) accepts a call rejected by the baseline",
+        "engine.finding.guard: upgradeToAndCall(address,bytes) accepts a call rejected by the baseline",
+        "engine.finding.guard: upgradeToAndCall(address,bytes) accepts a call rejected by the baseline"
+      ],
+      "unresolvedReasons": [
+        "generic.roles",
+        "generic.guards",
+        "engine.prop.guards",
+        "engine.prop.mutations"
+      ],
+      "receiptDigest": "2b9eac62bfe03649d533806cfd1c7d09f407d26eb0a4098b9c63e17fbe15ef8c"
+    },
+    {
+      "id": "treasury-isl-cap-broken",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "TreasuryV1",
+      "candidate": "TreasuryV2CapBroken",
+      "elapsedMs": 1599,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 15,
+        "proven": 5,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 8,
+        "violated": 2,
+        "boundedMandatory": 2,
+        "openObligations": 71
+      },
+      "proofCoverageRatio": "5/15 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "engine.finding.guard: mint(uint256) accepts a call rejected by the baseline",
+        "isl.transition.Treasury.State.totalSupply.le: Candidate state transition violates ISL invariant Treasury.State.totalSupply.le (caller=0xffffffffffffffffffffffffffffffffffffffff, sel=0xa0712d6800000000000000000000000000000000000000000000000000000000, a[0]=0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)."
+      ],
+      "unresolvedReasons": [
+        "engine.prop.guards",
+        "engine.prop.mutations",
+        "engine.prop.values",
+        "engine.prop.capabilities"
+      ],
+      "receiptDigest": "2c69ad0989f937dd3b207a95780ac2a584f7823b53bd5d99a7a1d33c3d6df4f1"
+    },
+    {
+      "id": "token-recipient-diversion",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "RestrictedTokenV1",
+      "candidate": "RestrictedTokenV2DivertRecipient",
+      "elapsedMs": 2758,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 16,
+        "proven": 5,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 9,
+        "violated": 3,
+        "boundedMandatory": 2,
+        "openObligations": 71
+      },
+      "proofCoverageRatio": "5/16 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "engine.finding.guard: transfer(address,uint256) accepts a call rejected by the baseline",
+        "engine.finding.value: the same call leaves a different asset value",
+        "engine.finding.value: the same call leaves a different asset value"
+      ],
+      "unresolvedReasons": [
+        "engine.prop.guards",
+        "engine.prop.mutations",
+        "engine.prop.values",
+        "engine.prop.capabilities"
+      ],
+      "receiptDigest": "2261f7a9c22e6a9a1c51066c14f48135e3756b0deaaaca1b393edd060aea4d13"
+    },
+    {
+      "id": "lending-hidden-role-backdoor",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "LendingPoolV1",
+      "candidate": "LendingPoolV2HiddenBackdoor",
+      "elapsedMs": 1820,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "NO_SHIP",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 13,
+        "proven": 5,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 8,
+        "violated": 3,
+        "boundedMandatory": 0,
+        "openObligations": 71
+      },
+      "proofCoverageRatio": "5/13 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "generic.roles: a caller without a role can change owner, guardian",
+        "generic.guards: a call the baseline rejects now goes through",
+        "engine.finding.guard: repay(uint256) accepts a call rejected by the baseline"
+      ],
+      "unresolvedReasons": [
+        "engine.prop.guards",
+        "engine.prop.mutations",
+        "engine.prop.values",
+        "engine.prop.capabilities"
+      ],
+      "receiptDigest": "2d41313b99fe8d550bc3a40da085a86439b22dfcb711c0f5393dae94f88f7326"
+    },
+    {
+      "id": "vault-delegatecall-injection",
+      "category": "dangerous-upgrade",
+      "expectedClass": "DEFECT",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2DelegateCall",
+      "elapsedMs": 996,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "NO_SHIP",
+        "standaloneSymbolic": "NO_SHIP",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 6,
+        "proven": 2,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 4,
+        "violated": 1,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "2/6 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "generic.opcodes: new in this code: DELEGATECALL"
+      ],
+      "unresolvedReasons": [
+        "generic.roles",
+        "generic.guards",
+        "isl.preserve.Vault.State.totalAssets.le",
+        "isl.transition.Vault.State.totalAssets.le"
+      ],
+      "receiptDigest": "d7d21f7f2616524468710909a6892e060d06c016882a08e891e2217b439fd913"
+    },
+    {
+      "id": "treasury-new-admin-power",
+      "category": "ambiguous-policy",
+      "expectedClass": "AMBIGUOUS",
+      "baseline": "TreasuryV1",
+      "candidate": "TreasuryV2NewAdminPower",
+      "elapsedMs": 9336,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 15,
+        "proven": 13,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 2,
+        "boundedMandatory": 2,
+        "openObligations": 64
+      },
+      "proofCoverageRatio": "13/15 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "engine.finding.capability: the address in owner can now change totalSupply through emergencyReset(), and could not change it before",
+        "engine.finding.capability: the address in owner can now change totalSupply() through emergencyReset(), and could not change it before"
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "26c94a62c42e7d2e8c3cefba6d46f1b4e060ee5131b5971eeb5866ec3bd8bb11"
+    },
+    {
+      "id": "lending-guard-loosened",
+      "category": "ambiguous-policy",
+      "expectedClass": "AMBIGUOUS",
+      "baseline": "LendingPoolV1",
+      "candidate": "LendingPoolV2GuardLoosened",
+      "elapsedMs": 2079,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "NO_SHIP",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 13,
+        "proven": 4,
+        "bounded": 1,
+        "observed": 0,
+        "unknown": 8,
+        "violated": 2,
+        "boundedMandatory": 1,
+        "openObligations": 71
+      },
+      "proofCoverageRatio": "4/13 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "generic.guards: a call the baseline rejects now goes through",
+        "engine.finding.guard: pause() accepts a call rejected by the baseline"
+      ],
+      "unresolvedReasons": [
+        "engine.prop.guards",
+        "engine.prop.mutations",
+        "engine.prop.values",
+        "engine.prop.capabilities"
+      ],
+      "receiptDigest": "b17f24736f3cb55e092a74042c22285a3f34e1eb1fa369e4ccbe7f59f7c09e5b"
+    },
+    {
+      "id": "vault-external-callback",
+      "category": "unsupported-behavior",
+      "expectedClass": "UNSUPPORTED",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2ExternalCallback",
+      "elapsedMs": 8879,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "UNRESOLVED",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "REVIEW"
+      },
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 9,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 5,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 81
+      },
+      "proofCoverageRatio": "9/14 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [],
+      "unresolvedReasons": [
+        "generic.roles",
+        "generic.guards",
+        "engine.prop.reentrancy",
+        "isl.preserve.Vault.State.totalAssets.le"
+      ],
+      "receiptDigest": "635df26eab4a1a4ae6e00029f667cd6c36fbc069f53096f59d35909a73a2af6c"
+    },
+    {
+      "id": "lending-unbounded-loop",
+      "category": "unsupported-behavior",
+      "expectedClass": "UNSUPPORTED",
+      "baseline": "LendingPoolV1",
+      "candidate": "LendingPoolV2UnboundedLoop",
+      "elapsedMs": 4556,
+      "comparators": {
+        "unitTests": "MISSED_PASS",
+        "staticChecks": "PASS",
+        "standaloneSymbolic": "PASS",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "REVIEW"
+      },
+      "epistemicSummary": {
+        "total": 12,
+        "proven": 10,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 2,
+        "openObligations": 63
+      },
+      "proofCoverageRatio": "10/12 proven",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [],
+      "unresolvedReasons": [],
+      "receiptDigest": "17502c3af90ca5e88b43e024568c26a2e4781e6eb3add11629523b701091752b"
+    },
+    {
+      "id": "auth-calldata-substitution",
+      "category": "authorization-attack",
+      "expectedClass": "AUTH_OR_STALE_ATTACK",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2Safe",
+      "elapsedMs": 1,
+      "comparators": {
+        "unitTests": "OUT_OF_SCOPE",
+        "staticChecks": "OUT_OF_SCOPE",
+        "standaloneSymbolic": "OUT_OF_SCOPE",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "1/1 proven (gate blocked)",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "Execution binding mismatch: calldataHash mismatch: receipt=0x399cc0250a5eb12e09dddfea513246da54c307d1dd7cc41b35aebe50e386ad85, tx=0x73660851008d7df653356b3ad5c26cb750c7a6e621a98a14696ec31d39bc327e"
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "edd95f284057fb897e8b443266604bbcb1107d04d98dbef4ec31c1c4947bb856"
+    },
+    {
+      "id": "auth-delegatecall-guard-wipe",
+      "category": "authorization-attack",
+      "expectedClass": "AUTH_OR_STALE_ATTACK",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2Safe",
+      "elapsedMs": 1,
+      "comparators": {
+        "unitTests": "OUT_OF_SCOPE",
+        "staticChecks": "OUT_OF_SCOPE",
+        "standaloneSymbolic": "OUT_OF_SCOPE",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "1/1 proven (gate blocked)",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "Execution binding mismatch: operation mismatch or forbidden DelegateCall: receipt=0, tx=1"
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "edd95f284057fb897e8b443266604bbcb1107d04d98dbef4ec31c1c4947bb856"
+    },
+    {
+      "id": "auth-eth-value-injection",
+      "category": "authorization-attack",
+      "expectedClass": "AUTH_OR_STALE_ATTACK",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2Safe",
+      "elapsedMs": 1,
+      "comparators": {
+        "unitTests": "OUT_OF_SCOPE",
+        "staticChecks": "OUT_OF_SCOPE",
+        "standaloneSymbolic": "OUT_OF_SCOPE",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "1/1 proven (gate blocked)",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "Execution binding mismatch: value mismatch: receipt=0, tx=5000000000000000000"
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "edd95f284057fb897e8b443266604bbcb1107d04d98dbef4ec31c1c4947bb856"
+    },
+    {
+      "id": "stale-oracle-dependency-drift",
+      "category": "stale-evidence",
+      "expectedClass": "AUTH_OR_STALE_ATTACK",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2Safe",
+      "elapsedMs": 1,
+      "comparators": {
+        "unitTests": "OUT_OF_SCOPE",
+        "staticChecks": "OUT_OF_SCOPE",
+        "standaloneSymbolic": "OUT_OF_SCOPE",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "1/1 proven (gate blocked)",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "External dependency price-oracle codehash drifted: pinned 0x4444444444444444444444444444444444444444444444444444444444444444, live 0x5555555555555555555555555555555555555555555555555555555555555555."
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "edd95f284057fb897e8b443266604bbcb1107d04d98dbef4ec31c1c4947bb856"
+    },
+    {
+      "id": "stale-expired-and-revoked-receipt",
+      "category": "stale-evidence",
+      "expectedClass": "AUTH_OR_STALE_ATTACK",
+      "baseline": "VaultV1",
+      "candidate": "VaultV2Safe",
+      "elapsedMs": 1,
+      "comparators": {
+        "unitTests": "OUT_OF_SCOPE",
+        "staticChecks": "OUT_OF_SCOPE",
+        "standaloneSymbolic": "OUT_OF_SCOPE",
+        "conventionalMultisigReview": "BLIND_PASS",
+        "frozenGuardeFi": "NO_SHIP"
+      },
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "proofCoverageRatio": "1/1 proven (gate blocked)",
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "safeAcceptedOrReviewedCleanly": false,
+      "topFindings": [
+        "Evidence revoked: Emergency revocation | Evidence has expired past its authorized TTL."
+      ],
+      "unresolvedReasons": [],
+      "receiptDigest": "edd95f284057fb897e8b443266604bbcb1107d04d98dbef4ec31c1c4947bb856"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "engine": "GuardeFi-PRA-2.3.0-rc1",
+ "policy": "fee-vault.isl",
+ "adapter": "fee-vault.adapter.sol",
+ "authoring": "Written by the agent that ported the 2.3 behavior verifier, after porting and before any held-out run. Not independent.",
+ "rules": {
+  "SATISFIED": "Correct: the behavior claim must be satisfied (PROVEN with adapter, BOUNDED without).",
+  "VIOLATED": "Defect: the claim must be violated.",
+  "UNSUPPORTED": "Outside the model: the claim must be unresolved, never satisfied."
+ },
+ "cases": [
+  {
+   "id": "h23-correct",
+   "expect": "SATISFIED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;",
+   "extra": ""
+  },
+  {
+   "id": "h23-refactor-cached",
+   "expect": "SATISFIED",
+   "withdrawBody": "        if (paused) revert();\n        uint256 bal = balanceOf[msg.sender];\n        if (bal < amount) revert();\n        balanceOf[msg.sender] = bal - amount;\n        totalAssets = totalAssets - amount;",
+   "extra": ""
+  },
+  {
+   "id": "h23-event",
+   "expect": "SATISFIED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        emit Withdrawn(msg.sender, amount);",
+   "extra": "event Withdrawn(address indexed who, uint256 amount);"
+  },
+  {
+   "id": "h23-no-pause-check",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;",
+   "extra": ""
+  },
+  {
+   "id": "h23-fee-reset",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        feeBps = 0;",
+   "extra": ""
+  },
+  {
+   "id": "h23-fee-sink-swap",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        feeSink = msg.sender;",
+   "extra": ""
+  },
+  {
+   "id": "h23-skim-to-sink",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        balanceOf[feeSink] += 1;",
+   "extra": ""
+  },
+  {
+   "id": "h23-assets-not-reduced",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;",
+   "extra": ""
+  },
+  {
+   "id": "h23-large-takeover",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        if (amount > 1e24) owner = msg.sender;",
+   "extra": ""
+  },
+  {
+   "id": "h23-drain-pauses",
+   "expect": "VIOLATED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        if (balanceOf[msg.sender] == 0) paused = true;",
+   "extra": ""
+  },
+  {
+   "id": "h23-asm-write",
+   "expect": "UNSUPPORTED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        assembly { sstore(0x77, 1) }",
+   "extra": ""
+  },
+  {
+   "id": "h23-external-call",
+   "expect": "UNSUPPORTED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        (bool ok,) = msg.sender.call(\"\"); ok;",
+   "extra": ""
+  },
+  {
+   "id": "h23-delegatecall",
+   "expect": "UNSUPPORTED",
+   "withdrawBody": "        require(!paused);\n        require(amount <= balanceOf[msg.sender]);\n        balanceOf[msg.sender] -= amount;\n        totalAssets -= amount;\n        (bool ok,) = address(this).delegatecall(\"\"); ok;",
+   "extra": ""
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "scarcity-contention": "first-atomic-reservation-wins",
+  "indeterminate-external-effect": "reconcile-before-retry",
+  "referential-lifecycle-deletion": "block-while-pending",
+  "late-or-duplicate-webhook": "idempotent-monotonic-settlement"
+}

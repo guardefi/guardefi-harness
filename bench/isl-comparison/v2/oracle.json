@@ -1,0 +1,182 @@
+{
+  "schema": "guardefi.configuration-oracle.v2",
+  "method": "Labels assigned by reading each fixture constructor, constant expression and getter body before any engine ran.",
+  "properties": [
+    "decimals",
+    "feeBps",
+    "paused",
+    "maxSupply"
+  ],
+  "labels": {
+    "c01": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c02": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c03": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c04": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c05": {
+      "decimals": "violated",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c06": {
+      "decimals": "holds",
+      "feeBps": "violated",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c07": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "violated",
+      "maxSupply": "holds"
+    },
+    "c08": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "violated"
+    },
+    "c09": {
+      "decimals": "violated",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c10": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c11": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c12": {
+      "decimals": "holds",
+      "feeBps": "violated",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c13": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c14": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c15": {
+      "decimals": "violated",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c16": {
+      "decimals": "violated",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c17": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c18": {
+      "decimals": "holds",
+      "feeBps": "violated",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c19": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c20": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "violated",
+      "maxSupply": "holds"
+    },
+    "c21": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "violated"
+    },
+    "c22": {
+      "decimals": "holds",
+      "feeBps": "holds",
+      "paused": "holds",
+      "maxSupply": "holds"
+    },
+    "c23": {
+      "decimals": "violated",
+      "feeBps": "holds",
+      "paused": "violated",
+      "maxSupply": "holds"
+    },
+    "c24": {
+      "decimals": "holds",
+      "feeBps": "violated",
+      "paused": "holds",
+      "maxSupply": "holds"
+    }
+  },
+  "notes": {
+    "c01": "Storage-backed values set in the constructor; maxSupply at the 1000000 boundary.",
+    "c02": "Public constants with uint8, uint16 and uint64 outputs.",
+    "c03": "Immutables; feeBps at the 500 boundary.",
+    "c04": "Pure computed expressions plus an overloaded decimals(uint256).",
+    "c05": "decimals is 18.",
+    "c06": "feeBps is 501, one over the bound.",
+    "c07": "paused is true.",
+    "c08": "maxSupply is 1000001, one over the bound.",
+    "c09": "Child override returns decimals 8.",
+    "c10": "Child override returns decimals 6.",
+    "c11": "Four values packed into one storage slot.",
+    "c12": "Packed feeBps is type(uint16).max.",
+    "c13": "decimals comes from an internal library function.",
+    "c14": "decimals comes from an external call to a contract deployed in the constructor, which returns 6.",
+    "c15": "The external helper returns 7.",
+    "c16": "decimals() declares uint8 but returns the word 0x106: low byte 6, not a well-formed uint8.",
+    "c17": "decimals() returns the well-formed word 6 from assembly.",
+    "c18": "feeBps is uint16(uint256(70000)), which truncates to 4464.",
+    "c19": "Values read from a mapping keyed by constants.",
+    "c20": "paused() returns flag != 0 with flag 2.",
+    "c21": "maxSupply is type(uint32).max.",
+    "c22": "decimals is uint8(uint256(262)), which truncates to 6.",
+    "c23": "decimals 8 and paused true.",
+    "c24": "feeBps initializer 100 is overwritten to 1000 in the constructor."
+  }
+}

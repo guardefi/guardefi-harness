@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guardefi.org/schemas/proof-bound-clear-signing.v1.schema.json",
+  "title": "Proof-Bound Clear Signing Bundle (guardefi.proof-bound-clear-signing.v1)",
+  "description": "JSON Schema (Draft 2020-12) validating vendor-neutral Proof-Bound Clear Signing bundles under the GuardeFi SafeReleaseGuard v3 reference profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["payload", "integrity"],
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/bundlePayload"
+    },
+    "integrity": {
+      "$ref": "#/$defs/sha256Integrity"
+    },
+    "signature": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/ed25519Signature" }
+      ]
+    }
+  },
+  "$defs": {
+    "evmAddress": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "bytes32Hex": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hexBytes": {
+      "type": "string",
+      "pattern": "^0x(?:[0-9a-fA-F]{2})*$"
+    },
+    "decimalUint": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "sha256Integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "canonicalization", "digest"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "canonicalization": { "const": "sorted-json-v1" },
+        "digest": { "$ref": "#/$defs/sha256Hex" }
+      }
+    },
+    "ed25519Signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "domain", "keyId", "publicKeyFingerprint", "signatureBase64"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "GuardeFi.ProofBoundClearSigning.v1\u0000",
+            "GuardeFi.SolidityCruxLock.v1\u0000"
+          ]
+        },
+        "keyId": { "type": "string", "minLength": 1 },
+        "publicKeyFingerprint": { "$ref": "#/$defs/sha256Hex" },
+        "publicKeyPem": { "type": "string" },
+        "signatureBase64": { "type": "string", "minLength": 16 }
+      }
+    },
+    "safeTransactionEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "chainId", "createdAt", "meta", "transactions"],
+      "not": {
+        "anyOf": [
+          { "required": ["safeTxGas"] },
+          { "required": ["baseGas"] },
+          { "required": ["gasPrice"] },
+          { "required": ["gasToken"] },
+          { "required": ["refundReceiver"] },
+          { "required": ["nonce"] }
+        ]
+      },
+      "properties": {
+        "version": { "const": "1.0" },
+        "chainId": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+        "createdAt": { "type": "integer", "minimum": 0 },
+        "meta": {
+          "type": "object",
+          "required": ["name", "description", "createdFromSafeAddress"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string" },
+            "createdFromSafeAddress": { "$ref": "#/$defs/evmAddress" }
+          }
+        },
+        "transactions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["to", "value", "data", "operation"],
+            "not": {
+              "anyOf": [
+                { "required": ["safeTxGas"] },
+                { "required": ["baseGas"] },
+                { "required": ["gasPrice"] },
+                { "required": ["gasToken"] },
+                { "required": ["refundReceiver"] },
+                { "required": ["nonce"] }
+              ]
+            },
+            "properties": {
+              "to": { "$ref": "#/$defs/evmAddress" },
+              "value": { "$ref": "#/$defs/decimalUint" },
+              "data": { "$ref": "#/$defs/hexBytes" },
+              "operation": {
+                "const": 0,
+                "description": "Strictly CALL (0). DELEGATECALL (1) is prohibited."
+              }
+            }
+          }
+        }
+      }
+    },
+    "releaseApprovalMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safe",
+        "specHash",
+        "callTarget",
+        "proxy",
+        "baseline",
+        "baselineCodehash",
+        "candidate",
+        "candidateCodehash",
+        "value",
+        "calldataHash",
+        "receiptCommitment",
+        "policyHash",
+        "safeNonce",
+        "guardNonce",
+        "expiresAt"
+      ],
+      "properties": {
+        "safe": { "$ref": "#/$defs/evmAddress" },
+        "specHash": { "$ref": "#/$defs/bytes32Hex" },
+        "callTarget": { "$ref": "#/$defs/evmAddress" },
+        "proxy": { "$ref": "#/$defs/evmAddress" },
+        "baseline": { "$ref": "#/$defs/evmAddress" },
+        "baselineCodehash": { "$ref": "#/$defs/bytes32Hex" },
+        "candidate": { "$ref": "#/$defs/evmAddress" },
+        "candidateCodehash": { "$ref": "#/$defs/bytes32Hex" },
+        "value": { "$ref": "#/$defs/decimalUint" },
+        "calldataHash": { "$ref": "#/$defs/bytes32Hex" },
+        "receiptCommitment": { "$ref": "#/$defs/bytes32Hex" },
+        "policyHash": { "$ref": "#/$defs/bytes32Hex" },
+        "safeNonce": { "$ref": "#/$defs/decimalUint" },
+        "guardNonce": { "$ref": "#/$defs/decimalUint" },
+        "expiresAt": { "$ref": "#/$defs/decimalUint" }
+      }
+    },
+    "guardReleaseApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typedData", "domainSeparator", "structHash", "digest"],
+      "properties": {
+        "typedData": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["types", "primaryType", "domain", "message"],
+          "properties": {
+            "types": {
+              "type": "object",
+              "required": ["EIP712Domain", "ReleaseApproval"],
+              "properties": {
+                "EIP712Domain": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "ReleaseApproval": {
+                  "type": "array",
+                  "minItems": 15,
+                  "maxItems": 15
+                }
+              }
+            },
+            "primaryType": { "const": "ReleaseApproval" },
+            "domain": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "version", "chainId", "verifyingContract"],
+              "properties": {
+                "name": { "const": "GuardeFi SafeReleaseGuard" },
+                "version": { "const": "3" },
+                "chainId": {
+                  "oneOf": [
+                    { "type": "integer", "minimum": 1 },
+                    { "type": "string", "pattern": "^[1-9][0-9]*$" }
+                  ]
+                },
+                "verifyingContract": { "$ref": "#/$defs/evmAddress" }
+              }
+            },
+            "message": { "$ref": "#/$defs/releaseApprovalMessage" }
+          }
+        },
+        "domainSeparator": { "$ref": "#/$defs/bytes32Hex" },
+        "structHash": { "$ref": "#/$defs/bytes32Hex" },
+        "digest": { "$ref": "#/$defs/bytes32Hex" }
+      }
+    },
+    "portableObligation": {
+      "type": "object",
+      "required": ["id", "smt2", "smt2Sha256"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string" },
+        "cruxId": { "type": "string" },
+        "expectedSolverStatus": { "type": "string", "enum": ["unsat", "sat"] },
+        "tier": { "type": "string" },
+        "z3Status": { "type": "string" },
+        "cvc5Status": { "type": "string" },
+        "smt2": { "type": "string", "minLength": 1 },
+        "smt2Sha256": { "$ref": "#/$defs/sha256Hex" }
+      }
+    },
+    "cruxLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payload", "integrity"],
+      "properties": {
+        "payload": {
+          "type": "object",
+          "required": [
+            "schema",
+            "contractName",
+            "functionName",
+            "approvedBy",
+            "approvedSource",
+            "approvedSourceSha256",
+            "mutantKillAudit",
+            "portableObligations",
+            "unmodeledDimensions"
+          ],
+          "properties": {
+            "schema": { "const": "guardefi.solidity-crux-lock.v1" },
+            "contractName": { "type": "string", "minLength": 1 },
+            "functionName": { "type": "string", "minLength": 1 },
+            "approvedBy": { "type": "string", "minLength": 1 },
+            "approvedSource": { "type": "string", "minLength": 1 },
+            "approvedSourceSha256": { "$ref": "#/$defs/sha256Hex" },
+            "mutantKillAudit": {
+              "type": "object",
+              "required": ["killRate"],
+              "properties": {
+                "killRate": { "type": "number", "minimum": 1, "maximum": 1 }
+              }
+            },
+            "portableObligations": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/portableObligation" }
+            },
+            "unmodeledDimensions": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "integrity": { "$ref": "#/$defs/sha256Integrity" },
+        "signature": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/ed25519Signature" }
+          ]
+        }
+      }
+    },
+    "ratchetSummary": {
+      "type": "object",
+      "required": ["enforced", "verdict", "head", "checked", "chainLength"],
+      "properties": {
+        "enforced": { "type": "boolean" },
+        "verdict": { "type": "string", "enum": ["PASS", "NOT_SUPPLIED"] },
+        "head": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/sha256Hex" }
+          ]
+        },
+        "checked": { "type": "integer", "minimum": 0 },
+        "chainLength": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0 }
+          ]
+        }
+      }
+    },
+    "erc7730Descriptor": {
+      "type": "object",
+      "required": ["$schema", "context", "metadata", "display"],
+      "properties": {
+        "$schema": { "const": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json" },
+        "context": {
+          "type": "object",
+          "required": ["eip712"]
+        },
+        "metadata": {
+          "type": "object",
+          "required": ["owner", "protocol", "proofBoundSchema", "proofSummary"],
+          "properties": {
+            "owner": { "type": "string", "minLength": 1 },
+            "protocol": { "type": "string", "minLength": 1 },
+            "proofBoundSchema": { "const": "guardefi.proof-bound-clear-signing.v1" },
+            "proofSummary": {
+              "type": "object",
+              "required": [
+                "cruxLockCount",
+                "totalSmtObligations",
+                "ratchetHead",
+                "specHash",
+                "policyHash",
+                "receiptCommitment"
+              ],
+              "properties": {
+                "cruxLockCount": { "type": "integer", "minimum": 1 },
+                "totalSmtObligations": { "type": "integer", "minimum": 1 },
+                "ratchetHead": {
+                  "oneOf": [
+                    { "type": "null" },
+                    { "$ref": "#/$defs/sha256Hex" }
+                  ]
+                },
+                "specHash": { "$ref": "#/$defs/bytes32Hex" },
+                "policyHash": { "$ref": "#/$defs/bytes32Hex" },
+                "receiptCommitment": { "$ref": "#/$defs/bytes32Hex" }
+              }
+            }
+          }
+        },
+        "display": {
+          "type": "object",
+          "required": ["formats"],
+          "properties": {
+            "formats": {
+              "type": "object",
+              "required": [
+                "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "bundlePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "protocol",
+        "upgradeKind",
+        "proxyAdmin",
+        "initCalldata",
+        "safeTransaction",
+        "guardReleaseApproval",
+        "erc7730",
+        "proofs",
+        "signerConsequenceCard"
+      ],
+      "properties": {
+        "schema": { "const": "guardefi.proof-bound-clear-signing.v1" },
+        "protocol": { "type": "string", "minLength": 1 },
+        "upgradeKind": {
+          "type": "string",
+          "enum": ["erc1967-uups", "erc1967-upgradeTo", "transparent-proxy-admin"]
+        },
+        "proxyAdmin": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/evmAddress" }
+          ]
+        },
+        "initCalldata": { "$ref": "#/$defs/hexBytes" },
+        "safeTransaction": { "$ref": "#/$defs/safeTransactionEnvelope" },
+        "guardReleaseApproval": { "$ref": "#/$defs/guardReleaseApproval" },
+        "erc7730": { "$ref": "#/$defs/erc7730Descriptor" },
+        "proofs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["locks", "ratchetSummary", "commitments"],
+          "properties": {
+            "locks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": { "$ref": "#/$defs/cruxLock" }
+            },
+            "ratchetSummary": { "$ref": "#/$defs/ratchetSummary" },
+            "commitments": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["specHash", "policyHash", "receiptCommitment"],
+              "properties": {
+                "specHash": { "$ref": "#/$defs/bytes32Hex" },
+                "policyHash": { "$ref": "#/$defs/bytes32Hex" },
+                "receiptCommitment": { "$ref": "#/$defs/bytes32Hex" }
+              }
+            }
+          }
+        },
+        "signerConsequenceCard": {
+          "type": "object",
+          "required": [
+            "headline",
+            "whatYouAreSigning",
+            "ratifiedMathematicalLaws",
+            "ratchetProofChain",
+            "residualUnmodeledBoundaries"
+          ],
+          "properties": {
+            "headline": { "type": "string", "minLength": 1 },
+            "whatYouAreSigning": { "type": "object" },
+            "ratifiedMathematicalLaws": { "type": "array", "minItems": 1 },
+            "ratchetProofChain": { "$ref": "#/$defs/ratchetSummary" },
+            "residualUnmodeledBoundaries": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "upgradeKind": { "const": "transparent-proxy-admin" } },
+            "required": ["upgradeKind"]
+          },
+          "then": {
+            "properties": { "proxyAdmin": { "$ref": "#/$defs/evmAddress" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "upgradeKind": { "const": "erc1967-upgradeTo" } },
+            "required": ["upgradeKind"]
+          },
+          "then": {
+            "properties": { "initCalldata": { "const": "0x" } }
+          }
+        }
+      ]
+    }
+  }
+}

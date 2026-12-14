@@ -1,0 +1,12 @@
+{
+  "name": "guardefi-bench",
+  "private": true,
+  "description": "Pinned third-party contracts for the upgrade-check benchmark. Not shipped.",
+  "dependencies": {
+    "oz3-contracts": "npm:@openzeppelin/contracts@3.1.0",
+    "oz4-contracts": "npm:@openzeppelin/contracts@4.9.6",
+    "oz4-upgradeable": "npm:@openzeppelin/contracts-upgradeable@4.9.6",
+    "oz5-contracts": "npm:@openzeppelin/contracts@5.1.0",
+    "oz5-upgradeable": "npm:@openzeppelin/contracts-upgradeable@5.1.0"
+  }
+}

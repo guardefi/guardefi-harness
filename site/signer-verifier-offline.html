@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-ancestors 'none'; style-src 'unsafe-inline'; script-src 'wasm-unsafe-eval' 'sha256-y4rzqfvUj6YMBXCOsYKBVQ/AUvMWMW9i+7G2YIsJNpE=' 'sha256-+30aWJlChvuFjYp+7CGtTCMx32e1itNQZ/nP2QJhiDw='">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GuardeFi — Standalone Offline Signer Verifier (NO_SHIP)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12161f;
+      --surface-2: #181d29;
+      --border: #262e40;
+      --text: #e8edf5;
+      --muted: #8f9bb3;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --block: #ef4444;
+      --block-bg: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 24px 20px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .pill-noship {
+      background: var(--block-bg);
+      border: 1px solid var(--block);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .policy-bar {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #fde68a;
+      margin-bottom: 20px;
+    }
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .grid-inputs { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 20px 14px;
+      text-align: center;
+      background: var(--surface-2);
+      transition: border-color 120ms ease;
+      margin-bottom: 12px;
+    }
+    .drop-zone.drag-over { border-color: var(--info); }
+    .file-label {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--info);
+      word-break: break-all;
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 8px 10px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    button {
+      background: #1d4ed8;
+      color: #fff;
+      border: 1px solid #3b82f6;
+      border-radius: 7px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .banner {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .banner p { margin: 6px 0 0; font-size: 0.88rem; }
+    .banner-warn { background: var(--warn-bg); border-color: var(--warn); color: #fde68a; }
+    .banner-block { background: var(--block-bg); border-color: var(--block); color: #fecaca; }
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .dim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dim-head h3 { margin: 0; font-size: 0.86rem; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge-ok { background: var(--ok-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .badge-warn { background: var(--warn-bg); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+    .badge-block { background: var(--block-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    dl.dim-list { margin: 0; font-size: 0.78rem; }
+    dl.dim-list dt { color: var(--muted); margin-top: 6px; }
+    dl.dim-list dd { margin: 2px 0 0; word-break: break-all; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .cc-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .cc-wrap h3 { margin: 0 0 12px; font-size: 1rem; }
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .cc-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .cc-title { margin: 0 0 8px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cc-changed { color: #38bdf8; }
+    .cc-preserved { color: #86efac; }
+    .cc-unverified { color: #fde68a; }
+    .cc-revoked { color: #fca5a5; }
+    ul.cc-list { margin: 0; padding-left: 18px; font-size: 0.81rem; }
+    ul.cc-list li { margin-bottom: 6px; word-break: break-word; }
+    .solver-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+    pre#raw-report {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      overflow-x: auto;
+      max-height: 460px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>GuardeFi Standalone Offline Signer Verifier</h1>
+        <p class="subtitle">Zero-network, air-gapped verifier for <code>guardefi.proof-bound-clear-signing.v1</code></p>
+      </div>
+      <div class="pill-noship">OFFLINE ONLY &bull; PRODUCTION NO_SHIP</div>
+    </header>
+
+    <div class="policy-bar">
+      <strong>Mandatory Signer Rule:</strong> This page makes <strong>0 network requests</strong> and enforces strict resource limits (4 MiB max bundle, depth &le; 32).
+      Never trust keys embedded inside a proof bundle — supply independently established reviewer Ed25519 SPKI public keys below.
+      <strong>Never authorize production signing based solely on offline evidence.</strong> Live on-chain proxy state, Safe nonce, guard nonce, absence of pre-existing Safe modules, and current Proof Lifecycle Registry revocations must be checked separately.
+    </div>
+
+    <div class="grid-inputs">
+      <section class="panel">
+        <h2>1. Untrusted Proof Bundle &amp; Optional Revocation Feed</h2>
+        <div id="bundle-drop" class="drop-zone">
+          <div>Drop <code>guardefi.proof-bound-clear-signing.v1</code> JSON bundle here</div>
+          <div style="margin-top:8px;"><input id="bundle-file" type="file" accept=".json,application/json"></div>
+          <span id="bundle-file-label" class="file-label">No proof bundle loaded.</span>
+        </div>
+        <label class="field-label" for="revocation-file">Optional offline revocation list or Proof Lifecycle Registry JSON snapshot</label>
+        <input id="revocation-file" type="file" accept=".json,application/json">
+        <span id="revocation-file-label" class="file-label">No revocation list loaded (offline revocations unchecked).</span>
+      </section>
+
+      <section class="panel">
+        <h2>2. Independently Established Trust Roots</h2>
+        <label class="field-label" for="reviewer-keys">Trusted Reviewer Ed25519 SPKI Public Key(s) (PEM — one or more)</label>
+        <textarea id="reviewer-keys" placeholder="-----BEGIN PUBLIC KEY-----&#10;...&#10;-----END PUBLIC KEY-----"></textarea>
+
+        <label class="field-label" for="bundle-keys">Optional Bundle Signer Ed25519 Public Key(s) (defaults to Reviewer keys if blank)</label>
+        <textarea id="bundle-keys" style="min-height:60px;" placeholder="Optional separate bundle key PEM"></textarea>
+
+        <label class="field-label" for="expected-digest">Optional Expected SafeReleaseGuard v3 EIP-712 Digest (from hardware wallet / independent Safe UI)</label>
+        <input id="expected-digest" type="text" placeholder="0x...">
+      </section>
+    </div>
+
+    <div class="actions">
+      <button id="verify-btn" type="button">Verify Offline (Zero Network)</button>
+      <button id="export-btn" type="button" class="secondary" disabled>Export Verification Report JSON</button>
+      <button id="copy-btn" type="button" class="secondary" disabled>Copy Report JSON</button>
+    </div>
+
+    <div id="status-banner" class="banner">
+      <strong>Awaiting proof bundle and independent reviewer trust root.</strong>
+      <p class="muted">Zero network requests, zero telemetry, zero remote dependencies.</p>
+    </div>
+
+    <div id="dimensions-grid" class="dim-grid"></div>
+    <div id="consequence-card" class="cc-wrap">
+      <h3>Signer Consequence Card</h3>
+      <p class="muted">Changed, Preserved, Unverified/Unmodeled, and Revoked guarantees will appear here after verification.</p>
+    </div>
+    <div id="solver-status" class="solver-bar">Local Wasm Z3/cvc5 solver status: awaiting verification.</div>
+    <pre id="raw-report">{}</pre>
+  </div>
+
+  <script>/*!
+ * hash-wasm (https://www.npmjs.com/package/hash-wasm)
+ * (c) Dani Biro
+ * @license MIT
+ */
+
+!function(A,I){"object"==typeof exports&&"undefined"!=typeof module?I(exports):"function"==typeof define&&define.amd?define(["exports"],I):I((A="undefined"!=typeof globalThis?globalThis:A||self).hashwasm=A.hashwasm||{})}(this,function(A){"use strict";var I,e={name:"sha3",data:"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BSAAcjoAyIMFIAFBx4MFaiIDIAMtAABBgAFyOgAAQciDBSABEANBAEGAgICAeDYCiIUFCwJAIAJBAnYiA0UNACADQQNxIQVBACEEAkAgAkEQSQ0AIANB/P///wNxIQFBACEDQQAhBANAIANBgIIEaiADQYCCBWooAgA2AgAgA0GEggRqIANBhIIFaigCADYCACADQYiCBGogA0GIggVqKAIANgIAIANBjIIEaiADQYyCBWooAgA2AgAgA0EQaiEDIAEgBEEEaiIERw0ACyAFRQ0BCyAFQQJ0IQEgBEECdCEDA0AgA0GAggRqIANBgIIFaigCADYCACADQQRqIQMgAUF8aiIBDQALCwsGAEGAggULzgYBA39BAEIANwOAhQVBAEIANwP4hAVBAEIANwPwhAVBAEIANwPohAVBAEIANwPghAVBAEIANwPYhAVBAEIANwPQhAVBAEIANwPIhAVBAEIANwPAhAVBAEIANwO4hAVBAEIANwOwhAVBAEIANwOohAVBAEIANwOghAVBAEIANwOYhAVBAEIANwOQhAVBAEIANwOIhAVBAEIANwOAhAVBAEIANwP4gwVBAEIANwPwgwVBAEIANwPogwVBAEIANwPggwVBAEIANwPYgwVBAEIANwPQgwVBAEIANwPIgwVBAEIANwPAgwVBAEIANwO4gwVBAEIANwOwgwVBAEIANwOogwVBAEIANwOggwVBAEIANwOYgwVBAEIANwOQgwVBAEIANwOIgwVBAEIANwOAgwVBAEIANwP4ggVBAEIANwPwggVBAEIANwPoggVBAEIANwPgggVBAEIANwPYggVBAEIANwPQggVBAEIANwPIggVBAEIANwPAggVBAEIANwO4ggVBAEIANwOwggVBAEIANwOoggVBAEIANwOgggVBAEIANwOYggVBAEIANwOQggVBAEIANwOIggVBAEIANwOAggVBAEHADCABQQF0a0EDdjYCjIUFQQBBADYCiIUFIAAQAkHkAEEAKAKMhQUiAEEBdmshAwJAQQAoAoiFBSIBQQBIDQAgACEEAkAgACABRg0AIAFByIMFaiEFQQAhAQNAIAUgAWpBADoAACABQQFqIgEgAEEAKAKIhQUiBGtJDQALCyAEIAQtAMiDBSACcjoAyIMFIABBx4MFaiIBIAEtAABBgAFyOgAAQciDBSAAEANBAEGAgICAeDYCiIUFCwJAIANBAnYiAUUNACABQQNxIQVBACEEAkAgA0EQSQ0AIAFB/P///wNxIQBBACEBQQAhBANAIAFBgIIEaiABQYCCBWooAgA2AgAgAUGEggRqIAFBhIIFaigCADYCACABQYiCBGogAUGIggVqKAIANgIAIAFBjIIEaiABQYyCBWooAgA2AgAgAUEQaiEBIAAgBEEEaiIERw0ACyAFRQ0BCyAFQQJ0IQAgBEECdCEBA0AgAUGAggRqIAFBgIIFaigCADYCACABQQRqIQEgAEF8aiIADQALCwsL2QEBAEGAgAQL0AGQAQAAAAAAAAAAAAAAAAAAAQAAAAAAAACCgAAAAAAAAIqAAAAAAACAAIAAgAAAAICLgAAAAAAAAAEAAIAAAAAAgYAAgAAAAIAJgAAAAAAAgIoAAAAAAAAAiAAAAAAAAAAJgACAAAAAAAoAAIAAAAAAi4AAgAAAAACLAAAAAAAAgImAAAAAAACAA4AAAAAAAIACgAAAAAAAgIAAAAAAAACACoAAAAAAAAAKAACAAAAAgIGAAIAAAACAgIAAAAAAAIABAACAAAAAAAiAAIAAAACA",hash:"961accfe"};function B(A,I,e,B){return new(e||(e=Promise))(function(g,t){function Q(A){try{C(B.next(A))}catch(A){t(A)}}function i(A){try{C(B.throw(A))}catch(A){t(A)}}function C(A){var I;A.done?g(A.value):(I=A.value,I instanceof e?I:new e(function(A){A(I)})).then(Q,i)}C((B=B.apply(A,I||[])).next())})}"function"==typeof SuppressedError&&SuppressedError;class g{constructor(){this.mutex=Promise.resolve()}lock(){let A=()=>{};return this.mutex=this.mutex.then(()=>new Promise(A)),new Promise(I=>{A=I})}dispatch(A){return B(this,void 0,void 0,function*(){const I=yield this.lock();try{return yield Promise.resolve(A())}finally{I()}})}}const t="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:"undefined"!=typeof window?window:global,Q=null!==(I=t.Buffer)&&void 0!==I?I:null,i=t.TextEncoder?new t.TextEncoder:null;function C(A,I){return(15&A)+(A>>6|A>>3&8)<<4|(15&I)+(I>>6|I>>3&8)}const n="a".charCodeAt(0)-10,o="0".charCodeAt(0);function r(A,I,e){let B=0;for(let g=0;g<e;g++){let e=I[g]>>>4;A[B++]=e>9?e+n:e+o,e=15&I[g],A[B++]=e>9?e+n:e+o}return String.fromCharCode.apply(null,A)}const E=null!==Q?A=>{if("string"==typeof A){const I=Q.from(A,"utf8");return new Uint8Array(I.buffer,I.byteOffset,I.length)}if(Q.isBuffer(A))return new Uint8Array(A.buffer,A.byteOffset,A.length);if(ArrayBuffer.isView(A))return new Uint8Array(A.buffer,A.byteOffset,A.byteLength);throw new Error("Invalid data type!")}:A=>{if("string"==typeof A)return i.encode(A);if(ArrayBuffer.isView(A))return new Uint8Array(A.buffer,A.byteOffset,A.byteLength);throw new Error("Invalid data type!")},h="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",a=new Uint8Array(256);for(let A=0;A<64;A++)a[h.charCodeAt(A)]=A;function c(A){const I=function(A){let I=Math.floor(.75*A.length);const e=A.length;return"="===A[e-1]&&(I-=1,"="===A[e-2]&&(I-=1)),I}(A),e=A.length,B=new Uint8Array(I);let g=0;for(let I=0;I<e;I+=4){const e=a[A.charCodeAt(I)],t=a[A.charCodeAt(I+1)],Q=a[A.charCodeAt(I+2)],i=a[A.charCodeAt(I+3)];B[g]=e<<2|t>>4,g+=1,B[g]=(15&t)<<4|Q>>2,g+=1,B[g]=(3&Q)<<6|63&i,g+=1}return B}const D=16384,s=new g,F=new Map;function w(A,I){return B(this,void 0,void 0,function*(){let e=null,g=null,t=!1;if("undefined"==typeof WebAssembly)throw new Error("WebAssembly is not supported in this environment!");const Q=()=>new DataView(e.exports.memory.buffer).getUint32(e.exports.STATE_SIZE,!0),i=s.dispatch(()=>B(this,void 0,void 0,function*(){if(!F.has(A.name)){const I=c(A.data),e=WebAssembly.compile(I.buffer);F.set(A.name,e)}const I=yield F.get(A.name);e=yield WebAssembly.instantiate(I,{})})),n=(A=null)=>{t=!0,e.exports.Hash_Init(A)},o=A=>{if(!t)throw new Error("update() called before init()");(A=>{let I=0;for(;I<A.length;){const B=A.subarray(I,I+D);I+=B.length,g.set(B),e.exports.Hash_Update(B.length)}})(E(A))},h=new Uint8Array(2*I),a=(A,B=null)=>{if(!t)throw new Error("digest() called before init()");return t=!1,e.exports.Hash_Final(B),"binary"===A?g.slice(0,I):r(h,g,I)},w=A=>"string"==typeof A?A.length<4096:A.byteLength<D;let f=w;switch(A.name){case"argon2":case"scrypt":f=()=>!0;break;case"blake2b":case"blake2s":f=(A,I)=>I<=512&&w(A);break;case"blake3":f=(A,I)=>0===I&&w(A);break;case"xxhash64":case"xxhash3":case"xxhash128":case"crc64":f=()=>!1}return yield(()=>B(this,void 0,void 0,function*(){e||(yield i);const A=e.exports.Hash_GetBuffer(),I=e.exports.memory.buffer;g=new Uint8Array(I,A,D)}))(),{getMemory:()=>g,writeMemory:(A,I=0)=>{g.set(A,I)},getExports:()=>e.exports,setMemorySize:A=>{e.exports.Hash_SetMemorySize(A);const I=e.exports.Hash_GetBuffer(),B=e.exports.memory.buffer;g=new Uint8Array(B,I,A)},init:n,update:o,digest:a,save:()=>{if(!t)throw new Error("save() can only be called after init() and before digest()");const I=e.exports.Hash_GetState(),B=Q(),g=e.exports.memory.buffer,i=new Uint8Array(g,I,B),n=new Uint8Array(4+B);return function(A,I){const e=I.length>>1;for(let B=0;B<e;B++){const e=B<<1;A[B]=C(I.charCodeAt(e),I.charCodeAt(e+1))}}(n,A.hash),n.set(i,4),n},load:I=>{if(!(I instanceof Uint8Array))throw new Error("load() expects an Uint8Array generated by save()");const B=e.exports.Hash_GetState(),g=Q(),i=4+g,n=e.exports.memory.buffer;if(I.length!==i)throw new Error(`Bad state length (expected ${i} bytes, got ${I.length})`);if(!function(A,I){if(A.length!==2*I.length)return!1;for(let e=0;e<I.length;e++){const B=e<<1;if(I[e]!==C(A.charCodeAt(B),A.charCodeAt(B+1)))return!1}return!0}(A.hash,I.subarray(0,4)))throw new Error("This state was written by an incompatible hash implementation");const o=I.subarray(4);new Uint8Array(n,B,g).set(o),t=!0},calculate:(A,B=null,t=null)=>{if(!f(A,B))return n(B),o(A),a("hex",t);const Q=E(A);return g.set(Q),e.exports.Hash_Calculate(Q.length,B,t),r(h,g,I)},hashLength:I}})}const f=new g;let U=null;function l(A){return[224,256,384,512].includes(A)?null:new Error("Invalid variant! Valid values: 224, 256, 384, 512")}A.createKeccak=function(A=512){if(l(A))return Promise.reject(l(A));const I=A/8;return w(e,I).then(e=>{e.init(A);const B={init:()=>(e.init(A),B),update:A=>(e.update(A),B),digest:A=>e.digest(A,1),save:()=>e.save(),load:A=>(e.load(A),B),blockSize:200-2*I,digestSize:I};return B})},A.keccak=function(A,I=512){if(l(I))return Promise.reject(l(I));const g=I/8;if(null===U||U.hashLength!==g)return function(A,I,e){return B(this,void 0,void 0,function*(){const B=yield A.lock(),g=yield w(I,e);return B(),g})}(f,e,g).then(e=>(U=e,U.calculate(A,I,1)));try{const e=U.calculate(A,I,1);return Promise.resolve(e)}catch(A){return Promise.reject(A)}}});
+</script>
+  <script>'use strict';
+
+/**
+ * GuardeFi Project Immunity Phase 3 — Standalone Offline Signer Verifier (`site/signer-verifier.js`).
+ *
+ * Zero-network, zero-telemetry verifier for `guardefi.proof-bound-clear-signing.v1` bundles.
+ * Runs identically in a standalone air-gapped HTML file (`site/signer-verifier-offline.html`)
+ * and in Node.js (for deterministic verification tests).
+ *
+ * Security invariants:
+ *  1. Only independently supplied Ed25519 SPKI public keys establish reviewer/bundle trust.
+ *     Keys embedded inside the proof bundle are NEVER trusted.
+ *  2. Strict 5-way separation: Proof Validity, Artifact Identity, Transaction Identity,
+ *     Live-State Validity (always NOT_VERIFIED_OFFLINE), and Authorization (never authorizes
+ *     production signing from offline evidence alone; releaseStatus remains NO_SHIP).
+ *  3. Hard resource limits and prototype-pollution guards against untrusted proof bundles.
+ *  4. Local Z3/cvc5 execution when independently packaged local solver runners are supplied;
+ *     explicitly disclosed as NOT_LOADED when absent (never faked).
+ */
+
+(function initGuardeFiSignerVerifier(root) {
+  const BUNDLE_SCHEMA = 'guardefi.proof-bound-clear-signing.v1';
+  const CRUX_LOCK_SCHEMA = 'guardefi.solidity-crux-lock.v1';
+  const REPORT_SCHEMA = 'guardefi.offline-signer-verification-report.v1';
+
+  const BUNDLE_SIGN_DOMAIN = 'GuardeFi.ProofBoundClearSigning.v1\0';
+  const CRUX_LOCK_SIGN_DOMAIN = 'GuardeFi.SolidityCruxLock.v1\0';
+  const GUARD_EIP712_DOMAIN_NAME = 'GuardeFi SafeReleaseGuard';
+  const GUARD_EIP712_DOMAIN_VERSION = '3';
+  const GUARD_RELEASE_APPROVAL_TYPE_STRING =
+    'ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,' +
+    'bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,' +
+    'bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)';
+
+  const SELECTORS = {
+    upgradeTo: '3659cfe6',
+    upgradeToAndCall: '4f1ef286',
+    upgradeAndCall: '9623609d',
+  };
+
+  const RESOURCE_LIMITS = Object.freeze({
+    maxBundleBytes: 4 * 1024 * 1024,       // 4 MiB hard cap
+    maxRevocationBytes: 2 * 1024 * 1024,   // 2 MiB hard cap
+    maxJsonDepth: 32,
+    maxJsonNodes: 25000,
+    maxLocks: 32,
+    maxObligationsPerLock: 128,
+    maxWitnessesPerLock: 128,
+    maxSmt2Chars: 256 * 1024,
+    solverTimeoutMs: 5000,
+  });
+
+  const ADDRESS_RE = /^0x[0-9a-f]{40}$/i;
+  const BYTES32_RE = /^0x[0-9a-f]{64}$/i;
+  const HEX_BYTES_RE = /^0x(?:[0-9a-f]{2})*$/i;
+  const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function getSubtleCrypto() {
+    if (typeof globalThis !== 'undefined' && globalThis.crypto && globalThis.crypto.subtle) {
+      return globalThis.crypto.subtle;
+    }
+    if (typeof require === 'function') {
+      return require('node:crypto').webcrypto.subtle;
+    }
+    throw new Error('WebCrypto subtle API unavailable.');
+  }
+
+  function utf8Bytes(str) {
+    return new TextEncoder().encode(String(str));
+  }
+
+  function base64ToBytes(b64) {
+    if (typeof Buffer !== 'undefined') {
+      return new Uint8Array(Buffer.from(b64, 'base64'));
+    }
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function hexToBytes(hexStr) {
+    const clean = String(hexStr || '').replace(/^0x/i, '');
+    if (clean.length % 2 !== 0 || (clean.length > 0 && !/^[0-9a-f]+$/i.test(clean))) {
+      throw new Error('Invalid hex byte string.');
+    }
+    const out = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < out.length; i++) {
+      out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+  }
+
+  function bytesToHex(bytes) {
+    let s = '';
+    for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2, '0');
+    return s;
+  }
+
+  function canonicalJson(val) {
+    if (val === null || typeof val !== 'object') return JSON.stringify(val);
+    if (Array.isArray(val)) return '[' + val.map(canonicalJson).join(',') + ']';
+    const keys = Object.keys(val).sort();
+    return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJson(val[k])).join(',') + '}';
+  }
+
+  async function sha256Hex(data) {
+    const subtle = getSubtleCrypto();
+    const bytes = typeof data === 'string' ? utf8Bytes(data) : data;
+    const digest = await subtle.digest('SHA-256', bytes);
+    return bytesToHex(new Uint8Array(digest));
+  }
+
+  async function sha256Canonical(obj) {
+    return sha256Hex(canonicalJson(obj));
+  }
+
+  /**
+   * Parse and bound-check untrusted JSON text against size, depth, node count,
+   * and prototype-pollution attacks before touching the object graph.
+   */
+  function parseUntrustedJson(rawText, { maxBytes = RESOURCE_LIMITS.maxBundleBytes, label = 'input' } = {}) {
+    if (typeof rawText !== 'string') throw new Error(`${label}: expected UTF-8 JSON text.`);
+    const byteLen = utf8Bytes(rawText).byteLength;
+    if (byteLen === 0) throw new Error(`${label}: empty input.`);
+    if (byteLen > maxBytes) {
+      throw new Error(`RESOURCE_LIMIT_EXCEEDED: ${label} is ${byteLen} bytes (max ${maxBytes} bytes).`);
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch (err) {
+      throw new Error(`INVALID_JSON (${label}): ${err.message}`);
+    }
+
+    let nodeCount = 0;
+    const stack = [{ value: parsed, depth: 1 }];
+    while (stack.length > 0) {
+      const { value, depth } = stack.pop();
+      if (depth > RESOURCE_LIMITS.maxJsonDepth) {
+        throw new Error(`RESOURCE_LIMIT_EXCEEDED: ${label} JSON nesting depth exceeds ${RESOURCE_LIMITS.maxJsonDepth}.`);
+      }
+      nodeCount++;
+      if (nodeCount > RESOURCE_LIMITS.maxJsonNodes) {
+        throw new Error(`RESOURCE_LIMIT_EXCEEDED: ${label} JSON node count exceeds ${RESOURCE_LIMITS.maxJsonNodes}.`);
+      }
+      if (value && typeof value === 'object') {
+        if (Array.isArray(value)) {
+          for (let i = 0; i < value.length; i++) stack.push({ value: value[i], depth: depth + 1 });
+        } else {
+          for (const key of Object.keys(value)) {
+            if (FORBIDDEN_KEYS.has(key)) {
+              throw new Error(`UNSAFE_JSON_KEY: forbidden key "${key}" rejected in ${label}.`);
+            }
+            stack.push({ value: value[key], depth: depth + 1 });
+          }
+        }
+      }
+    }
+
+    return { value: parsed, byteLen, nodeCount };
+  }
+
+  function extractPemBlocks(text) {
+    if (!text || typeof text !== 'string') return [];
+    const matches = text.match(/-----BEGIN PUBLIC KEY-----[\s\S]*?-----END PUBLIC KEY-----/g);
+    return matches ? matches.map((m) => m.trim()) : [];
+  }
+
+  function pemToDerBytes(pem) {
+    const b64 = String(pem)
+      .trim()
+      .replace(/^-----BEGIN PUBLIC KEY-----/, '')
+      .replace(/-----END PUBLIC KEY-----$/, '')
+      .replace(/\s+/g, '');
+    if (!b64) throw new Error('Empty SPKI PEM key.');
+    return base64ToBytes(b64);
+  }
+
+  async function importTrustedEd25519Keys(pemTextOrArray) {
+    const pems = Array.isArray(pemTextOrArray)
+      ? pemTextOrArray.flatMap((x) => extractPemBlocks(x))
+      : extractPemBlocks(pemTextOrArray);
+    const subtle = getSubtleCrypto();
+    const keys = [];
+    const seen = new Set();
+    for (const pem of pems) {
+      const der = pemToDerBytes(pem);
+      const fp = await sha256Hex(der);
+      if (seen.has(fp)) continue;
+      seen.add(fp);
+      const cryptoKey = await subtle.importKey('spki', der, 'Ed25519', false, ['verify']);
+      keys.push({ pem, fingerprint: fp, keyId: fp.slice(0, 16), cryptoKey });
+    }
+    return keys;
+  }
+
+  async function verifyEd25519AgainstTrustedKeys(messageStr, signatureBase64, trustedKeys) {
+    if (!signatureBase64 || typeof signatureBase64 !== 'string') {
+      return { verified: false, matchedKey: null, reason: 'MISSING_SIGNATURE' };
+    }
+    if (!trustedKeys || trustedKeys.length === 0) {
+      return { verified: false, matchedKey: null, reason: 'NO_INDEPENDENT_TRUST_ROOT_SUPPLIED' };
+    }
+    const subtle = getSubtleCrypto();
+    let sigBytes;
+    try {
+      sigBytes = base64ToBytes(signatureBase64);
+    } catch {
+      return { verified: false, matchedKey: null, reason: 'MALFORMED_SIGNATURE_BASE64' };
+    }
+    const msgBytes = utf8Bytes(messageStr);
+    for (const tk of trustedKeys) {
+      try {
+        const ok = await subtle.verify('Ed25519', tk.cryptoKey, sigBytes, msgBytes);
+        if (ok) return { verified: true, matchedKey: tk, reason: null };
+      } catch {
+        // continue checking other trusted keys
+      }
+    }
+    return { verified: false, matchedKey: null, reason: 'SIGNATURE_REJECTED_BY_INDEPENDENT_TRUST_ROOTS' };
+  }
+
+  function padAddressWord(address) {
+    if (typeof address !== 'string' || !ADDRESS_RE.test(address)) {
+      throw new Error(`Invalid EVM address: ${address}`);
+    }
+    return address.slice(2).toLowerCase().padStart(64, '0');
+  }
+
+  function padBytes32Word(hash, field) {
+    if (typeof hash !== 'string' || !BYTES32_RE.test(hash)) {
+      throw new Error(`Invalid bytes32 (${field}): ${hash}`);
+    }
+    return hash.slice(2).toLowerCase();
+  }
+
+  function padUintWord(value, field) {
+    if (typeof value !== 'number' && typeof value !== 'string' && typeof value !== 'bigint') {
+      throw new Error(`Invalid uint256 (${field}).`);
+    }
+    if (typeof value === 'string' && !/^\d+$/.test(value)) {
+      throw new Error(`Non-decimal uint256 (${field}): ${value}`);
+    }
+    const n = BigInt(value);
+    if (n < 0n || n >= (1n << 256n)) throw new Error(`Out-of-range uint256 (${field}).`);
+    return n.toString(16).padStart(64, '0');
+  }
+
+  function encodeBytesTail(hexBytes) {
+    if (typeof hexBytes !== 'string' || !HEX_BYTES_RE.test(hexBytes)) {
+      throw new Error('Invalid hex calldata bytes.');
+    }
+    const raw = hexBytes.slice(2).toLowerCase();
+    const byteLength = raw.length / 2;
+    const lenWord = padUintWord(byteLength, 'bytes.length');
+    if (byteLength === 0) return lenWord;
+    const paddedLen = Math.ceil(raw.length / 64) * 64;
+    return lenWord + raw.padEnd(paddedLen, '0');
+  }
+
+  function encodeUpgradeCalldata({ upgradeKind, proxy, candidateAddress, initCalldata = '0x' }) {
+    if (!HEX_BYTES_RE.test(initCalldata)) throw new Error('Initializer calldata must be 0x-prefixed hex bytes.');
+    if (upgradeKind === 'erc1967-upgradeTo') {
+      if (initCalldata !== '0x') throw new Error('upgradeTo(address) does not accept non-empty initCalldata.');
+      return '0x' + SELECTORS.upgradeTo + padAddressWord(candidateAddress);
+    }
+    if (upgradeKind === 'erc1967-uups') {
+      return '0x' + SELECTORS.upgradeToAndCall + padAddressWord(candidateAddress) + padUintWord(64, 'offset') + encodeBytesTail(initCalldata);
+    }
+    if (upgradeKind === 'transparent-proxy-admin') {
+      return '0x' + SELECTORS.upgradeAndCall + padAddressWord(proxy) + padAddressWord(candidateAddress) + padUintWord(96, 'offset') + encodeBytesTail(initCalldata);
+    }
+    throw new Error(`Unsupported upgradeKind: ${upgradeKind}`);
+  }
+
+  async function keccakHex(data, keccakFn) {
+    const raw = typeof data === 'string' ? utf8Bytes(data) : data;
+    const h = await keccakFn(raw, 256);
+    return h.startsWith('0x') ? h.toLowerCase() : '0x' + h.toLowerCase();
+  }
+
+  async function keccakBytesHex(hexStr, keccakFn) {
+    return keccakHex(hexToBytes(hexStr), keccakFn);
+  }
+
+  async function computeGuardReleaseApprovalHashes(msg, domain, keccakFn) {
+    const domainTypeHash = await keccakHex('EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)', keccakFn);
+    const nameHash = await keccakHex(GUARD_EIP712_DOMAIN_NAME, keccakFn);
+    const versionHash = await keccakHex(GUARD_EIP712_DOMAIN_VERSION, keccakFn);
+    const releaseTypeHash = await keccakHex(GUARD_RELEASE_APPROVAL_TYPE_STRING, keccakFn);
+
+    const domainSeparator = await keccakBytesHex(
+      domainTypeHash.slice(2) +
+        nameHash.slice(2) +
+        versionHash.slice(2) +
+        padUintWord(domain.chainId, 'domain.chainId') +
+        padAddressWord(domain.verifyingContract),
+      keccakFn,
+    );
+
+    const structHash = await keccakBytesHex(
+      releaseTypeHash.slice(2) +
+        padAddressWord(msg.safe) +
+        padBytes32Word(msg.specHash, 'specHash') +
+        padAddressWord(msg.callTarget) +
+        padAddressWord(msg.proxy) +
+        padAddressWord(msg.baseline) +
+        padBytes32Word(msg.baselineCodehash, 'baselineCodehash') +
+        padAddressWord(msg.candidate) +
+        padBytes32Word(msg.candidateCodehash, 'candidateCodehash') +
+        padUintWord(msg.value, 'value') +
+        padBytes32Word(msg.calldataHash, 'calldataHash') +
+        padBytes32Word(msg.receiptCommitment, 'receiptCommitment') +
+        padBytes32Word(msg.policyHash, 'policyHash') +
+        padUintWord(msg.safeNonce, 'safeNonce') +
+        padUintWord(msg.guardNonce, 'guardNonce') +
+        padUintWord(msg.expiresAt, 'expiresAt'),
+      keccakFn,
+    );
+
+    const digest = await keccakBytesHex('1901' + domainSeparator.slice(2) + structHash.slice(2), keccakFn);
+    return { domainSeparator, structHash, digest };
+  }
+
+  function normalizeRevocationEntries(revocationDoc) {
+    if (!revocationDoc) return [];
+    const list = [];
+    if (Array.isArray(revocationDoc)) {
+      list.push(...revocationDoc);
+    } else if (Array.isArray(revocationDoc.revocations)) {
+      list.push(...revocationDoc.revocations);
+    } else if (Array.isArray(revocationDoc.entries)) {
+      // Support Proof Lifecycle Registry export directly!
+      for (const e of revocationDoc.entries) {
+        if (e.status === 'REVOKED' || e.status === 'REVOCATION_PROPOSED' || e.status === 'EXPIRED') {
+          list.push({
+            status: e.status,
+            propertyId: e.propertyId || e.entryId,
+            lockDigest: e.verificationEvidence?.lockDigest || null,
+            approvedSourceSha256: e.commitments?.sourceSha256 || null,
+            candidateCodehash: e.commitments?.deployedBytecodeHash || null,
+            reason: e.revocationHistory?.slice(-1)[0]?.reason || e.status,
+            revokedAt: e.revocationHistory?.slice(-1)[0]?.timestamp || e.updatedAt || null,
+          });
+        }
+      }
+    }
+    return list;
+  }
+
+  function matchRevocations(revocations, { locks, candidateCodehash }) {
+    const matched = [];
+    const candLower = String(candidateCodehash || '').toLowerCase();
+    for (const r of revocations) {
+      if (!r || typeof r !== 'object') continue;
+      const rLock = r.lockDigest ? String(r.lockDigest).toLowerCase() : null;
+      const rSrc = r.approvedSourceSha256 ? String(r.approvedSourceSha256).toLowerCase() : null;
+      const rCode = r.candidateCodehash ? String(r.candidateCodehash).toLowerCase() : null;
+      const rProp = r.propertyId ? String(r.propertyId) : null;
+
+      let hit = false;
+      let target = null;
+      if (rCode && rCode === candLower) {
+        hit = true;
+        target = `candidateCodehash:${candLower}`;
+      }
+      for (const l of locks) {
+        const lDigest = String(l?.integrity?.digest || '').toLowerCase();
+        const lSrc = String(l?.payload?.approvedSourceSha256 || '').toLowerCase();
+        const fnLabel = `${l?.payload?.contractName || '?'}.${l?.payload?.functionName || '?'}`;
+        if (rLock && rLock === lDigest) {
+          hit = true;
+          target = `lock:${fnLabel} (${lDigest.slice(0, 12)})`;
+        } else if (rSrc && rSrc === lSrc) {
+          hit = true;
+          target = `source:${fnLabel} (${lSrc.slice(0, 12)})`;
+        } else if (rProp && (l?.payload?.portableObligations || []).some((o) => o.id === rProp)) {
+          hit = true;
+          target = `property:${rProp}`;
+        }
+      }
+      if (hit) {
+        matched.push({
+          status: r.status || 'REVOKED',
+          target,
+          reason: r.reason || 'Revoked in supplied offline revocation feed.',
+          revokedAt: r.revokedAt || null,
+        });
+      }
+    }
+    return matched;
+  }
+
+  async function runWithTimeout(promiseFactory, timeoutMs) {
+    let timer = null;
+    try {
+      return await Promise.race([
+        promiseFactory(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('TIMEOUT')), timeoutMs);
+        }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  /**
+   * Core offline verification engine.
+   * Accepts raw bundle text (or object), optional raw revocation JSON, independently supplied
+   * reviewer & bundle Ed25519 SPKI PEM keys, optional independently obtained EIP-712 digest,
+   * Keccak-256 function, and optional local Z3/cvc5 solver runners (`localSolvers: { z3, cvc5 }`).
+   */
+  async function verifyProofBoundBundleOffline({
+    bundleInput,
+    revocationInput = null,
+    trustedReviewerKeysPem = '',
+    trustedBundleKeysPem = '',
+    expectedEip712Digest = '',
+    keccakFn,
+    localSolvers = null, // Optional { z3?: async (smt2) => 'UNSAT'|'SAT'|'UNKNOWN', cvc5?: async (smt2) => ... }
+    nowEpochSeconds = Math.floor(Date.now() / 1000),
+  }) {
+    if (typeof keccakFn !== 'function') {
+      throw new Error('Missing local Keccak-256 implementation.');
+    }
+
+    // 1. Untrusted input parsing & resource-limit enforcement
+    const bundleParsed = typeof bundleInput === 'string'
+      ? parseUntrustedJson(bundleInput, { maxBytes: RESOURCE_LIMITS.maxBundleBytes, label: 'proof-bundle' })
+      : parseUntrustedJson(JSON.stringify(bundleInput), { maxBytes: RESOURCE_LIMITS.maxBundleBytes, label: 'proof-bundle' });
+    const bundle = bundleParsed.value;
+
+    let revocations = [];
+    if (revocationInput) {
+      const revParsed = typeof revocationInput === 'string'
+        ? parseUntrustedJson(revocationInput, { maxBytes: RESOURCE_LIMITS.maxRevocationBytes, label: 'revocation-list' })
+        : parseUntrustedJson(JSON.stringify(revocationInput), { maxBytes: RESOURCE_LIMITS.maxRevocationBytes, label: 'revocation-list' });
+      revocations = normalizeRevocationEntries(revParsed.value);
+    }
+
+    const trustedReviewerKeys = await importTrustedEd25519Keys(trustedReviewerKeysPem);
+    const trustedBundleKeys = trustedBundleKeysPem
+      ? await importTrustedEd25519Keys(trustedBundleKeysPem)
+      : trustedReviewerKeys;
+
+    const blockingReasons = [];
+    const warnings = [];
+
+    if (!bundle || bundle.payload?.schema !== BUNDLE_SCHEMA || !bundle.integrity?.digest) {
+      throw new Error(`INVALID_SCHEMA: expected ${BUNDLE_SCHEMA} with integrity.digest.`);
+    }
+
+    const p = bundle.payload;
+    const locks = Array.isArray(p.proofs?.locks) ? p.proofs.locks : [];
+    if (locks.length === 0) {
+      blockingReasons.push('NO_CRUX_LOCKS_EMBEDDED');
+    }
+    if (locks.length > RESOURCE_LIMITS.maxLocks) {
+      throw new Error(`RESOURCE_LIMIT_EXCEEDED: bundle contains ${locks.length} locks (max ${RESOURCE_LIMITS.maxLocks}).`);
+    }
+
+    // Outer bundle digest & optional bundle signature
+    const computedBundleDigest = await sha256Canonical(p);
+    const bundleDigestMatches = computedBundleDigest === bundle.integrity.digest;
+    if (!bundleDigestMatches) {
+      blockingReasons.push(`BUNDLE_DIGEST_MISMATCH: expected ${bundle.integrity.digest}, computed ${computedBundleDigest}`);
+    }
+
+    let bundleSignatureStatus = 'UNSIGNED';
+    let bundleSignerFingerprint = null;
+    if (bundle.signature) {
+      if (trustedBundleKeys.length === 0) {
+        bundleSignatureStatus = 'UNVERIFIED_NO_INDEPENDENT_KEY';
+        blockingReasons.push('NO_INDEPENDENT_TRUST_ROOT: paste independently established reviewer/bundle Ed25519 public key(s).');
+      } else {
+        const res = await verifyEd25519AgainstTrustedKeys(
+          `${BUNDLE_SIGN_DOMAIN}${computedBundleDigest}`,
+          bundle.signature.signatureBase64,
+          trustedBundleKeys,
+        );
+        if (res.verified) {
+          bundleSignatureStatus = 'VERIFIED_AGAINST_TRUSTED_ROOT';
+          bundleSignerFingerprint = res.matchedKey.fingerprint;
+        } else {
+          bundleSignatureStatus = 'INVALID';
+          blockingReasons.push(`BUNDLE_SIGNATURE_${res.reason}`);
+        }
+      }
+    } else if (trustedBundleKeysPem && trustedBundleKeys.length > 0) {
+      warnings.push('Bundle envelope is unsigned; relying on per-lock reviewer Ed25519 signatures.');
+    }
+
+    // ==================== Dimension 1: Proof Validity ====================
+    const lockReports = [];
+    const changedGuarantees = [];
+    const preservedGuarantees = [];
+    const unverifiedGuarantees = [];
+
+    const hasLocalZ3 = typeof localSolvers?.z3 === 'function';
+    const hasLocalCvc5 = typeof localSolvers?.cvc5 === 'function';
+    let totalObligations = 0;
+    let obligationsDigestVerified = 0;
+    let obligationsLocalDualSmtProven = 0;
+    let obligationsLocalSolverFailed = 0;
+    let obligationsLocalSolverInconclusive = 0;
+
+    for (let li = 0; li < locks.length; li++) {
+      const lock = locks[li];
+      const lp = lock?.payload || {};
+      const lockErrors = [];
+      const fnLabel = `${lp.contractName || '?'}.${lp.functionName || '?'}`;
+
+      if (lp.schema !== CRUX_LOCK_SCHEMA) {
+        lockErrors.push(`INVALID_LOCK_SCHEMA: ${lp.schema}`);
+      }
+      const computedLockDigest = await sha256Canonical(lp);
+      if (computedLockDigest !== lock?.integrity?.digest) {
+        lockErrors.push(`LOCK_DIGEST_MISMATCH (${fnLabel})`);
+      }
+
+      if (typeof lp.approvedSource === 'string') {
+        const computedSrcSha = await sha256Hex(lp.approvedSource);
+        if (computedSrcSha !== lp.approvedSourceSha256) {
+          lockErrors.push(`APPROVED_SOURCE_SHA256_MISMATCH (${fnLabel})`);
+        }
+      } else {
+        lockErrors.push(`MISSING_APPROVED_SOURCE (${fnLabel})`);
+      }
+
+      // Independent reviewer key check — NEVER trust lock.signature.publicKeyPem!
+      let reviewerSigStatus = 'UNSIGNED';
+      let reviewerKeyFp = null;
+      if (trustedReviewerKeys.length === 0) {
+        reviewerSigStatus = 'UNVERIFIED_NO_INDEPENDENT_KEY';
+        lockErrors.push(`NO_INDEPENDENT_REVIEWER_KEY (${fnLabel})`);
+      } else if (!lock?.signature?.signatureBase64) {
+        reviewerSigStatus = 'MISSING_SIGNATURE';
+        lockErrors.push(`MISSING_REVIEWER_SIGNATURE (${fnLabel})`);
+      } else {
+        const sigCheck = await verifyEd25519AgainstTrustedKeys(
+          `${CRUX_LOCK_SIGN_DOMAIN}${computedLockDigest}`,
+          lock.signature.signatureBase64,
+          trustedReviewerKeys,
+        );
+        if (sigCheck.verified) {
+          reviewerSigStatus = 'VERIFIED_AGAINST_TRUSTED_ROOT';
+          reviewerKeyFp = sigCheck.matchedKey.fingerprint;
+        } else {
+          reviewerSigStatus = 'INVALID';
+          lockErrors.push(`REVIEWER_SIGNATURE_${sigCheck.reason} (${fnLabel})`);
+        }
+      }
+
+      const killRate = lp.mutantKillAudit?.killRate ?? 0;
+      if (killRate < 1) {
+        lockErrors.push(`INSUFFICIENT_MUTANT_KILL_RATE (${fnLabel}: ${killRate})`);
+      }
+
+      const obligations = Array.isArray(lp.portableObligations) ? lp.portableObligations : [];
+      if (obligations.length > RESOURCE_LIMITS.maxObligationsPerLock) {
+        throw new Error(`RESOURCE_LIMIT_EXCEEDED: lock ${fnLabel} has ${obligations.length} obligations (max ${RESOURCE_LIMITS.maxObligationsPerLock}).`);
+      }
+      const witnesses = Array.isArray(lp.pinnedWitnesses) ? lp.pinnedWitnesses : [];
+      if (witnesses.length > RESOURCE_LIMITS.maxWitnessesPerLock) {
+        throw new Error(`RESOURCE_LIMIT_EXCEEDED: lock ${fnLabel} has ${witnesses.length} witnesses (max ${RESOURCE_LIMITS.maxWitnessesPerLock}).`);
+      }
+
+      const obligationResults = [];
+      for (const ob of obligations) {
+        totalObligations++;
+        if (typeof ob.smt2 !== 'string' || ob.smt2.length > RESOURCE_LIMITS.maxSmt2Chars) {
+          lockErrors.push(`INVALID_OR_OVERSIZED_SMT2 (${ob.id || '?'})`);
+          continue;
+        }
+        const computedSmtSha = await sha256Hex(ob.smt2);
+        const digestOk = computedSmtSha === ob.smt2Sha256;
+        if (!digestOk) {
+          lockErrors.push(`SMT2_DIGEST_MISMATCH (${ob.id || '?'})`);
+        } else {
+          obligationsDigestVerified++;
+        }
+
+        let z3Status = hasLocalZ3 ? 'PENDING' : 'NOT_LOADED';
+        let cvc5Status = hasLocalCvc5 ? 'PENDING' : 'NOT_LOADED';
+        let solverVerdict = 'DIGEST_ONLY_LOCAL_SOLVER_NOT_LOADED';
+
+        if (digestOk && (hasLocalZ3 || hasLocalCvc5)) {
+          if (hasLocalZ3) {
+            try {
+              z3Status = String(await runWithTimeout(() => localSolvers.z3(ob.smt2), RESOURCE_LIMITS.solverTimeoutMs)).toUpperCase();
+            } catch (err) {
+              z3Status = err.message === 'TIMEOUT' ? 'TIMEOUT' : 'ERROR';
+            }
+          }
+          if (hasLocalCvc5) {
+            try {
+              cvc5Status = String(await runWithTimeout(() => localSolvers.cvc5(ob.smt2), RESOURCE_LIMITS.solverTimeoutMs)).toUpperCase();
+            } catch (err) {
+              cvc5Status = err.message === 'TIMEOUT' ? 'TIMEOUT' : 'ERROR';
+            }
+          }
+          if (z3Status === 'SAT' || cvc5Status === 'SAT') {
+            solverVerdict = 'VIOLATED_SAT';
+            obligationsLocalSolverFailed++;
+            lockErrors.push(`LOCAL_SOLVER_COUNTEREXAMPLE (${ob.id}: z3=${z3Status}, cvc5=${cvc5Status})`);
+          } else if (hasLocalZ3 && hasLocalCvc5 && z3Status === 'UNSAT' && cvc5Status === 'UNSAT') {
+            solverVerdict = 'LOCAL_WASM_DUAL_SMT_VERIFIED';
+            obligationsLocalDualSmtProven++;
+          } else if ((z3Status === 'UNSAT' && !hasLocalCvc5) || (cvc5Status === 'UNSAT' && !hasLocalZ3)) {
+            solverVerdict = 'LOCAL_SINGLE_SOLVER_UNSAT_SECOND_MISSING';
+            obligationsLocalSolverInconclusive++;
+          } else {
+            // Preserve UNKNOWN / TIMEOUT explicitly — never coerce to PASS!
+            solverVerdict = (z3Status === 'TIMEOUT' || cvc5Status === 'TIMEOUT') ? 'TIMEOUT' : 'UNKNOWN';
+            obligationsLocalSolverInconclusive++;
+            lockErrors.push(`LOCAL_SOLVER_INCONCLUSIVE (${ob.id}: z3=${z3Status}, cvc5=${cvc5Status})`);
+          }
+        }
+        obligationResults.push({
+          id: ob.id,
+          smt2Sha256: ob.smt2Sha256,
+          digestOk,
+          z3Status,
+          cvc5Status,
+          solverVerdict,
+        });
+      }
+
+      // Classify guarantees for the Signer Consequence Card
+      const resolutions = Array.isArray(lp.resolutions) ? lp.resolutions : [];
+      for (const r of resolutions) {
+        const entry = {
+          function: fnLabel,
+          cruxId: r.cruxId,
+          axis: r.axis,
+          choice: r.choice,
+          summary: r.rationale || r.law || `${r.axis}: chose ${r.choice}`,
+        };
+        if (r.choice && r.choice !== 'draft') {
+          changedGuarantees.push(entry);
+        } else {
+          preservedGuarantees.push(entry);
+        }
+      }
+      if (resolutions.length === 0) {
+        for (const ob of obligations) {
+          preservedGuarantees.push({
+            function: fnLabel,
+            cruxId: ob.id,
+            axis: ob.axis || 'smt-obligation',
+            choice: 'ratified',
+            summary: ob.law || ob.id,
+          });
+        }
+      }
+
+      for (const dim of lp.unmodeledDimensions || []) {
+        if (!unverifiedGuarantees.includes(dim)) unverifiedGuarantees.push(dim);
+      }
+
+      for (const e of lockErrors) blockingReasons.push(e);
+
+      lockReports.push({
+        contractName: lp.contractName,
+        functionName: lp.functionName,
+        digest: lock?.integrity?.digest,
+        approvedSourceSha256: lp.approvedSourceSha256,
+        approvedByClaimedUntrusted: lp.approvedBy || null,
+        reviewerSignatureStatus: reviewerSigStatus,
+        reviewerKeyFingerprint: reviewerKeyFp,
+        mutantKillRate: killRate,
+        obligationCount: obligations.length,
+        obligationResults,
+        valid: lockErrors.length === 0,
+        errors: lockErrors,
+      });
+    }
+
+    const matchedRevocations = matchRevocations(revocations, {
+      locks,
+      candidateCodehash: p.guardReleaseApproval?.typedData?.message?.candidateCodehash,
+    });
+    if (matchedRevocations.length > 0) {
+      blockingReasons.push(`REVOKED_PROOF_OR_ARTIFACT: ${matchedRevocations.map((m) => `${m.status} (${m.target})`).join('; ')}`);
+    }
+
+    let smtVerificationMode;
+    if (obligationsLocalSolverFailed > 0) {
+      smtVerificationMode = 'LOCAL_SOLVER_FAILED_COUNTEREXAMPLE';
+    } else if (hasLocalZ3 && hasLocalCvc5 && totalObligations > 0 && obligationsLocalDualSmtProven === totalObligations) {
+      smtVerificationMode = 'LOCAL_WASM_DUAL_SMT_VERIFIED';
+    } else if (hasLocalZ3 || hasLocalCvc5) {
+      smtVerificationMode = 'LOCAL_SOLVER_PARTIAL_OR_INCONCLUSIVE';
+    } else {
+      smtVerificationMode = 'SMT_DIGEST_VERIFIED_LOCAL_SOLVER_NOT_LOADED';
+      warnings.push('No local Z3/cvc5 Wasm solver modules loaded in browser; SMT-LIB 2.6 digests verified, but independent native Z3+cvc5 re-solving is required via CLI before live authorization.');
+    }
+
+    const proofValidityPassed =
+      bundleDigestMatches &&
+      (bundleSignatureStatus === 'VERIFIED_AGAINST_TRUSTED_ROOT' || bundleSignatureStatus === 'UNSIGNED') &&
+      locks.length > 0 &&
+      lockReports.every((l) => l.valid) &&
+      matchedRevocations.length === 0 &&
+      obligationsLocalSolverFailed === 0 &&
+      obligationsLocalSolverInconclusive === 0;
+
+    // ==================== Dimension 2: Artifact Identity ====================
+    const msg = p.guardReleaseApproval?.typedData?.message || {};
+    const dom = p.guardReleaseApproval?.typedData?.domain || {};
+    const artifactErrors = [];
+    if (!ADDRESS_RE.test(msg.baseline || '')) artifactErrors.push('INVALID_BASELINE_ADDRESS');
+    if (!BYTES32_RE.test(msg.baselineCodehash || '')) artifactErrors.push('INVALID_BASELINE_CODEHASH');
+    if (!ADDRESS_RE.test(msg.candidate || '')) artifactErrors.push('INVALID_CANDIDATE_ADDRESS');
+    if (!BYTES32_RE.test(msg.candidateCodehash || '')) artifactErrors.push('INVALID_CANDIDATE_CODEHASH');
+    if (!ADDRESS_RE.test(msg.proxy || '')) artifactErrors.push('INVALID_PROXY_ADDRESS');
+    if (msg.baseline && msg.candidate && msg.baseline.toLowerCase() === msg.candidate.toLowerCase()) {
+      warnings.push('Baseline and candidate addresses are identical (no implementation address change).');
+    }
+    // The wallet signs the bundled typedData object: it must be exactly the canonical ReleaseApproval schema/domain.
+    const td = p.guardReleaseApproval?.typedData || {};
+    const RELEASE_FIELDS = [['safe','address'],['specHash','bytes32'],['callTarget','address'],['proxy','address'],['baseline','address'],
+      ['baselineCodehash','bytes32'],['candidate','address'],['candidateCodehash','bytes32'],['value','uint256'],['calldataHash','bytes32'],
+      ['receiptCommitment','bytes32'],['policyHash','bytes32'],['safeNonce','uint256'],['guardNonce','uint256'],['expiresAt','uint256']];
+    const expectedTypes = {
+      EIP712Domain: [['name','string'],['version','string'],['chainId','uint256'],['verifyingContract','address']].map(([name, type]) => ({ name, type })),
+      ReleaseApproval: RELEASE_FIELDS.map(([name, type]) => ({ name, type })),
+    };
+    const sameKeys = (o, keys) => o && typeof o === 'object' && Object.keys(o).sort().join(',') === [...keys].sort().join(',');
+    if (td.primaryType !== 'ReleaseApproval' ||
+        JSON.stringify(td.types) !== JSON.stringify(expectedTypes) ||
+        !sameKeys(dom, ['name', 'version', 'chainId', 'verifyingContract']) ||
+        dom.name !== GUARD_EIP712_DOMAIN_NAME || String(dom.version) !== GUARD_EIP712_DOMAIN_VERSION ||
+        !sameKeys(msg, RELEASE_FIELDS.map(([name]) => name))) {
+      artifactErrors.push('EIP712_TYPED_DATA_NONCANONICAL');
+    }
+    for (const e of artifactErrors) blockingReasons.push(e);
+
+    // ==================== Dimension 3: Transaction Identity ====================
+    const txErrors = [];
+    const txs = p.safeTransaction?.transactions;
+    if (!Array.isArray(txs) || txs.length !== 1) {
+      txErrors.push('SAFE_TX_COUNT_MUST_BE_ONE');
+    }
+    const tx = Array.isArray(txs) && txs.length === 1 ? txs[0] : {};
+    if (Number(tx.operation) !== 0) {
+      txErrors.push(`FORBIDDEN_SAFE_OPERATION: expected Call (0), got ${tx.operation} (DELEGATECALL banned).`);
+    }
+    for (const forbiddenField of ['safeTxGas', 'baseGas', 'gasPrice', 'gasToken', 'refundReceiver', 'nonce']) {
+      if (forbiddenField in tx || forbiddenField in (p.safeTransaction || {})) {
+        txErrors.push(`UNEXPECTED_SAFE_OVERRIDE_FIELD: ${forbiddenField}`);
+      }
+    }
+
+    let expectedCalldata = null;
+    let computedCalldataHash = null;
+    try {
+      expectedCalldata = encodeUpgradeCalldata({
+        upgradeKind: p.upgradeKind,
+        proxy: msg.proxy,
+        candidateAddress: msg.candidate,
+        initCalldata: p.initCalldata || '0x',
+      });
+      if (String(tx.data || '').toLowerCase() !== expectedCalldata.toLowerCase()) {
+        txErrors.push('SAFE_CALLDATA_MISMATCH: transaction calldata does not match upgradeKind/proxy/candidate/initCalldata.');
+      }
+      computedCalldataHash = await keccakBytesHex(tx.data || '0x', keccakFn);
+      if (computedCalldataHash !== String(msg.calldataHash || '').toLowerCase()) {
+        txErrors.push('CALLDATA_HASH_MISMATCH');
+      }
+    } catch (err) {
+      txErrors.push(`CALLDATA_DECODE_ERROR: ${err.message}`);
+    }
+
+    const expectedCallTarget = (p.upgradeKind === 'transparent-proxy-admin' ? p.proxyAdmin : msg.proxy || '').toLowerCase();
+    if (String(tx.to || '').toLowerCase() !== expectedCallTarget || String(msg.callTarget || '').toLowerCase() !== expectedCallTarget) {
+      txErrors.push('CALL_TARGET_MISMATCH');
+    }
+    if (String(p.safeTransaction?.meta?.createdFromSafeAddress || '').toLowerCase() !== String(msg.safe || '').toLowerCase()) {
+      txErrors.push('SAFE_ADDRESS_MISMATCH');
+    }
+    if (String(p.safeTransaction?.chainId || '') !== String(dom.chainId || '')) {
+      txErrors.push('CHAIN_ID_MISMATCH');
+    }
+    if (String(tx.value ?? '') !== String(msg.value ?? '')) {
+      txErrors.push('VALUE_MISMATCH');
+    }
+
+    // Recompute specHash, policyHash, receiptCommitment independently from embedded proofs
+    let recomputedCommitments = null;
+    try {
+      const lockBindings = locks.map((l) => ({
+        digest: l.integrity.digest,
+        contractName: l.payload.contractName,
+        functionName: l.payload.functionName,
+        approvedSourceSha256: l.payload.approvedSourceSha256,
+        approvedBy: l.payload.approvedBy,
+        mutantKillRate: l.payload.mutantKillAudit?.killRate ?? 0,
+        obligationDigests: (l.payload.portableObligations || []).map((o) => o.smt2Sha256),
+      }));
+      const unmodeled = [...new Set(locks.flatMap((l) => l.payload.unmodeledDimensions || []))].sort();
+      const unmodeledSha = await sha256Canonical(unmodeled);
+      const specHash = await keccakHex('GuardeFi.ProofBoundSpec.v1\0' + canonicalJson({ locks: lockBindings }), keccakFn);
+      const policyHash = await keccakHex(
+        'GuardeFi.ProofBoundPolicy.v1\0' + canonicalJson({ ratchet: p.proofs.ratchetSummary, unmodeledDimensionsSha256: unmodeledSha }),
+        keccakFn,
+      );
+      const receiptCommitment = await keccakHex(
+        'GuardeFi.ProofBoundCommitment.v1\0' + canonicalJson({
+          specHash,
+          policyHash,
+          chainId: String(dom.chainId),
+          safeAddress: String(msg.safe || '').toLowerCase(),
+          proxy: String(msg.proxy || '').toLowerCase(),
+          baselineCodehash: String(msg.baselineCodehash || '').toLowerCase(),
+          candidateCodehash: String(msg.candidateCodehash || '').toLowerCase(),
+          calldataHash: String(computedCalldataHash || '').toLowerCase(),
+        }),
+        keccakFn,
+      );
+      recomputedCommitments = { specHash, policyHash, receiptCommitment };
+      if (
+        specHash !== String(msg.specHash || '').toLowerCase() ||
+        policyHash !== String(msg.policyHash || '').toLowerCase() ||
+        receiptCommitment !== String(msg.receiptCommitment || '').toLowerCase() ||
+        specHash !== String(p.proofs?.commitments?.specHash || '').toLowerCase() ||
+        policyHash !== String(p.proofs?.commitments?.policyHash || '').toLowerCase() ||
+        receiptCommitment !== String(p.proofs?.commitments?.receiptCommitment || '').toLowerCase()
+      ) {
+        txErrors.push('PROOF_COMMITMENT_MISMATCH: EIP-712 specHash/policyHash/receiptCommitment disagrees with recomputed proofs.');
+      }
+    } catch (err) {
+      txErrors.push(`COMMITMENT_RECOMPUTE_ERROR: ${err.message}`);
+    }
+
+    // Recompute SafeReleaseGuard v3 EIP-712 digest
+    let recomputedEip712 = null;
+    try {
+      recomputedEip712 = await computeGuardReleaseApprovalHashes(msg, dom, keccakFn);
+      if (recomputedEip712.digest !== String(p.guardReleaseApproval?.digest || '').toLowerCase()) {
+        txErrors.push('EIP712_DIGEST_MISMATCH: recomputed SafeReleaseGuard v3 digest disagrees with bundle.');
+      }
+      if (expectedEip712Digest && expectedEip712Digest.trim()) {
+        const expClean = expectedEip712Digest.trim().toLowerCase();
+        if (recomputedEip712.digest !== expClean) {
+          txErrors.push(`EXPECTED_EIP712_DIGEST_MISMATCH: hardware/independent digest ${expClean} != computed ${recomputedEip712.digest}`);
+        }
+      }
+    } catch (err) {
+      txErrors.push(`EIP712_COMPUTE_ERROR: ${err.message}`);
+    }
+
+    // Expiration check (against local clock — still note clock is local/offline)
+    const expiresAtNum = Number(msg.expiresAt || 0);
+    if (!expiresAtNum || expiresAtNum <= nowEpochSeconds) {
+      txErrors.push(`APPROVAL_EXPIRED: expiresAt=${msg.expiresAt} <= localClock=${nowEpochSeconds}`);
+    }
+
+    for (const e of txErrors) blockingReasons.push(e);
+    const transactionIdentityPassed = txErrors.length === 0;
+
+    // ==================== Dimension 4: Live-State Validity (NEVER verified offline!) ====================
+    const liveStateValidity = {
+      status: 'NOT_VERIFIED_OFFLINE',
+      verifiedOffline: false,
+      requiredLiveChecksBeforeAnySigning: [
+        `Verify on-chain proxy ${msg.proxy || '?'} current implementation equals baseline ${msg.baseline || '?'} with extcodehash ${msg.baselineCodehash || '?'}.`,
+        `Verify on-chain candidate ${msg.candidate || '?'} deployed extcodehash equals ${msg.candidateCodehash || '?'}.`,
+        `Verify Safe ${msg.safe || '?'} live nonce equals ${msg.safeNonce ?? '?'} and SafeReleaseGuard ${dom.verifyingContract || '?'} guardNonce equals ${msg.guardNonce ?? '?'}.`,
+        `Verify Safe ${msg.safe || '?'} has ZERO pre-existing Safe modules enabled (Gnosis Safe modules bypass IGuard.checkTransaction).`,
+        'Verify no active Proof Lifecycle Registry revocation or runtime ISLX violation exists at the latest finalized block.',
+      ],
+    };
+
+    // ==================== Dimension 5: Authorization (NEVER authorizes production signing offline!) ====================
+    const offlineCryptoVerified = proofValidityPassed && artifactErrors.length === 0 && transactionIdentityPassed;
+    const authorization = {
+      releaseStatus: 'NO_SHIP',
+      canAuthorizeProductionSigning: false,
+      status: offlineCryptoVerified
+        ? 'OFFLINE_EVIDENCE_ONLY_LIVE_STATE_REQUIRED'
+        : 'BLOCK_DO_NOT_SIGN',
+      policyStatement:
+        'NEVER authorize production signing based solely on offline evidence. Offline cryptographic verification confirms mathematical and binding integrity of the bundle only; live chain state, module absence, independent native Z3+cvc5 re-solving, and current registry revocation status must be verified separately. Production releaseStatus remains NO_SHIP.',
+    };
+
+    // ==================== Human-Readable Signer Consequence Card ====================
+    const consequenceCard = {
+      protocol: p.protocol || 'Unknown Protocol',
+      upgradeSummary: {
+        chainId: dom.chainId,
+        safe: msg.safe,
+        guard: dom.verifyingContract,
+        proxy: msg.proxy,
+        callTarget: msg.callTarget,
+        operation: Number(tx.operation) === 0 ? 'CALL (0) — DELEGATECALL banned' : `FORBIDDEN (${tx.operation})`,
+        valueWei: String(msg.value ?? '0'),
+        upgradeKind: p.upgradeKind,
+        baseline: msg.baseline,
+        baselineCodehash: msg.baselineCodehash,
+        candidate: msg.candidate,
+        candidateCodehash: msg.candidateCodehash,
+        safeNonce: String(msg.safeNonce ?? ''),
+        guardNonce: String(msg.guardNonce ?? ''),
+        expiresAt: String(msg.expiresAt ?? ''),
+        recomputedEip712Digest: recomputedEip712?.digest || null,
+      },
+      changedGuarantees: [
+        {
+          category: 'implementation-upgrade',
+          summary: `Upgrades proxy ${msg.proxy || '?'} from baseline ${msg.baseline || '?'} (${String(msg.baselineCodehash || '').slice(0, 14)}…) to candidate ${msg.candidate || '?'} (${String(msg.candidateCodehash || '').slice(0, 14)}…).`,
+        },
+        ...changedGuarantees,
+      ],
+      preservedGuarantees,
+      unverifiedGuarantees: [
+        ...unverifiedGuarantees,
+        'Live on-chain state (current proxy implementation, Safe nonce, guard nonce, absence of pre-existing Safe modules, and live registry revocations) is NOT verified in offline mode.',
+        ...(smtVerificationMode !== 'LOCAL_WASM_DUAL_SMT_VERIFIED'
+          ? ['Browser offline run verified SMT-LIB 2.6 digests without locally loaded Wasm Z3+cvc5 solvers; run native `guardefi safe-clear-sign verify --recheck-smt` independently for live Dual-SMT confirmation.']
+          : []),
+      ],
+      revokedGuarantees: matchedRevocations,
+    };
+
+    const reportPayload = {
+      schema: REPORT_SCHEMA,
+      releaseStatus: 'NO_SHIP',
+      verifiedAtEpochSeconds: nowEpochSeconds,
+      networkRequestsPerformed: 0,
+      offlineMode: true,
+      resourceAudit: {
+        bundleBytes: bundleParsed.byteLen,
+        bundleJsonNodes: bundleParsed.nodeCount,
+        lockCount: locks.length,
+        totalSmtObligations: totalObligations,
+        limitsEnforced: RESOURCE_LIMITS,
+      },
+      trustRoots: {
+        independentReviewerKeyFingerprints: trustedReviewerKeys.map((k) => k.fingerprint),
+        independentBundleKeyFingerprints: trustedBundleKeys.map((k) => k.fingerprint),
+        embeddedKeysTrusted: false,
+      },
+      dimensions: {
+        proofValidity: {
+          status: matchedRevocations.length > 0
+            ? 'REVOKED'
+            : proofValidityPassed
+              ? (smtVerificationMode === 'LOCAL_WASM_DUAL_SMT_VERIFIED' ? 'VERIFIED_WITH_LOCAL_DUAL_SMT' : 'CRYPTO_VERIFIED_SOLVER_RECHECK_PENDING')
+              : 'FAILED',
+          passed: proofValidityPassed,
+          bundleDigestMatches,
+          bundleSignatureStatus,
+          bundleSignerFingerprint,
+          smtVerificationMode,
+          totalObligations,
+          obligationsDigestVerified,
+          obligationsLocalDualSmtProven,
+          ratchetSummary: p.proofs?.ratchetSummary || null,
+          revocationMatchCount: matchedRevocations.length,
+          locks: lockReports,
+        },
+        artifactIdentity: {
+          status: artifactErrors.length === 0 ? 'BOUND_TO_BUNDLE' : 'INVALID',
+          passed: artifactErrors.length === 0,
+          baseline: msg.baseline || null,
+          baselineCodehash: msg.baselineCodehash || null,
+          candidate: msg.candidate || null,
+          candidateCodehash: msg.candidateCodehash || null,
+          proxy: msg.proxy || null,
+          sourceCommitments: lockReports.map((l) => ({
+            contract: l.contractName,
+            function: l.functionName,
+            approvedSourceSha256: l.approvedSourceSha256,
+            lockDigest: l.digest,
+          })),
+          errors: artifactErrors,
+        },
+        transactionIdentity: {
+          status: transactionIdentityPassed ? 'VERIFIED' : 'FAILED',
+          passed: transactionIdentityPassed,
+          chainId: dom.chainId ?? null,
+          safe: msg.safe || null,
+          guard: dom.verifyingContract || null,
+          callTarget: msg.callTarget || null,
+          operation: tx.operation,
+          calldataHash: computedCalldataHash,
+          recomputedCommitments,
+          recomputedEip712,
+          expectedDigestChecked: Boolean(expectedEip712Digest && expectedEip712Digest.trim()),
+          errors: txErrors,
+        },
+        liveStateValidity,
+        authorization,
+      },
+      consequenceCard,
+      blockingReasons,
+      warnings,
+      nativeCliRecheckCommand:
+        'node assurance/guardefi.js safe-clear-sign verify --bundle <bundle.json> --trusted-lock-key <reviewer.pub.pem> --recheck-smt',
+    };
+
+    const reportDigest = await sha256Canonical(reportPayload);
+    return {
+      payload: reportPayload,
+      integrity: {
+        algorithm: 'SHA-256',
+        canonicalization: 'sorted-json-v1',
+        digest: reportDigest,
+      },
+    };
+  }
+
+  // ==================== Browser UI Binding (Strictly Zero-Network, Zero innerHTML XSS) ====================
+
+  function mountBrowserUi() {
+    if (typeof document === 'undefined') return;
+    const dropZone = document.getElementById('bundle-drop');
+    const bundleInputEl = document.getElementById('bundle-file');
+    const revInputEl = document.getElementById('revocation-file');
+    const reviewerKeyEl = document.getElementById('reviewer-keys');
+    const bundleKeyEl = document.getElementById('bundle-keys');
+    const expectedDigestEl = document.getElementById('expected-digest');
+    const verifyBtn = document.getElementById('verify-btn');
+    const exportBtn = document.getElementById('export-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const statusBanner = document.getElementById('status-banner');
+    const fileLabel = document.getElementById('bundle-file-label');
+    const revLabel = document.getElementById('revocation-file-label');
+    const solverStatusEl = document.getElementById('solver-status');
+    const dimensionsEl = document.getElementById('dimensions-grid');
+    const cardEl = document.getElementById('consequence-card');
+    const rawReportEl = document.getElementById('raw-report');
+
+    let bundleText = null;
+    let revocationText = null;
+    let latestReport = null;
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function mk(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function loadFile(file, maxBytes, onText, labelEl) {
+      if (!file) return;
+      if (file.size > maxBytes) {
+        labelEl.textContent = `Rejected: ${file.name} is ${file.size} bytes (max ${maxBytes} bytes).`;
+        return;
+      }
+      file.text().then((txt) => {
+        onText(txt);
+        labelEl.textContent = `Loaded ${file.name} (${file.size.toLocaleString()} bytes)`;
+      }).catch((err) => {
+        labelEl.textContent = `Read error: ${err.message}`;
+      });
+    }
+
+    if (dropZone) {
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const file = e.dataTransfer?.files?.[0];
+        loadFile(file, RESOURCE_LIMITS.maxBundleBytes, (t) => { bundleText = t; }, fileLabel);
+      });
+    }
+    if (bundleInputEl) {
+      bundleInputEl.addEventListener('change', () => {
+        loadFile(bundleInputEl.files?.[0], RESOURCE_LIMITS.maxBundleBytes, (t) => { bundleText = t; }, fileLabel);
+      });
+    }
+    if (revInputEl) {
+      revInputEl.addEventListener('change', () => {
+        loadFile(revInputEl.files?.[0], RESOURCE_LIMITS.maxRevocationBytes, (t) => { revocationText = t; }, revLabel);
+      });
+    }
+
+    function renderDimensionCard(title, badgeText, badgeKind, rows) {
+      const box = mk('div', 'dim-card');
+      const head = mk('div', 'dim-head');
+      head.appendChild(mk('h3', '', title));
+      head.appendChild(mk('span', `badge badge-${badgeKind}`, badgeText));
+      box.appendChild(head);
+      const dl = mk('dl', 'dim-list');
+      for (const [k, v] of rows) {
+        dl.appendChild(mk('dt', '', k));
+        dl.appendChild(mk('dd', 'mono', v));
+      }
+      box.appendChild(dl);
+      return box;
+    }
+
+    function renderListBox(title, badgeCls, items, formatter) {
+      const sec = mk('div', 'cc-col');
+      sec.appendChild(mk('h4', `cc-title ${badgeCls}`, `${title} (${items.length})`));
+      if (items.length === 0) {
+        sec.appendChild(mk('p', 'muted', 'None.'));
+      } else {
+        const ul = mk('ul', 'cc-list');
+        for (const item of items) ul.appendChild(mk('li', '', formatter(item)));
+        sec.appendChild(ul);
+      }
+      return sec;
+    }
+
+    function renderReport(report) {
+      latestReport = report;
+      const p = report.payload;
+      const d = p.dimensions;
+
+      clearEl(statusBanner);
+      const isCryptoOk = d.authorization.status === 'OFFLINE_EVIDENCE_ONLY_LIVE_STATE_REQUIRED';
+      statusBanner.className = isCryptoOk ? 'banner banner-warn' : 'banner banner-block';
+      statusBanner.appendChild(mk('strong', '', isCryptoOk
+        ? 'OFFLINE CRYPTO VERIFIED — DO NOT SIGN YET (LIVE STATE & NO_SHIP POLICY APPLY)'
+        : 'BLOCK — DO NOT SIGN THIS TRANSACTION'));
+      statusBanner.appendChild(mk('p', '', isCryptoOk
+        ? d.authorization.policyStatement
+        : 'Blocking reasons: ' + p.blockingReasons.join(' | ')));
+
+      clearEl(dimensionsEl);
+      dimensionsEl.appendChild(renderDimensionCard(
+        '1. Proof Validity',
+        d.proofValidity.status,
+        d.proofValidity.passed ? 'ok' : 'block',
+        [
+          ['Bundle Digest', d.proofValidity.bundleDigestMatches ? 'MATCH' : 'MISMATCH'],
+          ['Bundle Sig', d.proofValidity.bundleSignatureStatus],
+          ['SMT Mode', d.proofValidity.smtVerificationMode],
+          ['Obligations', `${d.proofValidity.obligationsDigestVerified}/${d.proofValidity.totalObligations} digests verified`],
+          ['Revocations', String(d.proofValidity.revocationMatchCount)],
+        ],
+      ));
+      dimensionsEl.appendChild(renderDimensionCard(
+        '2. Artifact Identity',
+        d.artifactIdentity.status,
+        d.artifactIdentity.passed ? 'ok' : 'block',
+        [
+          ['Proxy', d.artifactIdentity.proxy || '—'],
+          ['Baseline', `${d.artifactIdentity.baseline || '—'} (${String(d.artifactIdentity.baselineCodehash || '').slice(0, 14)}…)`],
+          ['Candidate', `${d.artifactIdentity.candidate || '—'} (${String(d.artifactIdentity.candidateCodehash || '').slice(0, 14)}…)`],
+          ['Source Locks', `${d.artifactIdentity.sourceCommitments.length} bound`],
+        ],
+      ));
+      dimensionsEl.appendChild(renderDimensionCard(
+        '3. Transaction Identity',
+        d.transactionIdentity.status,
+        d.transactionIdentity.passed ? 'ok' : 'block',
+        [
+          ['Chain / Safe', `${d.transactionIdentity.chainId ?? '?'} / ${d.transactionIdentity.safe || '—'}`],
+          ['Operation', Number(d.transactionIdentity.operation) === 0 ? 'CALL (0)' : `FORBIDDEN (${d.transactionIdentity.operation})`],
+          ['Calldata Hash', d.transactionIdentity.calldataHash || '—'],
+          ['EIP-712 Digest', d.transactionIdentity.recomputedEip712?.digest || '—'],
+          ['Expected Match', d.transactionIdentity.expectedDigestChecked ? (d.transactionIdentity.passed ? 'MATCH' : 'CHECK ERRORS') : 'Not supplied'],
+        ],
+      ));
+      dimensionsEl.appendChild(renderDimensionCard(
+        '4. Live-State Validity',
+        d.liveStateValidity.status,
+        'warn',
+        [
+          ['Verified Offline', 'NO — zero network requests in offline mode'],
+          ['Required Checks', `${d.liveStateValidity.requiredLiveChecksBeforeAnySigning.length} live RPC checks mandatory`],
+        ],
+      ));
+      dimensionsEl.appendChild(renderDimensionCard(
+        '5. Authorization',
+        d.authorization.releaseStatus,
+        'block',
+        [
+          ['Production Signing', 'FORBIDDEN FROM OFFLINE EVIDENCE ALONE'],
+          ['Release Status', d.authorization.releaseStatus],
+          ['Verdict', d.authorization.status],
+        ],
+      ));
+
+      clearEl(cardEl);
+      const cc = p.consequenceCard;
+      cardEl.appendChild(mk('h3', '', `Signer Consequence Card — ${cc.protocol}`));
+      const grid = mk('div', 'cc-grid');
+      grid.appendChild(renderListBox('Changed Guarantees', 'cc-changed', cc.changedGuarantees, (x) => x.summary || JSON.stringify(x)));
+      grid.appendChild(renderListBox('Preserved Guarantees', 'cc-preserved', cc.preservedGuarantees, (x) => `[${x.function}] ${x.summary}`));
+      grid.appendChild(renderListBox('Unverified / Unmodeled', 'cc-unverified', cc.unverifiedGuarantees, (x) => String(x)));
+      grid.appendChild(renderListBox('Revoked Guarantees', 'cc-revoked', cc.revokedGuarantees, (x) => `[${x.status}] ${x.target}: ${x.reason}`));
+      cardEl.appendChild(grid);
+
+      if (solverStatusEl) {
+        solverStatusEl.textContent =
+          `Local Wasm Z3/cvc5: ${d.proofValidity.smtVerificationMode} | Native CLI check: ${p.nativeCliRecheckCommand}`;
+      }
+
+      rawReportEl.textContent = JSON.stringify(report, null, 2);
+      exportBtn.disabled = false;
+      copyBtn.disabled = false;
+    }
+
+    verifyBtn.addEventListener('click', async () => {
+      if (!bundleText) {
+        statusBanner.className = 'banner banner-block';
+        statusBanner.textContent = 'Drop or select a guardefi.proof-bound-clear-signing.v1 JSON bundle first.';
+        return;
+      }
+      try {
+        const keccakFn = typeof globalThis.hashwasm?.keccak === 'function' ? globalThis.hashwasm.keccak : null;
+        const localSolvers = globalThis.GUARDEFI_LOCAL_WASM_SOLVERS || null;
+        const report = await verifyProofBoundBundleOffline({
+          bundleInput: bundleText,
+          revocationInput: revocationText,
+          trustedReviewerKeysPem: reviewerKeyEl.value,
+          trustedBundleKeysPem: bundleKeyEl.value,
+          expectedEip712Digest: expectedDigestEl.value,
+          keccakFn,
+          localSolvers,
+        });
+        renderReport(report);
+      } catch (err) {
+        clearEl(statusBanner);
+        statusBanner.className = 'banner banner-block';
+        statusBanner.appendChild(mk('strong', '', 'VERIFICATION ERROR — DO NOT SIGN'));
+        statusBanner.appendChild(mk('p', '', err.message));
+        rawReportEl.textContent = '';
+        exportBtn.disabled = true;
+        copyBtn.disabled = true;
+      }
+    });
+
+    exportBtn.addEventListener('click', () => {
+      if (!latestReport) return;
+      const blob = new Blob([JSON.stringify(latestReport, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `guardefi-signer-report-${latestReport.integrity.digest.slice(0, 12)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!latestReport) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(latestReport, null, 2));
+        copyBtn.textContent = 'Copied Report JSON';
+        setTimeout(() => { copyBtn.textContent = 'Copy Report JSON'; }, 1500);
+      } catch {
+        copyBtn.textContent = 'Select JSON below to copy';
+      }
+    });
+  }
+
+  const exported = {
+    BUNDLE_SCHEMA,
+    CRUX_LOCK_SCHEMA,
+    REPORT_SCHEMA,
+    RESOURCE_LIMITS,
+    parseUntrustedJson,
+    verifyProofBoundBundleOffline,
+    mountBrowserUi,
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = exported;
+  } else {
+    root.GuardeFiSignerVerifier = exported;
+    if (typeof document !== 'undefined') {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBrowserUi);
+      else mountBrowserUi();
+    }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+</body>
+</html>

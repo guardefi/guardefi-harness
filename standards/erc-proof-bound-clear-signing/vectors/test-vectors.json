@@ -1,0 +1,2152 @@
+{
+  "schema": "erc-proof-bound-clear-signing.test-vectors.v1",
+  "releaseStatus": "NO_SHIP",
+  "notice": "Deterministic ERC test vectors using a fixed test-only Ed25519 keypair. NEVER use test keys in production.",
+  "constants": {
+    "guardDomainTypehash": "0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f",
+    "guardReleaseApprovalTypehash": "0x924735c33aced70e6a5f52982cf5fa6282c36c7ff3aedecf8409e1b722fe7ad1"
+  },
+  "testTrustRoot": {
+    "description": "Deterministic RFC 8410 test-only Ed25519 reviewer public key (not a production trust root).",
+    "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n"
+  },
+  "vectors": [
+    {
+      "id": "valid-uups-upgrade",
+      "kind": "positive",
+      "description": "Valid ERC-1967 UUPS upgradeToAndCall (selector 0x4f1ef286, operation=0) on Ethereum Mainnet (chainId 1).",
+      "nowEpochSeconds": 1800000000,
+      "expectedVerdict": "OFFLINE_EVIDENCE_ONLY_LIVE_STATE_REQUIRED",
+      "expectedHashes": {
+        "lockDigest": "15ee5e7059fe8c588d97e1c29cfd43a7b418d5b34b9e61cc7831e016f9055ac6",
+        "calldata": "0x4f1ef286000000000000000000000000555555555555555555555555555555555555555500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+        "calldataHash": "0x139745c939d8959db1397f41a9f45c76bbfb2e5b9206df127a1d2762dffbf0b4",
+        "unmodeledDimensionsSha256": "018cf1fe95da9ab983374267a565892d7bda9ccbd292a8a0587b0168ad653b81",
+        "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+        "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+        "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74",
+        "domainSeparator": "0x2d1f7289fc3f0096098de1ba88ed71a5ee24defd473a1c5d6f687e6712229cfd",
+        "structHash": "0xaaed7d6a74ea8d6ae169f6390796e87eb82964e3d2f785c9cbca299a263636a7",
+        "eip712Digest": "0x7bd83d6dfbc4e56b6253e45fa9082302977be8c06d3bed7427e1a086c6c88c1e",
+        "bundleDigest": "dc02f8b34e3a43411bcfabf3517640b2a3bef130537b35e5c1f8710e87169b47"
+      },
+      "bundle": {
+        "payload": {
+          "schema": "guardefi.proof-bound-clear-signing.v1",
+          "protocol": "Vault",
+          "upgradeKind": "erc1967-uups",
+          "proxyAdmin": null,
+          "initCalldata": "0x",
+          "safeTransaction": {
+            "version": "1.0",
+            "chainId": "1",
+            "createdAt": 1797120000000,
+            "meta": {
+              "name": "Proof-Bound Upgrade: Vault",
+              "description": "Verified against 1 portable proof lockfile.",
+              "createdFromSafeAddress": "0x1111111111111111111111111111111111111111"
+            },
+            "transactions": [
+              {
+                "to": "0x3333333333333333333333333333333333333333",
+                "value": "0",
+                "data": "0x4f1ef286000000000000000000000000555555555555555555555555555555555555555500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+                "operation": 0
+              }
+            ]
+          },
+          "guardReleaseApproval": {
+            "typedData": {
+              "types": {
+                "EIP712Domain": [
+                  {
+                    "name": "name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string"
+                  },
+                  {
+                    "name": "chainId",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "verifyingContract",
+                    "type": "address"
+                  }
+                ],
+                "ReleaseApproval": [
+                  {
+                    "name": "safe",
+                    "type": "address"
+                  },
+                  {
+                    "name": "specHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "callTarget",
+                    "type": "address"
+                  },
+                  {
+                    "name": "proxy",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baseline",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baselineCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "candidate",
+                    "type": "address"
+                  },
+                  {
+                    "name": "candidateCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "calldataHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "receiptCommitment",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "policyHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "safeNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "guardNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "expiresAt",
+                    "type": "uint256"
+                  }
+                ]
+              },
+              "primaryType": "ReleaseApproval",
+              "domain": {
+                "name": "GuardeFi SafeReleaseGuard",
+                "version": "3",
+                "chainId": 1,
+                "verifyingContract": "0x2222222222222222222222222222222222222222"
+              },
+              "message": {
+                "safe": "0x1111111111111111111111111111111111111111",
+                "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+                "callTarget": "0x3333333333333333333333333333333333333333",
+                "proxy": "0x3333333333333333333333333333333333333333",
+                "baseline": "0x4444444444444444444444444444444444444444",
+                "baselineCodehash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "candidate": "0x5555555555555555555555555555555555555555",
+                "candidateCodehash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "value": "0",
+                "calldataHash": "0x139745c939d8959db1397f41a9f45c76bbfb2e5b9206df127a1d2762dffbf0b4",
+                "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74",
+                "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+                "safeNonce": "42",
+                "guardNonce": "7",
+                "expiresAt": "1900000000"
+              }
+            },
+            "domainSeparator": "0x2d1f7289fc3f0096098de1ba88ed71a5ee24defd473a1c5d6f687e6712229cfd",
+            "structHash": "0xaaed7d6a74ea8d6ae169f6390796e87eb82964e3d2f785c9cbca299a263636a7",
+            "digest": "0x7bd83d6dfbc4e56b6253e45fa9082302977be8c06d3bed7427e1a086c6c88c1e"
+          },
+          "erc7730": {
+            "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json",
+            "context": {
+              "$id": "Proof-Bound SafeReleaseGuard v3 (Vault)",
+              "eip712": {
+                "domain": {
+                  "name": "GuardeFi SafeReleaseGuard",
+                  "version": "3",
+                  "chainId": 1,
+                  "verifyingContract": "0x2222222222222222222222222222222222222222"
+                },
+                "schemas": [
+                  {
+                    "primaryType": "ReleaseApproval",
+                    "types": {
+                      "EIP712Domain": [
+                        {
+                          "name": "name",
+                          "type": "string"
+                        },
+                        {
+                          "name": "version",
+                          "type": "string"
+                        },
+                        {
+                          "name": "chainId",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "verifyingContract",
+                          "type": "address"
+                        }
+                      ],
+                      "ReleaseApproval": [
+                        {
+                          "name": "safe",
+                          "type": "address"
+                        },
+                        {
+                          "name": "specHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "callTarget",
+                          "type": "address"
+                        },
+                        {
+                          "name": "proxy",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baseline",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baselineCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "candidate",
+                          "type": "address"
+                        },
+                        {
+                          "name": "candidateCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "value",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "calldataHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "receiptCommitment",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "policyHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "safeNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "guardNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "expiresAt",
+                          "type": "uint256"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "metadata": {
+              "owner": "GuardeFi",
+              "protocol": "Vault",
+              "proofBoundSchema": "guardefi.proof-bound-clear-signing.v1",
+              "proofSummary": {
+                "cruxLockCount": 1,
+                "totalSmtObligations": 1,
+                "ratchetHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+                "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+                "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74"
+              }
+            },
+            "display": {
+              "formats": {
+                "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)": {
+                  "intent": "Approve mathematically proof-bound upgrade for Vault",
+                  "fields": [
+                    {
+                      "path": "proxy",
+                      "label": "Upgraded proxy contract",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidate",
+                      "label": "New implementation address",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidateCodehash",
+                      "label": "Verified new code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "baseline",
+                      "label": "Current implementation",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "baselineCodehash",
+                      "label": "Current code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "callTarget",
+                      "label": "Safe call target (Call only)",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "value",
+                      "label": "ETH sent (wei)",
+                      "format": "amount"
+                    },
+                    {
+                      "path": "calldataHash",
+                      "label": "Exact calldata keccak256",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "specHash",
+                      "label": "Portable Proof spec hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "policyHash",
+                      "label": "Ratchet & Policy hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "receiptCommitment",
+                      "label": "Proof-bound commitment",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "safe",
+                      "label": "Executing Safe multisig",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "wallet"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "safeNonce",
+                      "label": "Safe nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "guardNonce",
+                      "label": "Guard upgrade nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "expiresAt",
+                      "label": "Approval expires at",
+                      "format": "date",
+                      "params": {
+                        "encoding": "timestamp"
+                      }
+                    }
+                  ],
+                  "required": [
+                    "proxy",
+                    "candidate",
+                    "candidateCodehash",
+                    "baseline",
+                    "baselineCodehash",
+                    "callTarget",
+                    "value",
+                    "calldataHash",
+                    "specHash",
+                    "policyHash",
+                    "receiptCommitment",
+                    "safe",
+                    "safeNonce",
+                    "guardNonce",
+                    "expiresAt"
+                  ]
+                }
+              }
+            }
+          },
+          "proofs": {
+            "locks": [
+              {
+                "payload": {
+                  "schema": "guardefi.solidity-crux-lock.v1",
+                  "contractName": "Vault",
+                  "functionName": "fee",
+                  "approvedBy": "Security Council Reviewer #1",
+                  "approvedSource": "pragma solidity ^0.8.24; contract Vault { function fee(uint256 a) public pure returns (uint256) { return (a * 50) / 10000; } }",
+                  "approvedSourceSha256": "60e9bff6ee1b11849aac90a7010e92fca2f35448c6788684cebde34c7904a406",
+                  "mutantKillAudit": {
+                    "killRate": 1,
+                    "killed": 4,
+                    "total": 4
+                  },
+                  "portableObligations": [
+                    {
+                      "id": "fee-bounded-by-principal",
+                      "smt2": "(set-logic QF_NIA)\n(declare-const a Int)\n(assert (and (>= a 0) (< a 1000000)))\n(assert (> (div (* a 50) 10000) a))\n(check-sat)\n",
+                      "smt2Sha256": "985f534ef44609714342e69a9056fd244c0c87a943d48a09f8d099b8b7202801"
+                    }
+                  ],
+                  "unmodeledDimensions": [
+                    "EVM gas limits and multi-transaction MEV ordering are outside QF_NIA.",
+                    "Safe pre-existing modules bypass IGuard.checkTransaction."
+                  ]
+                },
+                "integrity": {
+                  "algorithm": "SHA-256",
+                  "canonicalization": "sorted-json-v1",
+                  "digest": "15ee5e7059fe8c588d97e1c29cfd43a7b418d5b34b9e61cc7831e016f9055ac6"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "domain": "GuardeFi.SolidityCruxLock.v1\u0000",
+                  "keyId": "646d6be49d9f0048",
+                  "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+                  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+                  "signatureBase64": "cadqosIYe/j3thP8XlrXLeiatR1JU2IfxcCYulK9/jaq2CsIvYhv2AZa6VUiM/qIdoj0yLTjdM2QvpyFjdq+Dw=="
+                }
+              }
+            ],
+            "ratchetSummary": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "commitments": {
+              "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+              "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+              "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74"
+            }
+          },
+          "signerConsequenceCard": {
+            "headline": "PROOF-BOUND UPGRADE: Vault on chain 1 (CALL only, DELEGATECALL blocked)",
+            "whatYouAreSigning": {
+              "safe": "0x1111111111111111111111111111111111111111",
+              "guard": "0x2222222222222222222222222222222222222222",
+              "proxy": "0x3333333333333333333333333333333333333333",
+              "callTarget": "0x3333333333333333333333333333333333333333",
+              "upgradeKind": "erc1967-uups",
+              "operation": "CALL (0) — DELEGATECALL strictly prohibited",
+              "ethValueWei": "0",
+              "baseline": {
+                "address": "0x4444444444444444444444444444444444444444",
+                "codehash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+              },
+              "candidate": {
+                "address": "0x5555555555555555555555555555555555555555",
+                "codehash": "0x2222222222222222222222222222222222222222222222222222222222222222"
+              },
+              "calldataHash": "0x139745c939d8959db1397f41a9f45c76bbfb2e5b9206df127a1d2762dffbf0b4",
+              "safeNonce": "42",
+              "guardNonce": "7",
+              "expiresAt": "1900000000",
+              "eip712Digest": "0x7bd83d6dfbc4e56b6253e45fa9082302977be8c06d3bed7427e1a086c6c88c1e"
+            },
+            "ratifiedMathematicalLaws": [
+              {
+                "contract": "Vault",
+                "function": "fee",
+                "approvedBy": "Security Council Reviewer #1",
+                "lockDigest": "15ee5e7059fe8c588d97e1c29cfd43a7b418d5b34b9e61cc7831e016f9055ac6",
+                "signed": true,
+                "mutantKillRate": 1,
+                "smtObligationsCount": 1,
+                "decisions": []
+              }
+            ],
+            "ratchetProofChain": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "residualUnmodeledBoundaries": [
+              "EVM gas limits and multi-transaction MEV ordering are outside QF_NIA.",
+              "Safe pre-existing modules bypass IGuard.checkTransaction."
+            ]
+          }
+        },
+        "integrity": {
+          "algorithm": "SHA-256",
+          "canonicalization": "sorted-json-v1",
+          "digest": "dc02f8b34e3a43411bcfabf3517640b2a3bef130537b35e5c1f8710e87169b47"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "domain": "GuardeFi.ProofBoundClearSigning.v1\u0000",
+          "keyId": "646d6be49d9f0048",
+          "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+          "signatureBase64": "oIi/3lWACaMtFo2uv8fb9amONyC//2dhwivfg2Y6YLFzGq9IRTwraT18TAVASMlWho42r3+KUe5Ubs4f/b7eDg=="
+        }
+      }
+    },
+    {
+      "id": "valid-transparent-proxy-admin-upgrade",
+      "kind": "positive",
+      "description": "Valid Transparent ProxyAdmin upgradeAndCall (selector 0x9623609d, operation=0, non-empty initCalldata 0x8129fc1c) on Optimism (chainId 10).",
+      "nowEpochSeconds": 1800000000,
+      "expectedVerdict": "OFFLINE_EVIDENCE_ONLY_LIVE_STATE_REQUIRED",
+      "expectedHashes": {
+        "lockDigest": "304c5d9a64e0ab4ad6b5c2d6f9fbbf2b3efa731d47f08a7a2e2a8bd523c4516d",
+        "calldata": "0x9623609d00000000000000000000000033333333333333333333333333333333333333330000000000000000000000005555555555555555555555555555555555555555000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000048129fc1c00000000000000000000000000000000000000000000000000000000",
+        "calldataHash": "0x9ab5b931e2db985f7d4fde3bac4f9e94d8f68de0da31af8dab7c771fd08a2747",
+        "unmodeledDimensionsSha256": "692025e6a9aeace36d27ff3a4dd97110fc4e7ad9287dd75c57e0df04b586f621",
+        "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+        "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+        "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f",
+        "domainSeparator": "0x9fb358e8fb98a8da73c683d0dd7ea5b79120ae21dce9787b257ba9f93ad949d5",
+        "structHash": "0x24ff45a9c021bc11e38fa66f23c4e21137047bb985f0af560d6a1a2a74545e1e",
+        "eip712Digest": "0x37c77ad188b9c8b7cc4788052217820f1319df603e3d95f0a157caebf7b0f8e2",
+        "bundleDigest": "2a36e2f4f8e16e143c79a0cc3d7f2404e8edff150a7244ee922e3518e85e4845"
+      },
+      "bundle": {
+        "payload": {
+          "schema": "guardefi.proof-bound-clear-signing.v1",
+          "protocol": "TreasuryTransparent",
+          "upgradeKind": "transparent-proxy-admin",
+          "proxyAdmin": "0x6666666666666666666666666666666666666666",
+          "initCalldata": "0x8129fc1c",
+          "safeTransaction": {
+            "version": "1.0",
+            "chainId": "10",
+            "createdAt": 1797120000000,
+            "meta": {
+              "name": "Proof-Bound Upgrade: TreasuryTransparent",
+              "description": "Verified against 1 portable proof lockfile.",
+              "createdFromSafeAddress": "0x1111111111111111111111111111111111111111"
+            },
+            "transactions": [
+              {
+                "to": "0x6666666666666666666666666666666666666666",
+                "value": "0",
+                "data": "0x9623609d00000000000000000000000033333333333333333333333333333333333333330000000000000000000000005555555555555555555555555555555555555555000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000048129fc1c00000000000000000000000000000000000000000000000000000000",
+                "operation": 0
+              }
+            ]
+          },
+          "guardReleaseApproval": {
+            "typedData": {
+              "types": {
+                "EIP712Domain": [
+                  {
+                    "name": "name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string"
+                  },
+                  {
+                    "name": "chainId",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "verifyingContract",
+                    "type": "address"
+                  }
+                ],
+                "ReleaseApproval": [
+                  {
+                    "name": "safe",
+                    "type": "address"
+                  },
+                  {
+                    "name": "specHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "callTarget",
+                    "type": "address"
+                  },
+                  {
+                    "name": "proxy",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baseline",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baselineCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "candidate",
+                    "type": "address"
+                  },
+                  {
+                    "name": "candidateCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "calldataHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "receiptCommitment",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "policyHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "safeNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "guardNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "expiresAt",
+                    "type": "uint256"
+                  }
+                ]
+              },
+              "primaryType": "ReleaseApproval",
+              "domain": {
+                "name": "GuardeFi SafeReleaseGuard",
+                "version": "3",
+                "chainId": 10,
+                "verifyingContract": "0x2222222222222222222222222222222222222222"
+              },
+              "message": {
+                "safe": "0x1111111111111111111111111111111111111111",
+                "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+                "callTarget": "0x6666666666666666666666666666666666666666",
+                "proxy": "0x3333333333333333333333333333333333333333",
+                "baseline": "0x4444444444444444444444444444444444444444",
+                "baselineCodehash": "0x570ee38589973b0d13d4266b8f57a682edca3bbe2b5c9f0d630c5adda30635d0",
+                "candidate": "0x5555555555555555555555555555555555555555",
+                "candidateCodehash": "0xb6d6c0d893bd94f90066f64b4a6f937a5d38ea40c8af56288b51d61a1b96bf88",
+                "value": "0",
+                "calldataHash": "0x9ab5b931e2db985f7d4fde3bac4f9e94d8f68de0da31af8dab7c771fd08a2747",
+                "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f",
+                "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+                "safeNonce": "19",
+                "guardNonce": "3",
+                "expiresAt": "1900000000"
+              }
+            },
+            "domainSeparator": "0x9fb358e8fb98a8da73c683d0dd7ea5b79120ae21dce9787b257ba9f93ad949d5",
+            "structHash": "0x24ff45a9c021bc11e38fa66f23c4e21137047bb985f0af560d6a1a2a74545e1e",
+            "digest": "0x37c77ad188b9c8b7cc4788052217820f1319df603e3d95f0a157caebf7b0f8e2"
+          },
+          "erc7730": {
+            "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json",
+            "context": {
+              "$id": "Proof-Bound SafeReleaseGuard v3 (TreasuryTransparent)",
+              "eip712": {
+                "domain": {
+                  "name": "GuardeFi SafeReleaseGuard",
+                  "version": "3",
+                  "chainId": 10,
+                  "verifyingContract": "0x2222222222222222222222222222222222222222"
+                },
+                "schemas": [
+                  {
+                    "primaryType": "ReleaseApproval",
+                    "types": {
+                      "EIP712Domain": [
+                        {
+                          "name": "name",
+                          "type": "string"
+                        },
+                        {
+                          "name": "version",
+                          "type": "string"
+                        },
+                        {
+                          "name": "chainId",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "verifyingContract",
+                          "type": "address"
+                        }
+                      ],
+                      "ReleaseApproval": [
+                        {
+                          "name": "safe",
+                          "type": "address"
+                        },
+                        {
+                          "name": "specHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "callTarget",
+                          "type": "address"
+                        },
+                        {
+                          "name": "proxy",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baseline",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baselineCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "candidate",
+                          "type": "address"
+                        },
+                        {
+                          "name": "candidateCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "value",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "calldataHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "receiptCommitment",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "policyHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "safeNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "guardNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "expiresAt",
+                          "type": "uint256"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "metadata": {
+              "owner": "GuardeFi",
+              "protocol": "TreasuryTransparent",
+              "proofBoundSchema": "guardefi.proof-bound-clear-signing.v1",
+              "proofSummary": {
+                "cruxLockCount": 1,
+                "totalSmtObligations": 1,
+                "ratchetHead": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+                "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+                "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f"
+              }
+            },
+            "display": {
+              "formats": {
+                "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)": {
+                  "intent": "Approve mathematically proof-bound upgrade for TreasuryTransparent",
+                  "fields": [
+                    {
+                      "path": "proxy",
+                      "label": "Upgraded proxy contract",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidate",
+                      "label": "New implementation address",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidateCodehash",
+                      "label": "Verified new code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "baseline",
+                      "label": "Current implementation",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "baselineCodehash",
+                      "label": "Current code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "callTarget",
+                      "label": "Safe call target (Call only)",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "value",
+                      "label": "ETH sent (wei)",
+                      "format": "amount"
+                    },
+                    {
+                      "path": "calldataHash",
+                      "label": "Exact calldata keccak256",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "specHash",
+                      "label": "Portable Proof spec hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "policyHash",
+                      "label": "Ratchet & Policy hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "receiptCommitment",
+                      "label": "Proof-bound commitment",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "safe",
+                      "label": "Executing Safe multisig",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "wallet"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "safeNonce",
+                      "label": "Safe nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "guardNonce",
+                      "label": "Guard upgrade nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "expiresAt",
+                      "label": "Approval expires at",
+                      "format": "date",
+                      "params": {
+                        "encoding": "timestamp"
+                      }
+                    }
+                  ],
+                  "required": [
+                    "proxy",
+                    "candidate",
+                    "candidateCodehash",
+                    "baseline",
+                    "baselineCodehash",
+                    "callTarget",
+                    "value",
+                    "calldataHash",
+                    "specHash",
+                    "policyHash",
+                    "receiptCommitment",
+                    "safe",
+                    "safeNonce",
+                    "guardNonce",
+                    "expiresAt"
+                  ]
+                }
+              }
+            }
+          },
+          "proofs": {
+            "locks": [
+              {
+                "payload": {
+                  "schema": "guardefi.solidity-crux-lock.v1",
+                  "contractName": "TreasuryV2",
+                  "functionName": "initialize",
+                  "approvedBy": "Security Council Reviewer #2",
+                  "approvedSource": "pragma solidity 0.8.28; contract TreasuryV2 { address public owner; function initialize(address owner_) external { require(owner == address(0) && owner_ != address(0)); owner = owner_; } }",
+                  "approvedSourceSha256": "73b01f4560f9384d5bda70e7e8e3ebb6e3e830b19151d3a586bbe9c75a9a81c9",
+                  "mutantKillAudit": {
+                    "killRate": 1,
+                    "killed": 1,
+                    "total": 1
+                  },
+                  "portableObligations": [
+                    {
+                      "id": "law.TreasuryV2.initialize.compound-guard-1",
+                      "smt2": "(set-logic QF_NIA)\n(declare-const owner Int)\n(declare-const owner_ Int)\n(assert (and (= owner 0) (= owner_ 0)))\n(assert (and (= owner 0) (not (= owner_ 0))))\n(check-sat)\n",
+                      "smt2Sha256": "01d77c073a443fdf5f6fccbf116f345e2e306ae1654fd13851fad54fe1e62735"
+                    }
+                  ],
+                  "unmodeledDimensions": [
+                    "Storage mapping writes (balanceOf) are outside the scalar QF_NIA subset.",
+                    "Safe pre-existing modules bypass IGuard.checkTransaction."
+                  ]
+                },
+                "integrity": {
+                  "algorithm": "SHA-256",
+                  "canonicalization": "sorted-json-v1",
+                  "digest": "304c5d9a64e0ab4ad6b5c2d6f9fbbf2b3efa731d47f08a7a2e2a8bd523c4516d"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "domain": "GuardeFi.SolidityCruxLock.v1\u0000",
+                  "keyId": "646d6be49d9f0048",
+                  "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+                  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+                  "signatureBase64": "J/XbPZxbd+pORK5lYJ7Y1PfoAAe2RAcIYGxBZrsvceO5gEHJmTnLShCVJs725b+5yFObB7l6xZRcA+u4yXeCBw=="
+                }
+              }
+            ],
+            "ratchetSummary": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "commitments": {
+              "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+              "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+              "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f"
+            }
+          },
+          "signerConsequenceCard": {
+            "headline": "PROOF-BOUND UPGRADE: TreasuryTransparent on chain 10 (CALL only, DELEGATECALL blocked)",
+            "whatYouAreSigning": {
+              "safe": "0x1111111111111111111111111111111111111111",
+              "guard": "0x2222222222222222222222222222222222222222",
+              "proxy": "0x3333333333333333333333333333333333333333",
+              "callTarget": "0x6666666666666666666666666666666666666666",
+              "upgradeKind": "transparent-proxy-admin",
+              "operation": "CALL (0) — DELEGATECALL strictly prohibited",
+              "ethValueWei": "0",
+              "baseline": {
+                "address": "0x4444444444444444444444444444444444444444",
+                "codehash": "0x570ee38589973b0d13d4266b8f57a682edca3bbe2b5c9f0d630c5adda30635d0"
+              },
+              "candidate": {
+                "address": "0x5555555555555555555555555555555555555555",
+                "codehash": "0xb6d6c0d893bd94f90066f64b4a6f937a5d38ea40c8af56288b51d61a1b96bf88"
+              },
+              "calldataHash": "0x9ab5b931e2db985f7d4fde3bac4f9e94d8f68de0da31af8dab7c771fd08a2747",
+              "safeNonce": "19",
+              "guardNonce": "3",
+              "expiresAt": "1900000000",
+              "eip712Digest": "0x37c77ad188b9c8b7cc4788052217820f1319df603e3d95f0a157caebf7b0f8e2"
+            },
+            "ratifiedMathematicalLaws": [
+              {
+                "contract": "TreasuryV2",
+                "function": "initialize",
+                "approvedBy": "Security Council Reviewer #2",
+                "lockDigest": "304c5d9a64e0ab4ad6b5c2d6f9fbbf2b3efa731d47f08a7a2e2a8bd523c4516d",
+                "signed": true,
+                "mutantKillRate": 1,
+                "smtObligationsCount": 1,
+                "decisions": []
+              }
+            ],
+            "ratchetProofChain": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "residualUnmodeledBoundaries": [
+              "Safe pre-existing modules bypass IGuard.checkTransaction.",
+              "Storage mapping writes (balanceOf) are outside the scalar QF_NIA subset."
+            ]
+          }
+        },
+        "integrity": {
+          "algorithm": "SHA-256",
+          "canonicalization": "sorted-json-v1",
+          "digest": "2a36e2f4f8e16e143c79a0cc3d7f2404e8edff150a7244ee922e3518e85e4845"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "domain": "GuardeFi.ProofBoundClearSigning.v1\u0000",
+          "keyId": "646d6be49d9f0048",
+          "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+          "signatureBase64": "qDkjb67l8AU9Vx6KZOm/RV7OOpihDolNQUc8C4MXFW+bRYefOjRXoA6kRez89saChHEIDBxAE3PZ/M7nleEjCA=="
+        }
+      }
+    },
+    {
+      "id": "negative-delegatecall-attack",
+      "kind": "negative",
+      "description": "Adversarial DELEGATECALL (operation=1) injection even with recomputed bundle digest and signature; MUST be blocked.",
+      "nowEpochSeconds": 1800000000,
+      "expectedVerdict": "BLOCK_DO_NOT_SIGN",
+      "expectedBlockingReasons": [
+        "FORBIDDEN_SAFE_OPERATION"
+      ],
+      "bundle": {
+        "payload": {
+          "schema": "guardefi.proof-bound-clear-signing.v1",
+          "protocol": "Vault",
+          "upgradeKind": "erc1967-uups",
+          "proxyAdmin": null,
+          "initCalldata": "0x",
+          "safeTransaction": {
+            "version": "1.0",
+            "chainId": "1",
+            "createdAt": 1797120000000,
+            "meta": {
+              "name": "Proof-Bound Upgrade: Vault",
+              "description": "Verified against 1 portable proof lockfile.",
+              "createdFromSafeAddress": "0x1111111111111111111111111111111111111111"
+            },
+            "transactions": [
+              {
+                "to": "0x3333333333333333333333333333333333333333",
+                "value": "0",
+                "data": "0x4f1ef286000000000000000000000000555555555555555555555555555555555555555500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+                "operation": 1
+              }
+            ]
+          },
+          "guardReleaseApproval": {
+            "typedData": {
+              "types": {
+                "EIP712Domain": [
+                  {
+                    "name": "name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string"
+                  },
+                  {
+                    "name": "chainId",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "verifyingContract",
+                    "type": "address"
+                  }
+                ],
+                "ReleaseApproval": [
+                  {
+                    "name": "safe",
+                    "type": "address"
+                  },
+                  {
+                    "name": "specHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "callTarget",
+                    "type": "address"
+                  },
+                  {
+                    "name": "proxy",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baseline",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baselineCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "candidate",
+                    "type": "address"
+                  },
+                  {
+                    "name": "candidateCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "calldataHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "receiptCommitment",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "policyHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "safeNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "guardNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "expiresAt",
+                    "type": "uint256"
+                  }
+                ]
+              },
+              "primaryType": "ReleaseApproval",
+              "domain": {
+                "name": "GuardeFi SafeReleaseGuard",
+                "version": "3",
+                "chainId": 1,
+                "verifyingContract": "0x2222222222222222222222222222222222222222"
+              },
+              "message": {
+                "safe": "0x1111111111111111111111111111111111111111",
+                "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+                "callTarget": "0x3333333333333333333333333333333333333333",
+                "proxy": "0x3333333333333333333333333333333333333333",
+                "baseline": "0x4444444444444444444444444444444444444444",
+                "baselineCodehash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "candidate": "0x5555555555555555555555555555555555555555",
+                "candidateCodehash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "value": "0",
+                "calldataHash": "0x139745c939d8959db1397f41a9f45c76bbfb2e5b9206df127a1d2762dffbf0b4",
+                "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74",
+                "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+                "safeNonce": "42",
+                "guardNonce": "7",
+                "expiresAt": "1900000000"
+              }
+            },
+            "domainSeparator": "0x2d1f7289fc3f0096098de1ba88ed71a5ee24defd473a1c5d6f687e6712229cfd",
+            "structHash": "0xaaed7d6a74ea8d6ae169f6390796e87eb82964e3d2f785c9cbca299a263636a7",
+            "digest": "0x7bd83d6dfbc4e56b6253e45fa9082302977be8c06d3bed7427e1a086c6c88c1e"
+          },
+          "erc7730": {
+            "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json",
+            "context": {
+              "$id": "Proof-Bound SafeReleaseGuard v3 (Vault)",
+              "eip712": {
+                "domain": {
+                  "name": "GuardeFi SafeReleaseGuard",
+                  "version": "3",
+                  "chainId": 1,
+                  "verifyingContract": "0x2222222222222222222222222222222222222222"
+                },
+                "schemas": [
+                  {
+                    "primaryType": "ReleaseApproval",
+                    "types": {
+                      "EIP712Domain": [
+                        {
+                          "name": "name",
+                          "type": "string"
+                        },
+                        {
+                          "name": "version",
+                          "type": "string"
+                        },
+                        {
+                          "name": "chainId",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "verifyingContract",
+                          "type": "address"
+                        }
+                      ],
+                      "ReleaseApproval": [
+                        {
+                          "name": "safe",
+                          "type": "address"
+                        },
+                        {
+                          "name": "specHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "callTarget",
+                          "type": "address"
+                        },
+                        {
+                          "name": "proxy",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baseline",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baselineCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "candidate",
+                          "type": "address"
+                        },
+                        {
+                          "name": "candidateCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "value",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "calldataHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "receiptCommitment",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "policyHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "safeNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "guardNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "expiresAt",
+                          "type": "uint256"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "metadata": {
+              "owner": "GuardeFi",
+              "protocol": "Vault",
+              "proofBoundSchema": "guardefi.proof-bound-clear-signing.v1",
+              "proofSummary": {
+                "cruxLockCount": 1,
+                "totalSmtObligations": 1,
+                "ratchetHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+                "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+                "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74"
+              }
+            },
+            "display": {
+              "formats": {
+                "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)": {
+                  "intent": "Approve mathematically proof-bound upgrade for Vault",
+                  "fields": [
+                    {
+                      "path": "proxy",
+                      "label": "Upgraded proxy contract",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidate",
+                      "label": "New implementation address",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidateCodehash",
+                      "label": "Verified new code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "baseline",
+                      "label": "Current implementation",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "baselineCodehash",
+                      "label": "Current code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "callTarget",
+                      "label": "Safe call target (Call only)",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "value",
+                      "label": "ETH sent (wei)",
+                      "format": "amount"
+                    },
+                    {
+                      "path": "calldataHash",
+                      "label": "Exact calldata keccak256",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "specHash",
+                      "label": "Portable Proof spec hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "policyHash",
+                      "label": "Ratchet & Policy hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "receiptCommitment",
+                      "label": "Proof-bound commitment",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "safe",
+                      "label": "Executing Safe multisig",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "wallet"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "safeNonce",
+                      "label": "Safe nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "guardNonce",
+                      "label": "Guard upgrade nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "expiresAt",
+                      "label": "Approval expires at",
+                      "format": "date",
+                      "params": {
+                        "encoding": "timestamp"
+                      }
+                    }
+                  ],
+                  "required": [
+                    "proxy",
+                    "candidate",
+                    "candidateCodehash",
+                    "baseline",
+                    "baselineCodehash",
+                    "callTarget",
+                    "value",
+                    "calldataHash",
+                    "specHash",
+                    "policyHash",
+                    "receiptCommitment",
+                    "safe",
+                    "safeNonce",
+                    "guardNonce",
+                    "expiresAt"
+                  ]
+                }
+              }
+            }
+          },
+          "proofs": {
+            "locks": [
+              {
+                "payload": {
+                  "schema": "guardefi.solidity-crux-lock.v1",
+                  "contractName": "Vault",
+                  "functionName": "fee",
+                  "approvedBy": "Security Council Reviewer #1",
+                  "approvedSource": "pragma solidity ^0.8.24; contract Vault { function fee(uint256 a) public pure returns (uint256) { return (a * 50) / 10000; } }",
+                  "approvedSourceSha256": "60e9bff6ee1b11849aac90a7010e92fca2f35448c6788684cebde34c7904a406",
+                  "mutantKillAudit": {
+                    "killRate": 1,
+                    "killed": 4,
+                    "total": 4
+                  },
+                  "portableObligations": [
+                    {
+                      "id": "fee-bounded-by-principal",
+                      "smt2": "(set-logic QF_NIA)\n(declare-const a Int)\n(assert (and (>= a 0) (< a 1000000)))\n(assert (> (div (* a 50) 10000) a))\n(check-sat)\n",
+                      "smt2Sha256": "985f534ef44609714342e69a9056fd244c0c87a943d48a09f8d099b8b7202801"
+                    }
+                  ],
+                  "unmodeledDimensions": [
+                    "EVM gas limits and multi-transaction MEV ordering are outside QF_NIA.",
+                    "Safe pre-existing modules bypass IGuard.checkTransaction."
+                  ]
+                },
+                "integrity": {
+                  "algorithm": "SHA-256",
+                  "canonicalization": "sorted-json-v1",
+                  "digest": "15ee5e7059fe8c588d97e1c29cfd43a7b418d5b34b9e61cc7831e016f9055ac6"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "domain": "GuardeFi.SolidityCruxLock.v1\u0000",
+                  "keyId": "646d6be49d9f0048",
+                  "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+                  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+                  "signatureBase64": "cadqosIYe/j3thP8XlrXLeiatR1JU2IfxcCYulK9/jaq2CsIvYhv2AZa6VUiM/qIdoj0yLTjdM2QvpyFjdq+Dw=="
+                }
+              }
+            ],
+            "ratchetSummary": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "commitments": {
+              "specHash": "0xf03f5038e981cdbb86cc20e5f58129c00e8a9750a7f8d9eb374a997f2209e3ac",
+              "policyHash": "0xe89ef3158d9fc8f96b12275fcdc40d3a96d819e67b8c4ef39c8e92aaef63fb30",
+              "receiptCommitment": "0xb0180f936c388648eb6944d6b56bb4d554d03b87d3e1d4d2315fbf659a5bec74"
+            }
+          },
+          "signerConsequenceCard": {
+            "headline": "PROOF-BOUND UPGRADE: Vault on chain 1 (CALL only, DELEGATECALL blocked)",
+            "whatYouAreSigning": {
+              "safe": "0x1111111111111111111111111111111111111111",
+              "guard": "0x2222222222222222222222222222222222222222",
+              "proxy": "0x3333333333333333333333333333333333333333",
+              "callTarget": "0x3333333333333333333333333333333333333333",
+              "upgradeKind": "erc1967-uups",
+              "operation": "CALL (0) — DELEGATECALL strictly prohibited",
+              "ethValueWei": "0",
+              "baseline": {
+                "address": "0x4444444444444444444444444444444444444444",
+                "codehash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+              },
+              "candidate": {
+                "address": "0x5555555555555555555555555555555555555555",
+                "codehash": "0x2222222222222222222222222222222222222222222222222222222222222222"
+              },
+              "calldataHash": "0x139745c939d8959db1397f41a9f45c76bbfb2e5b9206df127a1d2762dffbf0b4",
+              "safeNonce": "42",
+              "guardNonce": "7",
+              "expiresAt": "1900000000",
+              "eip712Digest": "0x7bd83d6dfbc4e56b6253e45fa9082302977be8c06d3bed7427e1a086c6c88c1e"
+            },
+            "ratifiedMathematicalLaws": [
+              {
+                "contract": "Vault",
+                "function": "fee",
+                "approvedBy": "Security Council Reviewer #1",
+                "lockDigest": "15ee5e7059fe8c588d97e1c29cfd43a7b418d5b34b9e61cc7831e016f9055ac6",
+                "signed": true,
+                "mutantKillRate": 1,
+                "smtObligationsCount": 1,
+                "decisions": []
+              }
+            ],
+            "ratchetProofChain": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "residualUnmodeledBoundaries": [
+              "EVM gas limits and multi-transaction MEV ordering are outside QF_NIA.",
+              "Safe pre-existing modules bypass IGuard.checkTransaction."
+            ]
+          }
+        },
+        "integrity": {
+          "algorithm": "SHA-256",
+          "canonicalization": "sorted-json-v1",
+          "digest": "394f082fafac388938f1df5978a30c104c349a2a637b8f69fade3f40d6f18d0d"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "domain": "GuardeFi.ProofBoundClearSigning.v1\u0000",
+          "keyId": "646d6be49d9f0048",
+          "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+          "signatureBase64": "n0FIM9xlGDLdqs+wAgz0CZyPArdX5dz2gkrhITr5lUyuzFXeFOQi9E8FofevCNc0d6EksahTXgoOAoA647K5Dg=="
+        }
+      }
+    },
+    {
+      "id": "negative-tampered-commitment",
+      "kind": "negative",
+      "description": "Adversarial 1-byte calldata substitution plus silent removal of unmodeledDimensions; MUST fail lock digest, calldata, and commitment verification.",
+      "nowEpochSeconds": 1800000000,
+      "expectedVerdict": "BLOCK_DO_NOT_SIGN",
+      "expectedBlockingReasons": [
+        "LOCK_DIGEST_MISMATCH",
+        "SAFE_CALLDATA_MISMATCH",
+        "CALLDATA_HASH_MISMATCH",
+        "PROOF_COMMITMENT_MISMATCH"
+      ],
+      "bundle": {
+        "payload": {
+          "schema": "guardefi.proof-bound-clear-signing.v1",
+          "protocol": "TreasuryTransparent",
+          "upgradeKind": "transparent-proxy-admin",
+          "proxyAdmin": "0x6666666666666666666666666666666666666666",
+          "initCalldata": "0x8129fc1c",
+          "safeTransaction": {
+            "version": "1.0",
+            "chainId": "10",
+            "createdAt": 1797120000000,
+            "meta": {
+              "name": "Proof-Bound Upgrade: TreasuryTransparent",
+              "description": "Verified against 1 portable proof lockfile.",
+              "createdFromSafeAddress": "0x1111111111111111111111111111111111111111"
+            },
+            "transactions": [
+              {
+                "to": "0x6666666666666666666666666666666666666666",
+                "value": "0",
+                "data": "0x9623609d00000000000000000000000033333333333333333333333333333333333333330000000000000000000000005555555555555555555555555555555555555555000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000048129fc1c000000000000000000000000000000000000000000000000000000ff",
+                "operation": 0
+              }
+            ]
+          },
+          "guardReleaseApproval": {
+            "typedData": {
+              "types": {
+                "EIP712Domain": [
+                  {
+                    "name": "name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string"
+                  },
+                  {
+                    "name": "chainId",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "verifyingContract",
+                    "type": "address"
+                  }
+                ],
+                "ReleaseApproval": [
+                  {
+                    "name": "safe",
+                    "type": "address"
+                  },
+                  {
+                    "name": "specHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "callTarget",
+                    "type": "address"
+                  },
+                  {
+                    "name": "proxy",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baseline",
+                    "type": "address"
+                  },
+                  {
+                    "name": "baselineCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "candidate",
+                    "type": "address"
+                  },
+                  {
+                    "name": "candidateCodehash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "calldataHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "receiptCommitment",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "policyHash",
+                    "type": "bytes32"
+                  },
+                  {
+                    "name": "safeNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "guardNonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "expiresAt",
+                    "type": "uint256"
+                  }
+                ]
+              },
+              "primaryType": "ReleaseApproval",
+              "domain": {
+                "name": "GuardeFi SafeReleaseGuard",
+                "version": "3",
+                "chainId": 10,
+                "verifyingContract": "0x2222222222222222222222222222222222222222"
+              },
+              "message": {
+                "safe": "0x1111111111111111111111111111111111111111",
+                "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+                "callTarget": "0x6666666666666666666666666666666666666666",
+                "proxy": "0x3333333333333333333333333333333333333333",
+                "baseline": "0x4444444444444444444444444444444444444444",
+                "baselineCodehash": "0x570ee38589973b0d13d4266b8f57a682edca3bbe2b5c9f0d630c5adda30635d0",
+                "candidate": "0x5555555555555555555555555555555555555555",
+                "candidateCodehash": "0xb6d6c0d893bd94f90066f64b4a6f937a5d38ea40c8af56288b51d61a1b96bf88",
+                "value": "0",
+                "calldataHash": "0x9ab5b931e2db985f7d4fde3bac4f9e94d8f68de0da31af8dab7c771fd08a2747",
+                "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f",
+                "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+                "safeNonce": "19",
+                "guardNonce": "3",
+                "expiresAt": "1900000000"
+              }
+            },
+            "domainSeparator": "0x9fb358e8fb98a8da73c683d0dd7ea5b79120ae21dce9787b257ba9f93ad949d5",
+            "structHash": "0x24ff45a9c021bc11e38fa66f23c4e21137047bb985f0af560d6a1a2a74545e1e",
+            "digest": "0x37c77ad188b9c8b7cc4788052217820f1319df603e3d95f0a157caebf7b0f8e2"
+          },
+          "erc7730": {
+            "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json",
+            "context": {
+              "$id": "Proof-Bound SafeReleaseGuard v3 (TreasuryTransparent)",
+              "eip712": {
+                "domain": {
+                  "name": "GuardeFi SafeReleaseGuard",
+                  "version": "3",
+                  "chainId": 10,
+                  "verifyingContract": "0x2222222222222222222222222222222222222222"
+                },
+                "schemas": [
+                  {
+                    "primaryType": "ReleaseApproval",
+                    "types": {
+                      "EIP712Domain": [
+                        {
+                          "name": "name",
+                          "type": "string"
+                        },
+                        {
+                          "name": "version",
+                          "type": "string"
+                        },
+                        {
+                          "name": "chainId",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "verifyingContract",
+                          "type": "address"
+                        }
+                      ],
+                      "ReleaseApproval": [
+                        {
+                          "name": "safe",
+                          "type": "address"
+                        },
+                        {
+                          "name": "specHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "callTarget",
+                          "type": "address"
+                        },
+                        {
+                          "name": "proxy",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baseline",
+                          "type": "address"
+                        },
+                        {
+                          "name": "baselineCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "candidate",
+                          "type": "address"
+                        },
+                        {
+                          "name": "candidateCodehash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "value",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "calldataHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "receiptCommitment",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "policyHash",
+                          "type": "bytes32"
+                        },
+                        {
+                          "name": "safeNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "guardNonce",
+                          "type": "uint256"
+                        },
+                        {
+                          "name": "expiresAt",
+                          "type": "uint256"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "metadata": {
+              "owner": "GuardeFi",
+              "protocol": "TreasuryTransparent",
+              "proofBoundSchema": "guardefi.proof-bound-clear-signing.v1",
+              "proofSummary": {
+                "cruxLockCount": 1,
+                "totalSmtObligations": 1,
+                "ratchetHead": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+                "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+                "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f"
+              }
+            },
+            "display": {
+              "formats": {
+                "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)": {
+                  "intent": "Approve mathematically proof-bound upgrade for TreasuryTransparent",
+                  "fields": [
+                    {
+                      "path": "proxy",
+                      "label": "Upgraded proxy contract",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidate",
+                      "label": "New implementation address",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "candidateCodehash",
+                      "label": "Verified new code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "baseline",
+                      "label": "Current implementation",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "baselineCodehash",
+                      "label": "Current code hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "callTarget",
+                      "label": "Safe call target (Call only)",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "contract"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "value",
+                      "label": "ETH sent (wei)",
+                      "format": "amount"
+                    },
+                    {
+                      "path": "calldataHash",
+                      "label": "Exact calldata keccak256",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "specHash",
+                      "label": "Portable Proof spec hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "policyHash",
+                      "label": "Ratchet & Policy hash",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "receiptCommitment",
+                      "label": "Proof-bound commitment",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "safe",
+                      "label": "Executing Safe multisig",
+                      "format": "addressName",
+                      "params": {
+                        "types": [
+                          "wallet"
+                        ],
+                        "sources": [
+                          "local",
+                          "ens"
+                        ]
+                      }
+                    },
+                    {
+                      "path": "safeNonce",
+                      "label": "Safe nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "guardNonce",
+                      "label": "Guard upgrade nonce",
+                      "format": "raw"
+                    },
+                    {
+                      "path": "expiresAt",
+                      "label": "Approval expires at",
+                      "format": "date",
+                      "params": {
+                        "encoding": "timestamp"
+                      }
+                    }
+                  ],
+                  "required": [
+                    "proxy",
+                    "candidate",
+                    "candidateCodehash",
+                    "baseline",
+                    "baselineCodehash",
+                    "callTarget",
+                    "value",
+                    "calldataHash",
+                    "specHash",
+                    "policyHash",
+                    "receiptCommitment",
+                    "safe",
+                    "safeNonce",
+                    "guardNonce",
+                    "expiresAt"
+                  ]
+                }
+              }
+            }
+          },
+          "proofs": {
+            "locks": [
+              {
+                "payload": {
+                  "schema": "guardefi.solidity-crux-lock.v1",
+                  "contractName": "TreasuryV2",
+                  "functionName": "initialize",
+                  "approvedBy": "Security Council Reviewer #2",
+                  "approvedSource": "pragma solidity 0.8.28; contract TreasuryV2 { address public owner; function initialize(address owner_) external { require(owner == address(0) && owner_ != address(0)); owner = owner_; } }",
+                  "approvedSourceSha256": "73b01f4560f9384d5bda70e7e8e3ebb6e3e830b19151d3a586bbe9c75a9a81c9",
+                  "mutantKillAudit": {
+                    "killRate": 1,
+                    "killed": 1,
+                    "total": 1
+                  },
+                  "portableObligations": [
+                    {
+                      "id": "law.TreasuryV2.initialize.compound-guard-1",
+                      "smt2": "(set-logic QF_NIA)\n(declare-const owner Int)\n(declare-const owner_ Int)\n(assert (and (= owner 0) (= owner_ 0)))\n(assert (and (= owner 0) (not (= owner_ 0))))\n(check-sat)\n",
+                      "smt2Sha256": "01d77c073a443fdf5f6fccbf116f345e2e306ae1654fd13851fad54fe1e62735"
+                    }
+                  ],
+                  "unmodeledDimensions": []
+                },
+                "integrity": {
+                  "algorithm": "SHA-256",
+                  "canonicalization": "sorted-json-v1",
+                  "digest": "304c5d9a64e0ab4ad6b5c2d6f9fbbf2b3efa731d47f08a7a2e2a8bd523c4516d"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "domain": "GuardeFi.SolidityCruxLock.v1\u0000",
+                  "keyId": "646d6be49d9f0048",
+                  "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+                  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+                  "signatureBase64": "J/XbPZxbd+pORK5lYJ7Y1PfoAAe2RAcIYGxBZrsvceO5gEHJmTnLShCVJs725b+5yFObB7l6xZRcA+u4yXeCBw=="
+                }
+              }
+            ],
+            "ratchetSummary": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "commitments": {
+              "specHash": "0xd04ad2b1c1f7172018f9fccb0200b1fa7e3fd67bb01b4b78097837cdef09a47d",
+              "policyHash": "0x1a72c6194e520ee91881b67fc8fc557925e576ece1d63691805049e47853cf92",
+              "receiptCommitment": "0x9e0b3ebaa00ed0004ba869a0808ffbce3a0289b09e350d0bc2ac7fb19f76a81f"
+            }
+          },
+          "signerConsequenceCard": {
+            "headline": "PROOF-BOUND UPGRADE: TreasuryTransparent on chain 10 (CALL only, DELEGATECALL blocked)",
+            "whatYouAreSigning": {
+              "safe": "0x1111111111111111111111111111111111111111",
+              "guard": "0x2222222222222222222222222222222222222222",
+              "proxy": "0x3333333333333333333333333333333333333333",
+              "callTarget": "0x6666666666666666666666666666666666666666",
+              "upgradeKind": "transparent-proxy-admin",
+              "operation": "CALL (0) — DELEGATECALL strictly prohibited",
+              "ethValueWei": "0",
+              "baseline": {
+                "address": "0x4444444444444444444444444444444444444444",
+                "codehash": "0x570ee38589973b0d13d4266b8f57a682edca3bbe2b5c9f0d630c5adda30635d0"
+              },
+              "candidate": {
+                "address": "0x5555555555555555555555555555555555555555",
+                "codehash": "0xb6d6c0d893bd94f90066f64b4a6f937a5d38ea40c8af56288b51d61a1b96bf88"
+              },
+              "calldataHash": "0x9ab5b931e2db985f7d4fde3bac4f9e94d8f68de0da31af8dab7c771fd08a2747",
+              "safeNonce": "19",
+              "guardNonce": "3",
+              "expiresAt": "1900000000",
+              "eip712Digest": "0x37c77ad188b9c8b7cc4788052217820f1319df603e3d95f0a157caebf7b0f8e2"
+            },
+            "ratifiedMathematicalLaws": [
+              {
+                "contract": "TreasuryV2",
+                "function": "initialize",
+                "approvedBy": "Security Council Reviewer #2",
+                "lockDigest": "304c5d9a64e0ab4ad6b5c2d6f9fbbf2b3efa731d47f08a7a2e2a8bd523c4516d",
+                "signed": true,
+                "mutantKillRate": 1,
+                "smtObligationsCount": 1,
+                "decisions": []
+              }
+            ],
+            "ratchetProofChain": {
+              "enforced": true,
+              "verdict": "PASS",
+              "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "checked": 1,
+              "chainLength": 1
+            },
+            "residualUnmodeledBoundaries": [
+              "Safe pre-existing modules bypass IGuard.checkTransaction.",
+              "Storage mapping writes (balanceOf) are outside the scalar QF_NIA subset."
+            ]
+          }
+        },
+        "integrity": {
+          "algorithm": "SHA-256",
+          "canonicalization": "sorted-json-v1",
+          "digest": "26bf5970b7a8998082a4e333d71af48194ef277ef90877937ef2c78dd73fd132"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "domain": "GuardeFi.ProofBoundClearSigning.v1\u0000",
+          "keyId": "646d6be49d9f0048",
+          "publicKeyFingerprint": "646d6be49d9f0048f94f67749eca35156eed4f7a7be18e4fc4a94bfd44e300b0",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=\n-----END PUBLIC KEY-----\n",
+          "signatureBase64": "qDkjb67l8AU9Vx6KZOm/RV7OOpihDolNQUc8C4MXFW+bRYefOjRXoA6kRez89saChHEIDBxAE3PZ/M7nleEjCA=="
+        }
+      }
+    }
+  ]
+}

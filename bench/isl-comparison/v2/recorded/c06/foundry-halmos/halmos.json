@@ -1,0 +1,80 @@
+{
+    "exitcode": 1,
+    "test_results": {
+        "test/Checks.t.sol:NativeChecks": [
+            {
+                "name": "check_decimals()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0023639999999431893,
+                    0.0023573330108774826,
+                    5.292007699608803e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_feeBps()",
+                "exitcode": 1,
+                "num_models": 1,
+                "models": [
+                    {
+                        "model": {},
+                        "is_valid": true
+                    }
+                ],
+                "num_paths": [
+                    1,
+                    0,
+                    0
+                ],
+                "time": [
+                    0.10840237500087824,
+                    0.0031639579974580556,
+                    0.10523687499517109
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_maxSupply()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0023990830086404458,
+                    0.002391583999269642,
+                    3.2500101951882243e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_paused()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.001873166998848319,
+                    0.0018690840079216287,
+                    2.7500063879415393e-06
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

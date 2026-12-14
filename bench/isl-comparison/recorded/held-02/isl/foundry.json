@@ -1,0 +1,1 @@
+{"test/Foundry.t.sol:BenchmarkFoundry":{"duration":"264µs 208ns","test_results":{"test_isl_1()":{"status":"Failure","reason":"panic: assertion failed (0x01)","counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Unit":{"gas":8095}},"traces":[],"labeled_addresses":{},"duration":"47µs 333ns","breakpoints":{},"gas_snapshots":{}}},"warnings":[]}}

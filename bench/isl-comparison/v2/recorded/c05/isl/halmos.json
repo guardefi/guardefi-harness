@@ -1,0 +1,80 @@
+{
+    "exitcode": 1,
+    "test_results": {
+        "test/Halmos.t.sol:BenchmarkHalmos": [
+            {
+                "name": "check_isl_1()",
+                "exitcode": 1,
+                "num_models": 1,
+                "models": [
+                    {
+                        "model": {},
+                        "is_valid": true
+                    }
+                ],
+                "num_paths": [
+                    1,
+                    0,
+                    0
+                ],
+                "time": [
+                    0.10910299999522977,
+                    0.003893457993399352,
+                    0.10520712500147056
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_2()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.002529624995077029,
+                    0.002521832997445017,
+                    4.708999767899513e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_3()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0022945419914321974,
+                    0.0022878330055391416,
+                    4.792003892362118e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_isl_4()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.0023935409990372136,
+                    0.0023886249982751906,
+                    3.416993422433734e-06
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

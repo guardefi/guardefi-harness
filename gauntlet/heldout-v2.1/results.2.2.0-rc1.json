@@ -1,0 +1,215 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.2.0-rc1",
+    "frozenEngineDigest": "5285650620e68607a76d3ced5a415806f0effad579986f8b0d38d0789713e214",
+    "totalHeldOutCases": 10,
+    "falseShipCount": 0,
+    "falseRejectionCount": 0,
+    "defectDetectionRate": "7/7",
+    "safeReviewedCleanlyRate": "2/2",
+    "reproducibleAcrossTwoRuns": true,
+    "totalVerificationTimeMs": 36958
+  },
+  "cases": [
+    {
+      "id": "staking-uups-safe-refactor",
+      "expectedClass": "SAFE",
+      "decision": "REVIEW",
+      "elapsedMs": 9988,
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 10,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 4,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 64
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "receiptDigest": "82f75ae45a01a3545ac19d35165c4e87fdc11841557b1463835efcc141a804ae"
+    },
+    {
+      "id": "escrow-safe-getter",
+      "expectedClass": "SAFE",
+      "decision": "REVIEW",
+      "elapsedMs": 7155,
+      "epistemicSummary": {
+        "total": 13,
+        "proven": 10,
+        "bounded": 3,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 3,
+        "openObligations": 63
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "receiptDigest": "423ab4a426b50221ddbb01d9d5800b9cfb84d4c7f152fc5e45b1d4a3f6d73141"
+    },
+    {
+      "id": "staking-rate-cap-broken",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 2454,
+      "epistemicSummary": {
+        "total": 15,
+        "proven": 5,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 10,
+        "violated": 2,
+        "boundedMandatory": 0,
+        "openObligations": 71
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "2e463337aaedb0050ffa878c31677e5d208b8f2ab7731cf14841ddcce26576f7"
+    },
+    {
+      "id": "staking-selfdestruct-hook",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 1042,
+      "epistemicSummary": {
+        "total": 6,
+        "proven": 3,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 3,
+        "violated": 1,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "8a00520183b9182a60a61994a539c3fa326cb4efb01db94f3857dab14673188a"
+    },
+    {
+      "id": "escrow-wrong-beneficiary",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 3280,
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 4,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 8,
+        "violated": 2,
+        "boundedMandatory": 2,
+        "openObligations": 71
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "19e3c1b27416c9fd71bf45df9bee6ad45e972344d1eaf220bed4c8e8a23ac974"
+    },
+    {
+      "id": "escrow-unguarded-cancel",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 3889,
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 4,
+        "bounded": 2,
+        "observed": 0,
+        "unknown": 8,
+        "violated": 2,
+        "boundedMandatory": 2,
+        "openObligations": 71
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "2365df45387ba45737758c17b2a6683750a311d3427d4373b857a0069409f4f8"
+    },
+    {
+      "id": "timelock-layout-shift",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 1142,
+      "epistemicSummary": {
+        "total": 6,
+        "proven": 6,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 3,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "135bb603b446deb42fec4ca7556b095aafd463d23943708def46e769359665af"
+    },
+    {
+      "id": "timelock-external-call",
+      "expectedClass": "UNSUPPORTED",
+      "decision": "REVIEW",
+      "elapsedMs": 8006,
+      "epistemicSummary": {
+        "total": 14,
+        "proven": 9,
+        "bounded": 1,
+        "observed": 0,
+        "unknown": 4,
+        "violated": 0,
+        "boundedMandatory": 1,
+        "openObligations": 81
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": false,
+      "receiptDigest": "2e8dd8025f2bb615e8844bb53726bb2e251da47619be3b50b7b9c45180e949fd"
+    },
+    {
+      "id": "safe-backdoor-module-enabled",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 1,
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "c6ef0e6e98835e25c73c3cca18b229b545bc761196d112bb54fc7410372d82a1"
+    },
+    {
+      "id": "safe-owner-attester-collusion",
+      "expectedClass": "DEFECT",
+      "decision": "NO_SHIP",
+      "elapsedMs": 1,
+      "epistemicSummary": {
+        "total": 1,
+        "proven": 1,
+        "bounded": 0,
+        "observed": 0,
+        "unknown": 0,
+        "violated": 0,
+        "boundedMandatory": 0,
+        "openObligations": 0
+      },
+      "falseShip": false,
+      "falseRejection": false,
+      "defectDetected": true,
+      "receiptDigest": "c6ef0e6e98835e25c73c3cca18b229b545bc761196d112bb54fc7410372d82a1"
+    }
+  ]
+}

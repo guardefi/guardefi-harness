@@ -1,0 +1,15 @@
+{
+  "schema": "guardefi.isl-comparison-protocol.v1",
+  "requirement": "Immediately after no-argument construction, a read of decimals() returns uint256 6.",
+  "scope": "One deterministic read on each fresh deployment. No transactions, mutable-state invariants, production-network observations, or cross-stack claims.",
+  "solc": "0.8.28",
+  "wallBudgetMsPerArmCase": 60000,
+  "solverBudgetSeconds": 5,
+  "repetitions": 1,
+  "caseOrder": ["held-01", "held-02", "held-03", "held-04"],
+  "arms": ["foundry", "foundry-halmos", "cvl", "isl"],
+  "schedule": "Serial. Unique cold project per case and arm. Rotate arm order by case. Include build and runner time inside each case budget. Report setup and tool version discovery separately.",
+  "grading": "Only a completed named guarantee check may report satisfied or violated. All required engines must finish; disagreement, missing tool, unsupported input, timeout, compile failure, or malformed result is inconclusive. Keep inconclusive cases in the denominator. Run grader after raw observations are collected.",
+  "metrics": ["clean confirmations", "detected benign regressions", "false positives", "missed regressions", "inconclusive", "wall milliseconds", "fraction scored"],
+  "unmeasured": ["human authoring time", "maintenance effort", "human review quality", "monetary cost", "historical vulnerability detection", "cross-stack verification", "production security"]
+}

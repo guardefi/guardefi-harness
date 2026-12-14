@@ -1,0 +1,7 @@
+[profile.default]
+src = "src"
+out = "out"
+solc = "0.8.28"
+ast = true
+bytecode_hash = "none"
+cbor_metadata = false

@@ -1,0 +1,10 @@
+{
+  "schema": "guardefi.configuration-oracle.v1",
+  "expectedDecimals": 6,
+  "observedByConstruction": {
+    "held-01": 6,
+    "held-02": 7,
+    "held-03": 4,
+    "held-04": 6
+  }
+}

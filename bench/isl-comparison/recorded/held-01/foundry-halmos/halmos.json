@@ -1,0 +1,24 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "test/Checks.t.sol:NativeChecks": [
+            {
+                "name": "check_decimals()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.006242125062271953,
+                    0.0062249579932540655,
+                    1.5124911442399025e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

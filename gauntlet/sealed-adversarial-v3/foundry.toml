@@ -1,0 +1,12 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+solc = "0.8.28"
+evm_version = "shanghai"
+ast = true
+extra_output = ["storageLayout"]
+bytecode_hash = "none"
+cbor_metadata = false
+allow_paths = ["../../upgrade-gate/src"]
+remappings = ["@upgrade-gate/=../../upgrade-gate/src/"]

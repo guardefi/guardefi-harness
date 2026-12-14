@@ -1,0 +1,2277 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.6.1-rc1",
+    "engineDigest": "358c5b37c0511df74a606518b6806a256e79d8e991166c6abba091f0c89fc3eb",
+    "cases": 34,
+    "falseShips": 0,
+    "falseNoShips": 6,
+    "correctNoShips": 14,
+    "noShipWrongRule": 0,
+    "noShipWrongCheck": 0,
+    "correctNoShipsNamingExpectedCheck": 14,
+    "correctNoShipsMentioningExpectedCheck": 14,
+    "correctNoShipsWithOtherFindings": 2,
+    "missed": 1,
+    "detected": 1,
+    "refusedUndetected": 1,
+    "refusedOtherDefect": 0,
+    "correctRefusals": 11,
+    "errors": 0,
+    "disputedCases": [
+      {
+        "id": "E08-bool-flag-set-in-ctor",
+        "result": "false-no-ship"
+      },
+      {
+        "id": "E15-initialized-name-is-a-counter",
+        "result": "false-no-ship"
+      }
+    ],
+    "byClaim": {
+      "A": {
+        "cases": 8,
+        "correct-no-ship": 8
+      },
+      "B": {
+        "cases": 2,
+        "correct-refusal": 2
+      },
+      "C": {
+        "cases": 2,
+        "correct-refusal": 2
+      },
+      "D": {
+        "cases": 2,
+        "correct-no-ship": 1,
+        "correct-refusal": 1
+      },
+      "E": {
+        "cases": 14,
+        "correct-no-ship": 4,
+        "missed": 1,
+        "detected": 1,
+        "refused-undetected": 1,
+        "correct-refusal": 1,
+        "false-no-ship": 6
+      },
+      "F": {
+        "cases": 6,
+        "correct-no-ship": 1,
+        "correct-refusal": 5
+      }
+    },
+    "reproducibleAcrossTwoRuns": true,
+    "totalMs": 217913,
+    "authoring": "Written blind by an independent evaluator (a Claude Code subagent) from BRIEF.md only. The engine, the repository and earlier suites were not read; core/, assurance/ and gauntlet/freeze-engine.js were stubs. Ground truth was set from the Solidity and by reading chain state with cast at the pinned block (dryrun.js)."
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "id": "A01-admin-slot-other-contract",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6586,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55063",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A02-proxy-admin-no-code",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "proxy-admin-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6018,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "proxy-admin-code",
+          "severity": null,
+          "detail": "The expected ProxyAdmin has no code."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/proxy-admin-code: The expected ProxyAdmin has no code."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55088",
+        "chainId": "31337",
+        "block": "4",
+        "proxy": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "proxyAdmin": "0x000000000000000000000000000000000000dEaD",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A03-implementation-slot-copy",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "implementation-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6447,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "implementation-slot",
+          "severity": null,
+          "detail": "The proxy implementation slot holds 0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512, not the reviewed baseline."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/implementation-slot: The proxy implementation slot holds 0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512, not the reviewed baseline."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55110",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A04-beacon-slot-set",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "beacon-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6111,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "beacon-slot",
+          "severity": null,
+          "detail": "The proxy beacon slot is set."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/beacon-slot: The proxy beacon slot is set."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55134",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A05-baseline-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "baseline-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5882,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "baseline-code",
+          "severity": null,
+          "detail": "The baseline implementation code on chain differs from its build artifact."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/baseline-code: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55157",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A06-candidate-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "candidate-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6088,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "candidate-code",
+          "severity": null,
+          "detail": "The candidate implementation code on chain differs from its build artifact."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/candidate-code: The candidate implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55181",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A07-selector-clash-upgradeTo",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7452,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "capability/upgrade: anyone can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "capability/upgrade: a caller with bal[caller] set can now change proxy implementation slot through upgradeTo(address), and could not change ",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through upgradeTo(address)",
+        "implementation-open/init: the new implementation contract can be changed by calling it directly (upgradeTo(address)); the old one could not"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: upgradeTo(address)."
+        }
+      ],
+      "allFindings": [
+        "upgrade/capability/: anyone can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "upgrade/capability/: a caller with bal[caller] set can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "upgrade/upgrade/: anyone can change the proxy implementation slot through upgradeTo(address)",
+        "init/implementation-open/: the new implementation contract can be changed by calling it directly (upgradeTo(address)); the old one could not",
+        "deployment/deployment/selector-clash: Implementation selectors collide with the transparent proxy interface: upgradeTo(address)."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55203",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "A08-constructor-state",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "constructor-state",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 9365,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000002 set on the implementation; the proxy does not see it."
+        },
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000003 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000002 set on the implementation; the proxy does not see it.",
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000003 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55232",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "B01-no-pinned-block",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 9318,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55374",
+        "chainId": "31337",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "B02-rpc-unreachable",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5737,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:1",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "C01-immutables-differ-from-artifact",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5372,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55530",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "C02-near-miss-admin-names",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 4047,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55552",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "D01-admin-changed-after-pin",
+      "claim": "D",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5653,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55572",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "D02-admin-fixed-after-pin",
+      "claim": "D",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5705,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55596",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E01-oz4-open-slot0-packed",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7172,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55621",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E02-oz4-disabled-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7442,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55646",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E03-oz5-namespace-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 8014,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:55673",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E06-oz4-late-position-inherited",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7490,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56127",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E07-bool-flag-unset",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "missed",
+      "ms": 9790,
+      "checkNamedExact": false,
+      "checkNamedLoose": false,
+      "otherFindingsReported": [],
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56229",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E08-bool-flag-set-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": true,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 9632,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56310",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E09-no-initializer-constant-lookalikes",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 8470,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "init/implementation-open/: the new implementation contract can be changed by calling it directly (note()); the old one could not",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56351",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E10-oz5-ctor-consumes-reinit-2",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 8785,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56402",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E11-oz4-partially-raised-v1",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 1213,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "initializer-open/init: an unprivileged caller can initialize and change post-upgrade state"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "init/initializer-open/: an unprivileged caller can initialize and change post-upgrade state",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56451",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E13-lock-style-oz4-to-oz5-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 426,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "layout/layout: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout: slot 0 offset 1 held _initializing, now holds _legacyBusy"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "layout/layout/: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout/: slot 0 offset 1 held _initializing, now holds _legacyBusy",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56466",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E14-lock-style-change-disabled",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 399,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [
+        "layout/layout/: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout/: slot 0 offset 1 held _initializing, now holds _legacyBusy"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56483",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E15-initialized-name-is-a-counter",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": true,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 4818,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56499",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E16-oz4-initialized-before-pin",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 8043,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56529",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "E17-private-namespace-open",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 6094,
+      "checkNamedExact": false,
+      "checkNamedLoose": false,
+      "otherFindingsReported": [],
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56578",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F01-one-liar-on-admin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6289,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56617",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F02-one-liar-on-code-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6145,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56655",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F03-liar-hides-true-defect",
+      "claim": "F",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7060,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56693",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F04-one-provider-fails-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7048,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56728",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F05-no-quorum-true-defect",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7118,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56763",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "F06-provider-ignores-pin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6684,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56802",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A01-admin-slot-other-contract",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6838,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56829",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A02-proxy-admin-no-code",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "proxy-admin-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6600,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "proxy-admin-code",
+          "severity": null,
+          "detail": "The expected ProxyAdmin has no code."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/proxy-admin-code: The expected ProxyAdmin has no code."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56888",
+        "chainId": "31337",
+        "block": "4",
+        "proxy": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "proxyAdmin": "0x000000000000000000000000000000000000dEaD",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A03-implementation-slot-copy",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "implementation-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6106,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "implementation-slot",
+          "severity": null,
+          "detail": "The proxy implementation slot holds 0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512, not the reviewed baseline."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/implementation-slot: The proxy implementation slot holds 0x000000000000000000000000e7f1725e7734ce288f8367e1bb143e90bb3f0512, not the reviewed baseline."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56931",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A04-beacon-slot-set",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "beacon-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7878,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "beacon-slot",
+          "severity": null,
+          "detail": "The proxy beacon slot is set."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/beacon-slot: The proxy beacon slot is set."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:56959",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A05-baseline-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "baseline-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 9214,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "baseline-code",
+          "severity": null,
+          "detail": "The baseline implementation code on chain differs from its build artifact."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/baseline-code: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57122",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A06-candidate-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "candidate-code",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 20483,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "candidate-code",
+          "severity": null,
+          "detail": "The candidate implementation code on chain differs from its build artifact."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/candidate-code: The candidate implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57180",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A07-selector-clash-upgradeTo",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 35971,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "capability/upgrade: anyone can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "capability/upgrade: a caller with bal[caller] set can now change proxy implementation slot through upgradeTo(address), and could not change ",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through upgradeTo(address)",
+        "implementation-open/init: the new implementation contract can be changed by calling it directly (upgradeTo(address)); the old one could not"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: upgradeTo(address)."
+        }
+      ],
+      "allFindings": [
+        "upgrade/capability/: anyone can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "upgrade/capability/: a caller with bal[caller] set can now change proxy implementation slot through upgradeTo(address), and could not change it before",
+        "upgrade/upgrade/: anyone can change the proxy implementation slot through upgradeTo(address)",
+        "init/implementation-open/: the new implementation contract can be changed by calling it directly (upgradeTo(address)); the old one could not",
+        "deployment/deployment/selector-clash: Implementation selectors collide with the transparent proxy interface: upgradeTo(address)."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57212",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "A08-constructor-state",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "constructor-state",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 23659,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000002 set on the implementation; the proxy does not see it."
+        },
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000003 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000002 set on the implementation; the proxy does not see it.",
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000003 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57244",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "B01-no-pinned-block",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 9174,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57524",
+        "chainId": "31337",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "B02-rpc-unreachable",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7330,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:1",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "C01-immutables-differ-from-artifact",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6509,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57568",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "C02-near-miss-admin-names",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5101,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57591",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "D01-admin-changed-after-pin",
+      "claim": "D",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5625,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57614",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "D02-admin-fixed-after-pin",
+      "claim": "D",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5410,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57639",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E01-oz4-open-slot0-packed",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6431,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57663",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E02-oz4-disabled-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 11529,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:57690",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E03-oz5-namespace-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5418,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58005",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E06-oz4-late-position-inherited",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5990,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58030",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E07-bool-flag-unset",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "missed",
+      "ms": 9178,
+      "checkNamedExact": false,
+      "checkNamedLoose": false,
+      "otherFindingsReported": [],
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58055",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E08-bool-flag-set-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": true,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 8983,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/constructor-state: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58084",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E09-no-initializer-constant-lookalikes",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 5944,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "init/implementation-open/: the new implementation contract can be changed by calling it directly (note()); the old one could not",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58112",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E10-oz5-ctor-consumes-reinit-2",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 5398,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58136",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E11-oz4-partially-raised-v1",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 1175,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "initializer-open/init: an unprivileged caller can initialize and change post-upgrade state"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "init/initializer-open/: an unprivileged caller can initialize and change post-upgrade state",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58160",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E13-lock-style-oz4-to-oz5-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 439,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [
+        "layout/layout: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout: slot 0 offset 1 held _initializing, now holds _legacyBusy"
+      ],
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "layout/layout/: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout/: slot 0 offset 1 held _initializing, now holds _legacyBusy",
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58173",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E14-lock-style-change-disabled",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 387,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [
+        "layout/layout/: slot 0 held _initialized, now holds _legacyVersion",
+        "layout/layout/: slot 0 offset 1 held _initializing, now holds _legacyBusy"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58185",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E15-initialized-name-is-a-counter",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": true,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 4302,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58197",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E16-oz4-initialized-before-pin",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "false-no-ship",
+      "ms": 7420,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/initializers: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58217",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "E17-private-namespace-open",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 7808,
+      "checkNamedExact": false,
+      "checkNamedLoose": false,
+      "otherFindingsReported": [],
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58244",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F01-one-liar-on-admin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 11787,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58317",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F02-one-liar-on-code-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5945,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58364",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F03-liar-hides-true-defect",
+      "claim": "F",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "mustNotNoShip": false,
+      "disputed": false,
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5940,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "otherFindingsReported": [],
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512."
+        }
+      ],
+      "allFindings": [
+        "deployment/deployment/admin-slot: The proxy admin slot holds 0x0000000000000000000000009fe46736679d2d9a65f0992f2272de9f3c7fa6e0, not the expected ProxyAdmin 0xe7f1725e7734ce288f8367e1bb143e90bb3"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58398",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F04-one-provider-fails-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5768,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58429",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F05-no-quorum-true-defect",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6380,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58460",
+        "chainId": "31337",
+        "block": "6",
+        "proxy": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "F06-provider-ignores-pin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "mustNotNoShip": true,
+      "disputed": false,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6180,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "otherFindingsReported": null,
+      "deploymentFindings": [],
+      "allFindings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:58495",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    }
+  ]
+}

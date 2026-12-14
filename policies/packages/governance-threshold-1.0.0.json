@@ -1,0 +1,22 @@
+{
+  "schema": "guardefi.isl-package.v1",
+  "name": "@isl/governance-threshold",
+  "version": "1.0.0",
+  "title": "Governance threshold",
+  "scope": "Checks that a selected unsigned, zero-argument governance getter meets an approved minimum. The getter and minimum must use the same units.",
+  "parameters": [
+    { "key": "getter", "label": "Threshold getter name", "type": "identifier", "example": "getThreshold" },
+    { "key": "minimum", "label": "Minimum accepted value", "type": "uint", "minimum": "0", "maximum": "9007199254740991", "example": "2" }
+  ],
+  "source": [
+    "domain GovernanceThreshold {",
+    "  version: \"1.0.0\"",
+    "  entity State {",
+    "    {{getter}}: Int",
+    "    invariants {",
+    "      - {{getter}} >= {{minimum}}",
+    "    }",
+    "  }",
+    "}"
+  ]
+}

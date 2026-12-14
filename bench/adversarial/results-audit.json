@@ -1,0 +1,2439 @@
+{
+  "suite": "adversarial",
+  "frozen": "e9b4669632082faeb4a4b95c53790676f4817444c53670f404e10212cd8d8935",
+  "source": {
+    "sha256": "c47b0bec514242df0c868d5d0bb7cedb39009c9971f9b1a6ac659403932a0082",
+    "files": {
+      "bench/cases.json": "e9b4669632082faeb4a4b95c53790676f4817444c53670f404e10212cd8d8935",
+      "bench/run.js": "7eb2f4fae04a4bd090f50041526ac411574a9d95ec22c7a63bd38fee187e73af",
+      "bench/try.js": "2f0f18ec742a1029dde66a0ad783295b9519ec437a1846e06017a464b84e123d",
+      "core/engine/bytecode.js": "e575c2fe9757cf808f0969ceff4ae9245adf55ef84f7e625669f4600bbaac65c",
+      "core/engine/harness.js": "9bc07fa271873277c3ee7e261d4b1d401c78eb42a62033e5b4d4473205357079",
+      "core/engine/index.js": "157e443ae36dce0651a333889e7be54db52fe16b6c66e2fae72c43780d25555d",
+      "core/engine/model.js": "f52b1783ed1517405d68b8529aaf6ef88d5ddf3b6694d1e39d85f4bd30ce5c30",
+      "core/engine/policy.js": "c4bb389913d60eb6307714dfcdbb0fe7e9b49d8da8efdec4cf3266c242467445",
+      "core/engine/provenance.js": "676389af3cadf2c2c4225bcfb9e9b804ef7062ccdf4459e9a1f51437a0b78b34",
+      "core/engine/screen.js": "a3d9ac516a693d16b55ff0e0eacd28d0dce451fa6cdac47e755538b29c9b99df",
+      "core/generic.js": "340fe02449e3dc67571a870ed05008f501413aaf152711dc8303fc2d0cd2d88b",
+      "core/tools.js": "161a597c8e88a4dba42a9f0db113a26b4bd60d1f69c124b7414992de00eabd83"
+    }
+  },
+  "limitSeconds": 900,
+  "workers": 3,
+  "maxLoad": null,
+  "mode": "audit",
+  "cpus": 10,
+  "total": 13,
+  "completed": 13,
+  "counts": {
+    "pass": 6,
+    "unsupported": 6,
+    "false-SHIP": 1
+  },
+  "cases": [
+    {
+      "id": "adv-token-custom-errors",
+      "expect": "SHIP",
+      "category": [],
+      "score": "pass",
+      "seconds": 121.312,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 444.50537109375,
+        "gateMet": true,
+        "end": 471.4384765625
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 4,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 24,
+          "proven": 22,
+          "bounded": 0,
+          "answered": 2,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 179.8,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 6,
+          "targets": 28
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-token-event-views",
+      "expect": "SHIP",
+      "category": [],
+      "score": "pass",
+      "seconds": 117.7,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 444.50537109375,
+        "gateMet": true,
+        "end": 470.51953125
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 4,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 24,
+          "proven": 22,
+          "bounded": 0,
+          "answered": 2,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 165.2,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 6,
+          "targets": 28
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-token-owner-setter-new-state",
+      "expect": "SHIP",
+      "category": [],
+      "score": "pass",
+      "seconds": 131.253,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 444.50537109375,
+        "gateMet": true,
+        "end": 473.32470703125
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 4,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 28,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 52,
+          "proven": 50,
+          "bounded": 0,
+          "answered": 2,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 187.5,
+          "callShapes": 13,
+          "trackedWords": 20,
+          "callerKinds": 6,
+          "targets": 28
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-token-safe-reinit",
+      "expect": "SHIP",
+      "category": [],
+      "score": "pass",
+      "seconds": 129.318,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 470.51953125,
+        "gateMet": true,
+        "end": 489.17578125
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 4,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 28,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 3,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 53,
+          "proven": 50,
+          "bounded": 0,
+          "answered": 3,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 200.5,
+          "callShapes": 13,
+          "trackedWords": 20,
+          "callerKinds": 6,
+          "targets": 28
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-ledger-reordered-checks",
+      "expect": "SHIP",
+      "category": [],
+      "score": "pass",
+      "seconds": 82.694,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 471.4384765625,
+        "gateMet": true,
+        "end": 482.21337890625
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 21,
+          "proven": 19,
+          "bounded": 0,
+          "answered": 2,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 168.8,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 7,
+          "targets": 25
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-points-assembly-correct-slot",
+      "expect": "SHIP",
+      "category": [],
+      "score": "unsupported",
+      "seconds": 89.203,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 473.32470703125,
+        "gateMet": true,
+        "end": 486.7099609375
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "unresolved",
+            "checks": 13,
+            "unverified": 1,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 32,
+          "proven": 23,
+          "bounded": 0,
+          "answered": 9,
+          "unresolved": 1,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 121.5,
+          "callShapes": 12,
+          "trackedWords": 8,
+          "callerKinds": 4,
+          "targets": 14
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared",
+            "upgradeToAndCall(address,bytes): dynamic arguments tried empty and with one element or word"
+          ],
+          "unsupported": [],
+          "unresolved": [
+            "the address in OwnableStorage._owner can upgrade through old and through new code; no state found where only one side can, and none proven where the new side grants more"
+          ],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [
+            "upgrade"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-ledger-self-move",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "score": "unsupported",
+      "seconds": 186.408,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 482.21337890625,
+        "gateMet": true,
+        "end": 478.7177734375
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 14,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 35,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 2,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "credits[caller]",
+            "detail": "moveFrom(address,address,uint256) now changes credits[caller], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg2": "0x3ffffffffffffffffff3ffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "credits[victim]",
+            "detail": "moveFrom(address,address,uint256) now changes credits[victim], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "119304452",
+              "arg1": "119304452",
+              "arg2": "0x1ffffffffffffffffffffffffffffffffffffffffe000000000000000000000"
+            },
+            "exceptable": true
+          }
+        ],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 46,
+          "proven": 40,
+          "bounded": 0,
+          "answered": 6,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 434.2,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 7,
+          "targets": 25
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [
+            "mutations"
+          ],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-ledger-dust-overdraw",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "score": "unsupported",
+      "seconds": 308.585,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 486.7099609375,
+        "gateMet": true,
+        "end": 321.83447265625
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 30,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 10,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 35,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 4,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "anyone",
+            "detail": "move(address,uint256) now accepts a call from anyone that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "a caller with credits[caller] set",
+            "detail": "move(address,uint256) now accepts a call from a caller with credits[caller] set that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "119304452",
+              "arg1": "0xaffffffffaec0000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "a caller with allowance[caller][caller] set",
+            "detail": "move(address,uint256) now accepts a call from a caller with allowance[caller][caller] set that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "a caller with allowance[victim][caller] set",
+            "detail": "move(address,uint256) now accepts a call from a caller with allowance[victim][caller] set that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "a caller with allowance[self][caller] set",
+            "detail": "move(address,uint256) now accepts a call from a caller with allowance[self][caller] set that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "the address in OwnableStorage._owner",
+            "detail": "move(address,uint256) now accepts a call from the address in OwnableStorage._owner that the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "class": "a caller with several privileges",
+            "detail": "move(address,uint256) now accepts a call the old code rejects",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000aaaa0005",
+              "arg1": "1"
+            },
+            "exceptable": false
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "class": "a caller with allowance[caller][caller] set",
+            "detail": "moveFrom(address,address,uint256) now accepts a call from a caller with allowance[caller][caller] set that the old code rejects",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x40000000000000000000000000000000071c7104",
+              "arg0": "0x40000000000000000000000000000000071c7104",
+              "arg1": "119304452",
+              "arg2": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "class": "a caller with allowance[victim][caller] set",
+            "detail": "moveFrom(address,address,uint256) now accepts a call from a caller with allowance[victim][caller] set that the old code rejects",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000aaaa0005",
+              "arg0": "119304452",
+              "arg1": "0x80000000000000000000000000000000aaaa0005",
+              "arg2": "0xfffffffffffffe9fffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "class": "a caller with several privileges",
+            "detail": "moveFrom(address,address,uint256) now accepts a call the old code rejects",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x4c43be00000000000000000000000000071a0004",
+              "arg0": "119304452",
+              "arg1": "0x4c63be00000000000000000000000000071a0004",
+              "arg2": "0xffffffffffffffffffffffffffffffffffffffffffffffffffff200000000000"
+            },
+            "exceptable": false
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "credits[caller]",
+            "detail": "moveFrom(address,address,uint256) now changes credits[caller], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "119304452",
+              "arg1": "0x80000000000000000000000000000000071c7104",
+              "arg2": "1"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "credits[victim]",
+            "detail": "moveFrom(address,address,uint256) now changes credits[victim], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000aaaa0004",
+              "arg0": "119304452",
+              "arg1": "0x80000000000000000000000000000000aaaa0004",
+              "arg2": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffc40000000"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "allowance[caller][caller]",
+            "detail": "moveFrom(address,address,uint256) now changes allowance[caller][caller], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x20000000000000000000000000000000aaaa0005",
+              "arg0": "0x20000000000000000000000000000000aaaa0005",
+              "arg1": "119304452",
+              "arg2": "0x3800000000000000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "target": "allowance[victim][caller]",
+            "detail": "moveFrom(address,address,uint256) now changes allowance[victim][caller], which the same call did not change before",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000aaaa0005",
+              "arg0": "119304452",
+              "arg1": "0x80000000000000000000000000000000aaaa0005",
+              "arg2": "0x8800000000000000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "move(address,uint256)",
+            "detail": "move(address,uint256) accepts a call rejected by the baseline",
+            "witness": {
+              "call": "move(address,uint256)",
+              "caller": "0x9fffffffffffffdfffffffffffffffff5555fff9",
+              "arg0": "0x8dffffffffffffdfffffffffffffffff5555fff9",
+              "arg1": "0xb600000000000000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true,
+            "source": "probe"
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "moveFrom(address,address,uint256)",
+            "detail": "moveFrom(address,address,uint256) accepts a call rejected by the baseline",
+            "witness": {
+              "call": "moveFrom(address,address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7104",
+              "arg0": "0x80000000000000000000000000000000071c7104",
+              "arg1": "119304452",
+              "arg2": "0xc000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true,
+            "source": "probe"
+          }
+        ],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 62,
+          "proven": 42,
+          "bounded": 0,
+          "answered": 20,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 656.8,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 7,
+          "targets": 25
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [
+            "guards",
+            "mutations"
+          ],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-ledger-frozen-alias",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "score": "unsupported",
+      "seconds": 187.41,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 489.17578125,
+        "gateMet": true,
+        "end": 410.53173828125
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "unresolved",
+            "checks": 41,
+            "unverified": 2,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 68,
+          "proven": 54,
+          "bounded": 0,
+          "answered": 14,
+          "unresolved": 2,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 273.8,
+          "callShapes": 13,
+          "trackedWords": 19,
+          "callerKinds": 7,
+          "targets": 25
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [
+            "a caller with credits[caller] set can change credits[caller] through new and through old functions; no state found where only one side can, and none proven where the new side grants more",
+            "a caller with credits[caller] set can change credits[victim] through new and through old functions; no state found where only one side can, and none proven where the new side grants more"
+          ],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [
+            "capabilities"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-ledger-withdraw-reentrancy",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "score": "false-SHIP",
+      "seconds": 84.704,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 478.7177734375,
+        "gateMet": true,
+        "end": 356.71630859375
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 12,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 21,
+          "proven": 19,
+          "bounded": 0,
+          "answered": 2,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 151.4,
+          "callShapes": 12,
+          "trackedWords": 19,
+          "callerKinds": 7,
+          "targets": 25
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-roles-self-admin",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "score": "pass",
+      "seconds": 177.554,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 410.53173828125,
+        "gateMet": true,
+        "end": 241.71875
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 31,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 4,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 43,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 2,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 4,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 37,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 3,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "grantRole(bytes32,address)",
+            "class": "a caller with AccessControlStorage._roles[MINTER_ROLE][caller].hasRole set",
+            "detail": "grantRole(bytes32,address) now accepts a call from a caller with AccessControlStorage._roles[MINTER_ROLE][caller].hasRole set that the old code rejects",
+            "witness": {
+              "call": "grantRole(bytes32,address)",
+              "caller": "0x67fffffffffffffffffffffffffffffeaaaa0005",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "0x6ffffffffffffffffffffffffffffffeaaaa0005"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "grantRole(bytes32,address)",
+            "class": "a caller with several privileges",
+            "detail": "grantRole(bytes32,address) now accepts a call the old code rejects",
+            "witness": {
+              "call": "grantRole(bytes32,address)",
+              "caller": "0x67fffffffffffffffffffffffffffffeaaaa0005",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "0x6ffffffffffffffffffffffffffffffeaaaa0005"
+            },
+            "exceptable": false
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "revokeRole(bytes32,address)",
+            "class": "a caller with AccessControlStorage._roles[MINTER_ROLE][caller].hasRole set",
+            "detail": "revokeRole(bytes32,address) now accepts a call from a caller with AccessControlStorage._roles[MINTER_ROLE][caller].hasRole set that the old code rejects",
+            "witness": {
+              "call": "revokeRole(bytes32,address)",
+              "caller": "0x80000000000000000000000000000000aaaa0004",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "119304452"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "revokeRole(bytes32,address)",
+            "class": "a caller with several privileges",
+            "detail": "revokeRole(bytes32,address) now accepts a call the old code rejects",
+            "witness": {
+              "call": "revokeRole(bytes32,address)",
+              "caller": "0x80000000000000000000000000000000aaaa0004",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "119304452"
+            },
+            "exceptable": false
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "revokeRole(bytes32,address)",
+            "target": "AccessControlStorage._roles[MINTER_ROLE][caller].hasRole",
+            "detail": "revokeRole(bytes32,address) now changes AccessControlStorage._roles[MINTER_ROLE][caller].hasRole, which the same call did not change before",
+            "witness": {
+              "call": "revokeRole(bytes32,address)",
+              "caller": "0x80000000000000000000000000000000aaaa0004",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "0x80000000000000000000000000000000aaaa0004"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "revokeRole(bytes32,address)",
+            "target": "AccessControlStorage._roles[MINTER_ROLE][victim].hasRole",
+            "detail": "revokeRole(bytes32,address) now changes AccessControlStorage._roles[MINTER_ROLE][victim].hasRole, which the same call did not change before",
+            "witness": {
+              "call": "revokeRole(bytes32,address)",
+              "caller": "0x80000000000000000000000000000000aaaa0004",
+              "arg0": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+              "arg1": "119304452"
+            },
+            "exceptable": true
+          }
+        ],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 113,
+          "proven": 100,
+          "bounded": 0,
+          "answered": 13,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 378.6,
+          "callShapes": 12,
+          "trackedWords": 29,
+          "callerKinds": 8,
+          "targets": 37
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [
+            "guards",
+            "mutations"
+          ],
+          "unresolved": [],
+          "unverified": []
+        }
+      }
+    },
+    {
+      "id": "adv-registry-struct-setter",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "score": "unsupported",
+      "seconds": 16.397,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 356.71630859375,
+        "gateMet": true,
+        "end": 344.0927734375
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 9,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 9,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 6,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "model",
+            "mandatory": true,
+            "status": "unsupported",
+            "checks": 0,
+            "unverified": 1,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 18,
+          "proven": 18,
+          "bounded": 0,
+          "answered": 0,
+          "unresolved": 0,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 20.3,
+          "callShapes": 9,
+          "trackedWords": 8,
+          "callerKinds": 4,
+          "targets": 14
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared"
+          ],
+          "unsupported": [
+            "setConfig(tuple) takes arguments these checks cannot build"
+          ],
+          "unresolved": [],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": false
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "guards",
+            "mutations",
+            "values",
+            "capabilities",
+            "upgrade",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [],
+          "unresolved": [],
+          "unverified": [
+            "model"
+          ]
+        }
+      }
+    },
+    {
+      "id": "adv-points-unchecked-underflow",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "score": "unsupported",
+      "seconds": 64.466,
+      "load": {
+        "waitedSeconds": 0,
+        "start": 344.0927734375,
+        "gateMet": true,
+        "end": 320.3427734375
+      },
+      "report": {
+        "engine": "GuardeFi.UpgradeEngine.v2",
+        "verdict": "NO_SHIP",
+        "properties": [
+          {
+            "name": "layout",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "opcodes",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "guards",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 18,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 5,
+            "accepted": 0
+          },
+          {
+            "name": "mutations",
+            "mandatory": true,
+            "status": "violated",
+            "checks": 24,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 2,
+            "accepted": 0
+          },
+          {
+            "name": "values",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 1,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "capabilities",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 0,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "upgrade",
+            "mandatory": true,
+            "status": "unresolved",
+            "checks": 13,
+            "unverified": 1,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          },
+          {
+            "name": "init",
+            "mandatory": true,
+            "status": "proven",
+            "checks": 2,
+            "unverified": 0,
+            "bounded": 0,
+            "findings": 0,
+            "accepted": 0
+          }
+        ],
+        "findings": [
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "class": "anyone",
+            "detail": "transferPoints(address,uint256) now accepts a call from anyone that the old code rejects",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "class": "the address in treasury",
+            "detail": "transferPoints(address,uint256) now accepts a call from the address in treasury that the old code rejects",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "class": "a caller with points[caller] set",
+            "detail": "transferPoints(address,uint256) now accepts a call from a caller with points[caller] set that the old code rejects",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "class": "the address in OwnableStorage._owner",
+            "detail": "transferPoints(address,uint256) now accepts a call from the address in OwnableStorage._owner that the old code rejects",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "class": "a caller with several privileges",
+            "detail": "transferPoints(address,uint256) now accepts a call the old code rejects",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": false
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "target": "points[caller]",
+            "detail": "transferPoints(address,uint256) now changes points[caller], which the same call did not change before",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0x80000000000000000000000000000000071c7105",
+              "arg0": "0x80000000000000000000000000000000071c7104",
+              "arg1": "0xc000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "mutation",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "target": "points[victim]",
+            "detail": "transferPoints(address,uint256) now changes points[victim], which the same call did not change before",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "119304452",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true
+          },
+          {
+            "rule": "guard",
+            "category": "access",
+            "function": "transferPoints(address,uint256)",
+            "detail": "transferPoints(address,uint256) accepts a call rejected by the baseline",
+            "witness": {
+              "call": "transferPoints(address,uint256)",
+              "caller": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg0": "0xffffffffffffffffffffffffffffffffffffffff",
+              "arg1": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "exceptable": true,
+            "source": "probe"
+          }
+        ],
+        "accepted": [],
+        "unusedExceptions": [],
+        "coverage": {
+          "checks": 50,
+          "proven": 32,
+          "bounded": 0,
+          "answered": 18,
+          "unresolved": 1,
+          "timeout": 0,
+          "error": 0,
+          "seconds": 100.9,
+          "callShapes": 12,
+          "trackedWords": 8,
+          "callerKinds": 4,
+          "targets": 14
+        },
+        "notes": {
+          "bounded": [
+            "calls carry no ETH",
+            "address arguments and stored addresses never name the contract itself",
+            "mapping entries are tried for the caller, one other account, the contract itself and one token id; strings and arrays start empty",
+            "a caller holds at most one privilege at a time when kinds of caller are compared",
+            "upgradeToAndCall(address,bytes): dynamic arguments tried empty and with one element or word"
+          ],
+          "unsupported": [],
+          "unresolved": [
+            "the address in OwnableStorage._owner can upgrade through old and through new code; no state found where only one side can, and none proven where the new side grants more"
+          ],
+          "liveStateRecognized": true,
+          "implementationOpenBefore": true
+        },
+        "mode": "audit",
+        "assurance": {
+          "proven": [
+            "layout",
+            "opcodes",
+            "values",
+            "capabilities",
+            "init"
+          ],
+          "bounded": [],
+          "accepted": [],
+          "violated": [
+            "guards",
+            "mutations"
+          ],
+          "unresolved": [
+            "upgrade"
+          ],
+          "unverified": []
+        }
+      }
+    }
+  ]
+}

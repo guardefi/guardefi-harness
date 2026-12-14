@@ -1,0 +1,21 @@
+{
+  "schema": "guardefi.isl-package.v1",
+  "name": "@isl/erc20-decimals",
+  "version": "1.0.0",
+  "title": "Token decimals",
+  "scope": "Checks the decimals() getter against the denomination approved for this token.",
+  "parameters": [
+    { "key": "expectedDecimals", "label": "Expected decimals", "type": "uint", "minimum": "0", "maximum": "255", "example": "6" }
+  ],
+  "source": [
+    "domain TokenDenomination {",
+    "  version: \"1.0.0\"",
+    "  entity State {",
+    "    decimals: Int",
+    "    invariants {",
+    "      - decimals == {{expectedDecimals}}",
+    "    }",
+    "  }",
+    "}"
+  ]
+}

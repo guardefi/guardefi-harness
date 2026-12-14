@@ -1,0 +1,104 @@
+{
+  "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v1.schema.json",
+  "context": {
+    "$id": "GuardeFi SafeReleaseGuard v3",
+    "eip712": {
+      "domain": {
+        "name": "GuardeFi SafeReleaseGuard",
+        "version": "3"
+      },
+      "schemas": [
+        {
+          "primaryType": "ReleaseApproval",
+          "types": {
+            "EIP712Domain": [
+              { "name": "name", "type": "string" },
+              { "name": "version", "type": "string" },
+              { "name": "chainId", "type": "uint256" },
+              { "name": "verifyingContract", "type": "address" }
+            ],
+            "ReleaseApproval": [
+              { "name": "safe", "type": "address" },
+              { "name": "specHash", "type": "bytes32" },
+              { "name": "callTarget", "type": "address" },
+              { "name": "proxy", "type": "address" },
+              { "name": "baseline", "type": "address" },
+              { "name": "baselineCodehash", "type": "bytes32" },
+              { "name": "candidate", "type": "address" },
+              { "name": "candidateCodehash", "type": "bytes32" },
+              { "name": "value", "type": "uint256" },
+              { "name": "calldataHash", "type": "bytes32" },
+              { "name": "receiptCommitment", "type": "bytes32" },
+              { "name": "policyHash", "type": "bytes32" },
+              { "name": "safeNonce", "type": "uint256" },
+              { "name": "guardNonce", "type": "uint256" },
+              { "name": "expiresAt", "type": "uint256" }
+            ]
+          }
+        },
+        {
+          "primaryType": "GovernanceApproval",
+          "types": {
+            "EIP712Domain": [
+              { "name": "name", "type": "string" },
+              { "name": "version", "type": "string" },
+              { "name": "chainId", "type": "uint256" },
+              { "name": "verifyingContract", "type": "address" }
+            ],
+            "GovernanceApproval": [
+              { "name": "safe", "type": "address" },
+              { "name": "target", "type": "address" },
+              { "name": "calldataHash", "type": "bytes32" },
+              { "name": "safeNonce", "type": "uint256" },
+              { "name": "govNonce", "type": "uint256" },
+              { "name": "expiresAt", "type": "uint256" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "GuardeFi"
+  },
+  "display": {
+    "formats": {
+      "ReleaseApproval(address safe,bytes32 specHash,address callTarget,address proxy,address baseline,bytes32 baselineCodehash,address candidate,bytes32 candidateCodehash,uint256 value,bytes32 calldataHash,bytes32 receiptCommitment,bytes32 policyHash,uint256 safeNonce,uint256 guardNonce,uint256 expiresAt)": {
+        "intent": "Approve contract upgrade",
+        "fields": [
+          { "path": "proxy", "label": "Upgraded contract", "format": "addressName", "params": { "types": ["contract"], "sources": ["local", "ens"] } },
+          { "path": "candidate", "label": "New implementation", "format": "addressName", "params": { "types": ["contract"], "sources": ["local", "ens"] } },
+          { "path": "candidateCodehash", "label": "New code hash", "format": "raw" },
+          { "path": "baseline", "label": "Current implementation", "format": "addressName", "params": { "types": ["contract"], "sources": ["local", "ens"] } },
+          { "path": "baselineCodehash", "label": "Current code hash", "format": "raw" },
+          { "path": "callTarget", "label": "Called contract", "format": "addressName", "params": { "types": ["contract"], "sources": ["local", "ens"] } },
+          { "path": "value", "label": "ETH sent", "format": "amount" },
+          { "path": "calldataHash", "label": "Call data hash", "format": "raw" },
+          { "path": "safe", "label": "Executing Safe", "format": "addressName", "params": { "types": ["wallet"], "sources": ["local", "ens"] } },
+          { "path": "safeNonce", "label": "Safe nonce", "format": "raw" },
+          { "path": "guardNonce", "label": "Upgrade nonce", "format": "raw" },
+          { "path": "expiresAt", "label": "Valid until", "format": "date", "params": { "encoding": "timestamp" } },
+          { "path": "receiptCommitment", "label": "Release receipt", "format": "raw" },
+          { "path": "specHash", "label": "Spec hash", "format": "raw" },
+          { "path": "policyHash", "label": "Policy hash", "format": "raw" }
+        ],
+        "required": [
+          "proxy", "candidate", "candidateCodehash", "baseline", "baselineCodehash", "callTarget", "value",
+          "calldataHash", "safe", "safeNonce", "guardNonce", "expiresAt", "receiptCommitment", "specHash", "policyHash"
+        ]
+      },
+      "GovernanceApproval(address safe,address target,bytes32 calldataHash,uint256 safeNonce,uint256 govNonce,uint256 expiresAt)": {
+        "intent": "Approve guard governance change",
+        "fields": [
+          { "path": "target", "label": "Changed contract", "format": "addressName", "params": { "types": ["wallet", "contract"], "sources": ["local", "ens"] } },
+          { "path": "calldataHash", "label": "Call data hash", "format": "raw" },
+          { "path": "safe", "label": "Executing Safe", "format": "addressName", "params": { "types": ["wallet"], "sources": ["local", "ens"] } },
+          { "path": "safeNonce", "label": "Safe nonce", "format": "raw" },
+          { "path": "govNonce", "label": "Governance nonce", "format": "raw" },
+          { "path": "expiresAt", "label": "Valid until", "format": "date", "params": { "encoding": "timestamp" } }
+        ],
+        "required": ["target", "calldataHash", "safe", "safeNonce", "govNonce", "expiresAt"]
+      }
+    }
+  }
+}

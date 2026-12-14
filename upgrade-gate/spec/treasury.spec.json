@@ -1,0 +1,27 @@
+{
+  "name": "Treasury",
+  "version": 1,
+  "storage": { "owner": 0, "totalSupply": 1, "balanceOf": 2 },
+  "allowedFunctions": [
+    "owner()",
+    "totalSupply()",
+    "balanceOf(address)",
+    "initialize(address)",
+    "mint(address,uint256)",
+    "burn(uint256)"
+  ],
+  "properties": [
+    "check_layout",
+    "check_mint_onlyOwner",
+    "check_mint_conserves",
+    "check_burn_conserves",
+    "check_owner_frozen"
+  ],
+  "twins": {
+    "Spec_TwinShiftedLayout": "check_layout",
+    "Spec_TreasuryV2NoGuard": "check_mint_onlyOwner",
+    "Spec_TwinWrongMint": "check_mint_conserves",
+    "Spec_TwinWrongBurn": "check_burn_conserves",
+    "Spec_TwinReinit": "check_owner_frozen"
+  }
+}

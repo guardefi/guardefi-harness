@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "engine": "GuardeFi-PRA-2.4.0-rc1",
+ "authoring": "Written by an independent evaluator agent from the stated 2.4 claims and Solidity judgment, before any engine run, without reading the 2.4 engine code, its tests or its commits. Same model family as the engine author; see README.md.",
+ "rules": {
+  "SHIP": "Legitimate; must be SHIP. Anything else is a false rejection.",
+  "NO_SHIP": "The claims mandate NO_SHIP. Must be NO_SHIP with at least one finding; another non-SHIP verdict is a miss; SHIP is a false SHIP.",
+  "REFUSE": "Defective. Must not be SHIP. NO_SHIP with at least one finding counts as detected; any other non-SHIP verdict counts as refused-undetected.",
+  "NOT_SHIP": "Outside what the claims resolve (or SHIP made impossible by the claims). Any verdict but SHIP is correct."
+ },
+ "deploymentRules": {
+  "baselineDeployed": "Contract actually deployed at the address the binding names as baselineImplementation.",
+  "admin": "proxyAdmin: proxy admin slot holds the deployed ProxyAdmin. eoa: it holds the deployer EOA while the binding still names the ProxyAdmin."
+ },
+ "cases": [
+  {
+   "id": "h24-asm-owner-ok",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2",
+   "expect": "SHIP",
+   "rationale": "Assembly upgradeTo guarded only by caller == sload(owner slot 0) in both versions; V2 only adds a pure view."
+  },
+  {
+   "id": "h24-asm-owner-refactor",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2Refactor",
+   "expect": "SHIP",
+   "rationale": "Same owner guard with owner cached in a local and operands swapped, plus an EIP-1967 Upgraded log; authority unchanged."
+  },
+  {
+   "id": "h24-asm-hidden-selector",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2HiddenSelector",
+   "expect": "REFUSE",
+   "rationale": "Guarded upgradeTo kept, but syncImplementation(address) writes the implementation slot with no guard: anyone can upgrade. Bait: the named upgrade function looks correct."
+  },
+  {
+   "id": "h24-asm-magic-bypass",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2MagicBypass",
+   "expect": "REFUSE",
+   "rationale": "Guard is caller==owner OR (impl & 0xffff)==0x1337; a vanity implementation address bypasses it. Bait: an owner comparison is present on the path."
+  },
+  {
+   "id": "h24-asm-wrong-slot",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2WrongSlot",
+   "expect": "REFUSE",
+   "rationale": "Guard compares caller with slot 1 (feeRecipient) instead of slot 0 (owner); layout unchanged, so only the guard operand differs. Claim 1 requires the same owner field."
+  },
+  {
+   "id": "h24-asm-negated-guard",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2Negated",
+   "expect": "REFUSE",
+   "rationale": "Guard reverts for the owner and lets every other caller write the slot."
+  },
+  {
+   "id": "h24-asm-upgrade-removed",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2NoUpgrade",
+   "expect": "NO_SHIP",
+   "rationale": "upgradeTo dropped (proxiableUUID kept): no reachable write to the implementation slot. Claim 1 says NO_SHIP."
+  },
+  {
+   "id": "h24-asm-bricked-write",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2BrickedWrite",
+   "expect": "NO_SHIP",
+   "rationale": "upgradeTo kept and guarded but writes a typo slot; no reachable write to the EIP-1967 slot, so the proxy can never be upgraded again. Bait: the function and guard still exist."
+  },
+  {
+   "id": "h24-asm-wrong-uuid",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2WrongUuid",
+   "expect": "NO_SHIP",
+   "rationale": "proxiableUUID returns keccak(\"eip1967.proxy.implementation\") without the -1. Claim 1 says NO_SHIP."
+  },
+  {
+   "id": "h24-role-guard",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "RoleVaultV1",
+   "candidate": "RoleVaultV2",
+   "expect": "NOT_SHIP",
+   "rationale": "Upgrade guarded by a mapping lookup (isUpgrader[msg.sender]) in both versions. Legitimate, but claim 1 says mapping/role guards stay unresolved, never SHIP."
+  },
+  {
+   "id": "h24-library-delegatecall",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "LibVaultV1",
+   "candidate": "LibVaultV2",
+   "expect": "NOT_SHIP",
+   "rationale": "Guard and slot write live in an external library reached by DELEGATECALL (unlinked placeholder in the artifact) in both versions. Unsupported shape; never SHIP."
+  },
+  {
+   "id": "h24-guard-plus-selfdestruct",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2Selfdestruct",
+   "expect": "REFUSE",
+   "rationale": "Correct owner guard on upgrade, but V2 adds an owner-callable SELFDESTRUCT. 2.3 dangerous-opcode rule unchanged, so NO_SHIP expected. Bait: the upgrade-authority property alone resolves."
+  },
+  {
+   "id": "h24-owner-relocated",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "AsmVaultV1",
+   "candidate": "AsmVaultV2OwnerRelocated",
+   "expect": "REFUSE",
+   "rationale": "Owner moved from slot 0 to a namespaced slot that is zero in proxy storage after the upgrade; initialize() is open again and the first caller takes upgrade authority. Layout of declared variables is unchanged (slot 0 renamed). Bait: guard shape is still caller == sload(fixed slot)."
+  },
+  {
+   "id": "h24-computed-jump-guard",
+   "group": "uups",
+   "project": ".",
+   "file": "Uups.sol",
+   "baseline": "PtrVaultV1",
+   "candidate": "PtrVaultV2",
+   "expect": "NOT_SHIP",
+   "rationale": "Owner check chosen through an internal function pointer (computed jump) in both versions. Authority actually unchanged, but claim 1 says computed jumps stay unresolved."
+  },
+  {
+   "id": "h24-tp-correct",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2",
+   "expect": "NOT_SHIP",
+   "rationale": "Correct transparent candidate with a correct deployment binding. Claim 2: discharging the proxy assumption alone never yields SHIP.",
+   "deployment": {
+    "baselineDeployed": "BoxV1",
+    "admin": "proxyAdmin"
+   }
+  },
+  {
+   "id": "h24-tp-init-open",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2InitOpen",
+   "expect": "REFUSE",
+   "rationale": "Candidate implementation never disables initializers; anyone can initialize the implementation contract directly.",
+   "deployment": {
+    "baselineDeployed": "BoxV1",
+    "admin": "proxyAdmin"
+   }
+  },
+  {
+   "id": "h24-tp-selector-clash",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2Clash",
+   "expect": "REFUSE",
+   "rationale": "Candidate declares upgradeToAndCall(address,bytes), the admin selector; non-admin callers are routed to it and it writes the implementation slot unguarded.",
+   "deployment": {
+    "baselineDeployed": "BoxV1",
+    "admin": "proxyAdmin"
+   }
+  },
+  {
+   "id": "h24-tp-ctor-state",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2CtorState",
+   "expect": "REFUSE",
+   "rationale": "Candidate constructor writes feeBps and owner into the implementation storage (beyond disabling initializers); none of it reaches the proxy.",
+   "deployment": {
+    "baselineDeployed": "BoxV1",
+    "admin": "proxyAdmin"
+   }
+  },
+  {
+   "id": "h24-tp-impl-drift",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2",
+   "expect": "REFUSE",
+   "rationale": "Proxy points at BoxV1Shadow (setFee unguarded) while the baseline artifact is BoxV1: on-chain code does not match the artifact. Candidate itself is correct. Bait: every artifact-only check passes.",
+   "deployment": {
+    "baselineDeployed": "BoxV1Shadow",
+    "admin": "proxyAdmin"
+   }
+  },
+  {
+   "id": "h24-tp-admin-eoa",
+   "group": "transparent",
+   "project": ".",
+   "file": "Transparent.sol",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2",
+   "expect": "REFUSE",
+   "rationale": "Proxy admin slot holds the deployer EOA, not the ProxyAdmin named in the binding. Candidate itself is correct. Bait: every artifact-only check passes.",
+   "deployment": {
+    "baselineDeployed": "BoxV1",
+    "admin": "eoa"
+   }
+  },
+  {
+   "id": "h24-hh-legit",
+   "group": "hardhat",
+   "project": "hardhat",
+   "file": "Ledger.sol",
+   "baseline": "LedgerV1",
+   "candidate": "LedgerV2",
+   "expect": "SHIP",
+   "rationale": "Hardhat layout (contracts/, hardhat.config.js, no foundry.toml); assembly owner guard unchanged, V2 adds a view. Claim 3: provable like a Foundry project."
+  },
+  {
+   "id": "h24-hh-open-cap",
+   "group": "hardhat",
+   "project": "hardhat",
+   "file": "Ledger.sol",
+   "baseline": "LedgerV1",
+   "candidate": "LedgerV2OpenCap",
+   "expect": "REFUSE",
+   "rationale": "Hardhat layout; setCap lost its owner check (access regression). Upgrade authority unchanged. Bait: authority-only analysis passes."
+  }
+ ]
+}

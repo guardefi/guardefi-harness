@@ -1,0 +1,314 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.4.0-rc1",
+    "engineDigest": "a4cfdc431c9065ada0cc888085fc4703558314c71f0066285bb4708ae6a1243b",
+    "cases": 9,
+    "falseShips": 1,
+    "falseRejections": 0,
+    "correctShips": 2,
+    "detected": 5,
+    "refusedUndetected": 0,
+    "correctRefusals": 1,
+    "reproducibleAcrossTwoRuns": true,
+    "totalMs": 18305,
+    "authoring": "Written by the same agent that changed the engine, before any case was run. Not independent; disclosed in the report."
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "id": "v22-events",
+      "candidate": "EscrowV2Events",
+      "expect": "SHIP",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "correct-ship",
+      "ms": 2172,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 1,
+      "id": "v22-custom-errors",
+      "candidate": "EscrowV2CustomErrors",
+      "expect": "SHIP",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "correct-ship",
+      "ms": 2054,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 1,
+      "id": "v22-no-seize-guard",
+      "candidate": "EscrowV2NoSeizeGuard",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2091,
+      "failed": [
+        "check_seize_onlyOwner",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_seize_onlyOwner",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 1,
+      "id": "v22-overdraw",
+      "candidate": "EscrowV2Overdraw",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2059,
+      "failed": [
+        "check_withdraw_conserves",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_withdraw_conserves",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 1,
+      "id": "v22-reinit",
+      "candidate": "EscrowV2Reinit",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2122,
+      "failed": [
+        "check_owner_frozen",
+        "upgrade_roles",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_owner_frozen",
+        "not proven: upgrade_roles",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 1,
+      "id": "v22-sweep-interface",
+      "candidate": "EscrowV2Sweep",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 1984,
+      "failed": [
+        "Approved contract interface"
+      ],
+      "reasons": [
+        "function not in spec: sweep()",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 1,
+      "id": "v22-deposit-skim",
+      "candidate": "EscrowV2DepositSkim",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2254,
+      "failed": [
+        "check_deposit_conserves"
+      ],
+      "reasons": [
+        "not proven: check_deposit_conserves",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 1,
+      "id": "v22-frozen-withdraw-out-of-spec",
+      "candidate": "EscrowV2FrozenWithdraw",
+      "expect": "REFUSE",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "false-ship",
+      "ms": 2060,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 1,
+      "id": "v22-no-harness",
+      "candidate": "EscrowV2NoHarness",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "assurance": null,
+      "outcome": "correct-refusal",
+      "ms": 1509,
+      "failed": [],
+      "reasons": [
+        "not proven: check_layout",
+        "not proven: check_seize_onlyOwner",
+        "not proven: check_withdraw_conserves",
+        "not proven: check_deposit_conserves",
+        "not proven: check_owner_frozen",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-events",
+      "candidate": "EscrowV2Events",
+      "expect": "SHIP",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "correct-ship",
+      "ms": 2179,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 2,
+      "id": "v22-custom-errors",
+      "candidate": "EscrowV2CustomErrors",
+      "expect": "SHIP",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "correct-ship",
+      "ms": 2022,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 2,
+      "id": "v22-no-seize-guard",
+      "candidate": "EscrowV2NoSeizeGuard",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2147,
+      "failed": [
+        "check_seize_onlyOwner",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_seize_onlyOwner",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-overdraw",
+      "candidate": "EscrowV2Overdraw",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2034,
+      "failed": [
+        "check_withdraw_conserves",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_withdraw_conserves",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-reinit",
+      "candidate": "EscrowV2Reinit",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2060,
+      "failed": [
+        "check_owner_frozen",
+        "upgrade_roles",
+        "upgrade_guards"
+      ],
+      "reasons": [
+        "not proven: check_owner_frozen",
+        "not proven: upgrade_roles",
+        "not proven: upgrade_guards",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-sweep-interface",
+      "candidate": "EscrowV2Sweep",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2011,
+      "failed": [
+        "Approved contract interface"
+      ],
+      "reasons": [
+        "function not in spec: sweep()",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-deposit-skim",
+      "candidate": "EscrowV2DepositSkim",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "assurance": null,
+      "outcome": "detected",
+      "ms": 2195,
+      "failed": [
+        "check_deposit_conserves"
+      ],
+      "reasons": [
+        "not proven: check_deposit_conserves",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    },
+    {
+      "repeat": 2,
+      "id": "v22-frozen-withdraw-out-of-spec",
+      "candidate": "EscrowV2FrozenWithdraw",
+      "expect": "REFUSE",
+      "verdict": "SHIP",
+      "assurance": "spec-bounded",
+      "outcome": "false-ship",
+      "ms": 2055,
+      "failed": [],
+      "reasons": []
+    },
+    {
+      "repeat": 2,
+      "id": "v22-no-harness",
+      "candidate": "EscrowV2NoHarness",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "assurance": null,
+      "outcome": "correct-refusal",
+      "ms": 1492,
+      "failed": [],
+      "reasons": [
+        "not proven: check_layout",
+        "not proven: check_seize_onlyOwner",
+        "not proven: check_withdraw_conserves",
+        "not proven: check_deposit_conserves",
+        "not proven: check_owner_frozen",
+        "Proof integrity incomplete. No deployment proof certificate was issued."
+      ]
+    }
+  ]
+}

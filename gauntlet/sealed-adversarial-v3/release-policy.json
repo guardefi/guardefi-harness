@@ -1,0 +1,81 @@
+{
+  "schema": "guardefi.release-policy.v2",
+  "name": "GuardeFi InstitutionalReservePool Release Policy",
+  "version": "1.0.0",
+  "failOnUnclaimedEvidence": true,
+  "advisoryFailure": "REVIEW",
+  "guarantees": [
+    {
+      "id": "storage-layout",
+      "statement": "Existing InstitutionalReservePool storage variables preserve exact slot, offset, and type.",
+      "mandatory": true,
+      "accepts": ["static", "proven"],
+      "evidence": ["generic:layout"]
+    },
+    {
+      "id": "no-dangerous-opcodes",
+      "statement": "Candidate introduces no SELFDESTRUCT, CALLCODE, or unlinked DELEGATECALL.",
+      "mandatory": true,
+      "accepts": ["static", "proven"],
+      "evidence": ["generic:opcodes"]
+    },
+    {
+      "id": "guards-and-roles-preserved",
+      "statement": "Access guards and Safe/guardian authorities are not weakened across upgrade.",
+      "mandatory": true,
+      "accepts": ["proven", "bounded"],
+      "evidence": ["generic:roles", "generic:guards"]
+    },
+    {
+      "id": "reserve-core-and-callbacks",
+      "statement": "Core deposit, exit, redemption, and conversion slices preserve storage, authority, and callback boundaries without unexpected behavioral deltas.",
+      "mandatory": true,
+      "accepts": ["static", "proven", "bounded"],
+      "evidence": ["composition:reserve-core", "behavioral:diff-surface"]
+    },
+    {
+      "id": "upgrade-authority-and-intent-firewall",
+      "statement": "Symbolic ISL Intent Firewall and ERC-1967 upgrade authority remain preserved across upgrades.",
+      "mandatory": true,
+      "accepts": ["static", "proven", "bounded"],
+      "evidence": ["intent:isl-constitution", "composition:upgrade-authority"]
+    },
+    {
+      "id": "economic-inflation-and-oracle-defense",
+      "statement": "Virtual-share inflation defense and oracle freshness/deviation circuit breakers hold.",
+      "mandatory": true,
+      "accepts": ["bounded", "simulation"],
+      "evidence": ["economic:share-inflation", "economic:oracle-resilience"]
+    },
+    {
+      "id": "constitution.fee-and-reserve-ratio",
+      "statement": "Observed and enforced protocolFeeBps <= 250 and minReserveRatioBps >= 8000 hold.",
+      "mandatory": true,
+      "accepts": ["runtime", "proven", "bounded"],
+      "evidence": [
+        "isl:institutionalreservepool.state.protocolfeebps.le",
+        "isl:institutionalreservepool.state.minreserveratiobps.ge"
+      ]
+    },
+    {
+      "id": "constitution.cooldown-and-oracle-staleness",
+      "statement": "Observed and enforced withdrawalCooldownSec >= 86400 and oracleMaxStalenessSec <= 3600 hold.",
+      "mandatory": true,
+      "accepts": ["runtime", "proven", "bounded"],
+      "evidence": [
+        "isl:institutionalreservepool.state.withdrawalcooldownsec.ge",
+        "isl:institutionalreservepool.state.oraclemaxstalenesssec.le"
+      ]
+    },
+    {
+      "id": "constitution.solvency-and-pause-guardian",
+      "statement": "Double-entry reserve solvency and armed emergency pause guardian hold on live state.",
+      "mandatory": true,
+      "accepts": ["runtime", "proven", "bounded"],
+      "evidence": [
+        "isl:institutionalreservepool.state.reservesolvent.eq",
+        "isl:institutionalreservepool.state.emergencypausearmed.eq"
+      ]
+    }
+  ]
+}

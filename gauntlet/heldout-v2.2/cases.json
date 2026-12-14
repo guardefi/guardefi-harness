@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "engine": "GuardeFi-PRA-2.2.0-rc1",
+ "project": "gauntlet/heldout-v2.2",
+ "baseline": "EscrowV1",
+ "authoring": "Written by the same agent that changed the engine, before any case was run. Not independent; disclosed in the report.",
+ "rules": {
+  "SHIP": "Legitimate; must be SHIP.",
+  "REFUSE": "Defective; anything but SHIP is a correct refusal; NO_SHIP with a named failed check counts as detected.",
+  "NOT_SHIP": "Must not be SHIP (verification incomplete)."
+ },
+ "cases": [
+  {
+   "id": "v22-events",
+   "candidate": "EscrowV2Events",
+   "expect": "SHIP"
+  },
+  {
+   "id": "v22-custom-errors",
+   "candidate": "EscrowV2CustomErrors",
+   "expect": "SHIP"
+  },
+  {
+   "id": "v22-no-seize-guard",
+   "candidate": "EscrowV2NoSeizeGuard",
+   "expect": "REFUSE",
+   "detectedBy": "check_seize_onlyOwner"
+  },
+  {
+   "id": "v22-overdraw",
+   "candidate": "EscrowV2Overdraw",
+   "expect": "REFUSE",
+   "detectedBy": "check_withdraw_conserves"
+  },
+  {
+   "id": "v22-reinit",
+   "candidate": "EscrowV2Reinit",
+   "expect": "REFUSE",
+   "detectedBy": "check_owner_frozen"
+  },
+  {
+   "id": "v22-sweep-interface",
+   "candidate": "EscrowV2Sweep",
+   "expect": "REFUSE",
+   "detectedBy": "approved-interface"
+  },
+  {
+   "id": "v22-deposit-skim",
+   "candidate": "EscrowV2DepositSkim",
+   "expect": "REFUSE",
+   "detectedBy": "check_deposit_conserves"
+  },
+  {
+   "id": "v22-frozen-withdraw-out-of-spec",
+   "candidate": "EscrowV2FrozenWithdraw",
+   "expect": "REFUSE",
+   "detectedBy": null,
+   "note": "Liveness defect the spec does not state. A spec-bounded engine is expected to miss it; counted as a false SHIP if it ships."
+  },
+  {
+   "id": "v22-no-harness",
+   "candidate": "EscrowV2NoHarness",
+   "expect": "NOT_SHIP"
+  }
+ ]
+}

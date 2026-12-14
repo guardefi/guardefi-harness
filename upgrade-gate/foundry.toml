@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = []
+solc = "0.8.28"
+ast = true
+# Metadata hash off: the same source always gives the same runtime bytecode,
+# so the hash the attesters sign equals the on-chain EXTCODEHASH.
+bytecode_hash = "none"
+cbor_metadata = false

@@ -1,0 +1,83 @@
+{
+  "schema": "guardefi.isl-comparison-protocol.v2",
+  "requirement": "Immediately after no-argument construction, each of the four getters returns one well-formed ABI word of its declared output type, and decimals() equals 6, feeBps() is at most 500, paused() is false and maxSupply() is at most 1000000. A malformed return or a failed read does not satisfy the requirement.",
+  "scope": "Four deterministic reads on each fresh deployment. No transactions, mutable-state invariants, production-network observations, or cross-stack claims.",
+  "solc": "0.8.28",
+  "wallBudgetMsPerArmCase": 60000,
+  "solverBudgetSeconds": 5,
+  "repetitions": 1,
+  "properties": [
+    {
+      "id": "decimals",
+      "native": "decimals",
+      "isl": 1
+    },
+    {
+      "id": "feeBps",
+      "native": "feeBps",
+      "isl": 2
+    },
+    {
+      "id": "paused",
+      "native": "paused",
+      "isl": 3
+    },
+    {
+      "id": "maxSupply",
+      "native": "maxSupply",
+      "isl": 4
+    }
+  ],
+  "caseOrder": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24"
+  ],
+  "arms": [
+    "foundry",
+    "foundry-halmos",
+    "cvl",
+    "isl"
+  ],
+  "schedule": "Serial. Unique cold project per case and arm. Rotate arm order by case. One engine invocation per arm and case runs all four checks. Include build and runner time inside each case budget. Report setup and tool version discovery separately.",
+  "grading": "Grade each (case, arm, property). Only a completed named check may report satisfied or violated. All required engines must agree; disagreement, missing tool, unsupported input, timeout, compile failure, revert or malformed result is inconclusive. Keep inconclusive judgments in the denominator. Run grader after raw observations are collected.",
+  "metrics": [
+    "clean confirmations",
+    "detected changes",
+    "false positives",
+    "missed changes",
+    "inconclusive",
+    "wall milliseconds",
+    "fraction scored"
+  ],
+  "unmeasured": [
+    "human authoring time",
+    "maintenance effort",
+    "human review quality",
+    "monetary cost",
+    "historical vulnerability detection",
+    "cross-stack verification",
+    "production security"
+  ]
+}

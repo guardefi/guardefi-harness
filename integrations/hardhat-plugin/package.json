@@ -1,0 +1,19 @@
+{
+  "name": "@guardefi/hardhat",
+  "version": "0.1.0",
+  "description": "Hardhat tasks for GuardeFi upgrade verification, storage layout diffs, and Hunter2 semantic triage",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "keywords": [
+    "hardhat",
+    "hardhat-plugin",
+    "solidity",
+    "security",
+    "upgrades",
+    "formal-verification",
+    "guardefi"
+  ],
+  "peerDependencies": {
+    "hardhat": ">=2.14.0"
+  }
+}

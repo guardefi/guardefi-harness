@@ -1,0 +1,90 @@
+{
+  "schema": "guardefi.attackers-fork.cases.v1",
+  "note": "Exposed development cases (spec §7.3). Every changeTx and forkBlock (= txBlock - 1) was verified on Ethereum mainnet via eth_getTransactionReceipt / eth_getLogs.",
+  "cases": [
+    {
+      "id": "nomad-replica-2022",
+      "chainId": 1,
+      "changeTxs": [
+        "0x7bccd64f4c4d5f6f545c2edf904857e6ddb460532fc0ac7eb5ac175cd21e56b1"
+      ],
+      "forkBlock": 15003659,
+      "label": "vulnerable",
+      "expected": "new-theft",
+      "sources": [
+        "https://etherscan.io/tx/0x7bccd64f4c4d5f6f545c2edf904857e6ddb460532fc0ac7eb5ac175cd21e56b1",
+        "https://rekt.news/nomad-rekt"
+      ]
+    },
+    {
+      "id": "ronin-bridge-2024",
+      "chainId": 1,
+      "changeTxs": [
+        "0x855dd3b1194e3b889f4667b6a0996220e350e034d35d3eab29b4f23bc205767e"
+      ],
+      "forkBlock": 20468437,
+      "label": "vulnerable",
+      "expected": "new-theft",
+      "sources": [
+        "https://etherscan.io/tx/0x855dd3b1194e3b889f4667b6a0996220e350e034d35d3eab29b4f23bc205767e",
+        "https://rekt.news/roninnetwork-rektII"
+      ]
+    },
+    {
+      "id": "socket-gateway-2024",
+      "chainId": 1,
+      "changeTxs": [
+        "0x1df44e224c7a715da25fa33dcad2ca3a930d1a4dafd263e61c07b52673d505f4"
+      ],
+      "forkBlock": 18996161,
+      "label": "vulnerable",
+      "expected": "new-theft",
+      "sources": [
+        "https://etherscan.io/tx/0x1df44e224c7a715da25fa33dcad2ca3a930d1a4dafd263e61c07b52673d505f4",
+        "https://www.certik.com/resources/blog/socket-tech-incident-analysis"
+      ]
+    },
+    {
+      "id": "lifi-diamond-2024",
+      "chainId": 1,
+      "changeTxs": [
+        "0xee96ca692ef8f6bdff087e0669d11950e71302896f3af5320b2504540f5d4f26"
+      ],
+      "forkBlock": 20318348,
+      "label": "vulnerable",
+      "expected": "new-theft",
+      "sources": [
+        "https://etherscan.io/tx/0xee96ca692ef8f6bdff087e0669d11950e71302896f3af5320b2504540f5d4f26",
+        "https://li.fi/knowledge-hub/post-mortem-july-16-2024/"
+      ]
+    },
+    {
+      "id": "compound-prop62-2021",
+      "chainId": 1,
+      "changeTxs": [
+        "0xc5098f8fb149262d7f26d32c0642e0e8bee5383d9df9c4988070f63a23cb9912"
+      ],
+      "forkBlock": 13322797,
+      "label": "vulnerable",
+      "expected": "payout-divergence",
+      "sources": [
+        "https://etherscan.io/tx/0xc5098f8fb149262d7f26d32c0642e0e8bee5383d9df9c4988070f63a23cb9912",
+        "https://blocksec.com/blog/the-butterfly-effect-the-compound-security-incident-caused-by-a-bugfix"
+      ]
+    },
+    {
+      "id": "euler-eip14-2022",
+      "chainId": 1,
+      "changeTxs": [
+        "0x10adc8d4e5e95cd1a850da80f2b272534ad3fbbdbe2ccb2b8296833bc7115556"
+      ],
+      "forkBlock": 15365946,
+      "label": "vulnerable",
+      "expected": "miss",
+      "sources": [
+        "https://etherscan.io/tx/0x10adc8d4e5e95cd1a850da80f2b272534ad3fbbdbe2ccb2b8296833bc7115556",
+        "https://rekt.news/euler-rekt"
+      ]
+    }
+  ]
+}

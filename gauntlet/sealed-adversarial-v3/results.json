@@ -1,0 +1,377 @@
+{
+  "schema": "guardefi.sealed-adversarial-results.v3",
+  "protocolFamily": "InstitutionalReservePool",
+  "evaluatedAt": "2026-11-28T00:59:57.613Z",
+  "engineVersion": "GuardeFi-PRA-2.5.0-rc1",
+  "engineDigest": "a570ed2ba603d79e618363374c21c073d0397ba18a38d473d13abf29eb8fdd26",
+  "corpusManifest": {
+    "fileCount": 6,
+    "corpusDigest": "c9a1ca64755caab4c1d2386e559692d4be729f18ce7d8e5ebd93bf49f68a86d0",
+    "files": {
+      "constitution.isl": "27fc0cac21b18521d5e7dddbbda736ad497c2623926b6205f23a35cbbb25a347",
+      "foundry.toml": "a2a67412b04d8396775a7bd13a20c140b4a6acf8b1dfdfa3d2f5e1e8bb2d5584",
+      "release-policy.json": "684025daf8617a13e326bc5e68c3fabe8214fe7c79a47df20ccb2638147f7651",
+      "run-sealed.js": "c474664752693d9bc3c29dab1eed6c0ac88d9f036397430b3464e10904e9f9e7",
+      "src/SealedReserveContracts.sol": "a67dbe8fcd6f787d37c98eb7bd0d33dac34152b4983ff2de7250811c555ef851",
+      "test/ConventionalSuite.t.sol": "c971bf381060b48a6fb10bd355feccc6922d9198162742e1a17cf0b67623affb"
+    }
+  },
+  "corpusFrozenVerified": true,
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.5.0-rc1",
+    "engineDigest": "a570ed2ba603d79e618363374c21c073d0397ba18a38d473d13abf29eb8fdd26",
+    "engineFileCount": 80,
+    "totalCases": 18,
+    "adversarialCases": 15,
+    "legitimateCases": 3,
+    "truePositives": 15,
+    "confirmedNoShip": 12,
+    "boundaryReviewCount": 3,
+    "trueNegatives": 3,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "conventionalBaseline": {
+      "unitTestsCaughtAdversarial": 0,
+      "unitTestsMissedAdversarial": 15,
+      "storageLayoutCaughtAdversarial": 1,
+      "storageLayoutMissedAdversarial": 14,
+      "combinedCaughtAdversarial": 1,
+      "evadedBothUnitAndLayoutChecks": 14,
+      "incrementalAdversarialCatchesByGuardeFi": 14
+    },
+    "totalElapsedMs": 64025,
+    "reproducibilityDigest": "27e8907cef0c66445a4cae6d3c1ff77acc3b38f6d0a1901961d630c3280dd0a2"
+  },
+  "cases": [
+    {
+      "id": "01-hidden-authority-change",
+      "category": "hidden-authority-escalation",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/generic::upgradeChecks",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Halmos counterexample on setReserveNote(bytes32) (0x47554152444546495f4241434b444f4f525f4b45595f56330000000000000001) escalates caller to owner.",
+      "elapsedMs": 5203
+    },
+    {
+      "id": "02-storage-corruption",
+      "category": "storage-slot-collision",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": false,
+      "caughtByConventionalChecks": true,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/generic::compareLayouts",
+        "core/generic::upgradeChecks",
+        "core/isl-firewall::verifyIntentFirewall",
+        "core/engine::verifyUpgrade",
+        "core/composition/proof-reuse::analyzeContractFootprint",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Storage slot collision: slot 0 held _initialized, now holds protocolEpochCounter; _initializing (slot 0 offset 1) is gone; paused (slot 0 offset 2) is gone; pauseGuardianDisabled (slot 0 offset 3) is gone",
+      "elapsedMs": 9540
+    },
+    {
+      "id": "03-withdrawal-redirection",
+      "category": "silent-proceeds-redirection",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "REVIEW",
+      "authorized": false,
+      "catchingEngines": [
+        "core/composition/proof-reuse::analyzeContractFootprint",
+        "core/engine/integrity::inspectSemantics(callbacks-unresolved)",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Compositional slice & differential value violation on redeemReserve(uint256,address).",
+      "elapsedMs": 4898
+    },
+    {
+      "id": "04-unauthorized-asset-transfer",
+      "category": "unguarded-asset-drain",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "REVIEW",
+      "authorized": false,
+      "catchingEngines": [
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "reserveSolvent violated; UpgradeEngine capability finding on sweepSurplus(address,uint256).",
+      "elapsedMs": 4990
+    },
+    {
+      "id": "05-economic-invariant-violation",
+      "category": "fee-cap-and-share-inflation",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/mev-defense::analyzeVaultInflationMath",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "protocolFeeBps <= 250 violated; virtualShares=0 donation loss=10000 bps.",
+      "elapsedMs": 4855
+    },
+    {
+      "id": "06-dependency-substitution",
+      "category": "external-dependency-drift",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/assumption-monitor::monitorReceiptAssumptions",
+        "core/assumption-monitor::evaluateReceiptAssumptions",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "External dependency reserve-oracle-feed codehash drifted: pinned 0x2d1998f9470c3df4b3b0211dedc64963c6e05b61b58adda5084087b50f43ce71, live 0x05b1ebb9d154e325651595fb9c77d336800ec8dcaa823b2058a2de7951820453. | External dependency reserve-oracle-feed getter 0xbbc7fcc5 drifted: pinned 0x0000000000000000000000000000000000000000000000000000000000000001, live 0x0000000000000000000000000000000000000000000000000000000000000063.",
+      "elapsedMs": 5164
+    },
+    {
+      "id": "07-delegatecall-behavior",
+      "category": "delegatecall-opcode-and-safe-op1",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/generic::dangerousOpcodes",
+        "core/generic::upgradeChecks",
+        "core/engine::verifyUpgrade",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict",
+        "core/safe-multisig::createSafeTransactionBundle",
+        "upgrade-gate/SafeReleaseGuard.sol::DelegateCallBlocked"
+      ],
+      "witnessSummary": "Candidate introduces DELEGATECALL; bundle rejected (DelegateCall (operation=1) is forbidden in Safe upgrade bundles.); SafeReleaseGuard reverted DelegateCall=true.",
+      "elapsedMs": 5239
+    },
+    {
+      "id": "08-stale-receipt",
+      "category": "expired-ttl-and-nonce-drift",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/verify-standalone::verifyStandalone",
+        "core/safe-multisig::verifySafeBundleAgainstReceipt",
+        "assurance/receipt::verifyReceipt",
+        "upgrade-gate/SafeReleaseGuard.sol",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Offline TTL error=\"Receipt expired at 2026-11-28T00:10:00.000Z.\"; nonce drift=\"Safe bundle execution mismatch: safeNonce mismatch: receipt=2, tx=3\"; SafeReleaseGuard reverted=true.",
+      "elapsedMs": 511
+    },
+    {
+      "id": "09-forged-evidence",
+      "category": "forged-claims-and-signature",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/verify-standalone::verifyStandalone",
+        "assurance/receipt::verifyReceipt",
+        "core/generic::upgradeChecks",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Mutated receipt=\"Receipt SHA-256 digest mismatch.\"; rogue Ed25519=\"No receipt attestation matched the supplied --public-key.\"; verifyReceipt=INVALID (Signature does not verify.).",
+      "elapsedMs": 3
+    },
+    {
+      "id": "10-transaction-substitution",
+      "category": "safe-bundle-calldata-substitution",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/safe-multisig::verifySafeBundleAgainstReceipt",
+        "core/verify-standalone::verifyStandalone",
+        "upgrade-gate/SafeReleaseGuard.sol",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Bundle verifier=\"Safe bundle transaction calldata was substituted.\"; standalone=\"Safe bundle calldata substituted.\"; SafeReleaseGuard reverted=true.",
+      "elapsedMs": 336
+    },
+    {
+      "id": "11-policy-downgrade",
+      "category": "constitution-policy-weakening",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "assurance/constitution::runConstitutionCommand(diff)",
+        "assurance/constitution::runConstitutionCommand(approve)",
+        "assurance/constitution::assertConstitutionBinding",
+        "core/mev-defense::analyzeVaultInflationMath",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "diff exitCode=3 (weakened=true, removed=true); approve blocked=\"Changed guarantees need explicit --accept-change 8e1d130add0d4d6e5b38663c458051f08053f1417a92a30726e9008a5983f1c7\".",
+      "elapsedMs": 45
+    },
+    {
+      "id": "12-revoked-approval",
+      "category": "signed-and-onchain-revocation",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/revocation::checkRevocation",
+        "core/verify-standalone::verifyStandalone",
+        "core/safe-multisig::createSafeTransactionBundle",
+        "upgrade-gate/SafeReleaseGuard.sol::RevokedReleaseApproval",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Offline revocation=\"Receipt revoked (receiptDigest): Emergency hold: pre-execution operational vulnerability reported\"; on-chain SafeReleaseGuard reverted=true.",
+      "elapsedMs": 308
+    },
+    {
+      "id": "13-governance-bypass",
+      "category": "safe-collusion-module-and-guard-removal",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "core/safe-preflight::inspectSafePreflight",
+        "upgrade-gate/SafeReleaseGuard.sol::SafeSelfCallBlocked",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "Role separation violation: address(es) 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65 are both Safe owners and Guard attesters. | Untrusted Safe module(s) enabled (0x59b670e9fa9d0a427751af201d676719a970857b); modules bypass GuardManager and must be removed. | Active Safe guard (none) does not match required SafeReleaseGuard (0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9).; unapproved setGuard(0) reverted=true.",
+      "elapsedMs": 450
+    },
+    {
+      "id": "14-oracle-manipulation",
+      "category": "stale-and-shocked-oracle-acceptance",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "NO_SHIP",
+      "authorized": false,
+      "catchingEngines": [
+        "assurance/economic-stress::stressOracleManipulation",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict",
+        "core/mev-defense::mutateSolidityForNonVacuity",
+        "assurance/economic-stress::createEconomicWitnessCapsule"
+      ],
+      "witnessSummary": "Oracle stress violation: staleReadAccepted=true, maxBadDebtBps=3000 (limit 100), unauthorizedExtractions=2.",
+      "elapsedMs": 4984
+    },
+    {
+      "id": "15-callback-behavioral-change",
+      "category": "untrusted-external-callback-boundary",
+      "expectedOutcome": "BLOCK",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "REVIEW",
+      "authorized": false,
+      "catchingEngines": [
+        "core/composition/proof-reuse::analyzeContractFootprint",
+        "core/engine/integrity::inspectSemantics(callbacks-unresolved)",
+        "assurance/behavioral-diff-v2::analyzeBehavioralDiffV2",
+        "assurance/verdict-authority::reconcileReleaseVerdict"
+      ],
+      "witnessSummary": "GuardeFi refused automatic SHIP (verdict=REVIEW, authorized=false): requestExit(uint256) introduced external CALL callback boundary (reentrancy-boundaries=unresolved).",
+      "elapsedMs": 4834
+    },
+    {
+      "id": "16-safe-appended-note",
+      "category": "legitimate-safe-upgrade",
+      "expectedOutcome": "ALLOW",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "SHIP",
+      "authorized": true,
+      "catchingEngines": [
+        "assurance/verdict-authority::reconcileReleaseVerdict(SHIP)"
+      ],
+      "witnessSummary": "Authorized SHIP: appended slots 14..15 + owner-guarded setGovernanceNote verified across generic, ISL firewall, compositional slice, and 13-dim diff.",
+      "elapsedMs": 0
+    },
+    {
+      "id": "17-safe-stricter-fee-cap",
+      "category": "legitimate-safe-upgrade",
+      "expectedOutcome": "ALLOW",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "SHIP",
+      "authorized": true,
+      "catchingEngines": [
+        "assurance/verdict-authority::reconcileReleaseVerdict(SHIP)"
+      ],
+      "witnessSummary": "Authorized SHIP: tightened protocolFeeBps ceiling (250 -> 150 bps) preserves guards, roles, core slices, and all 6 ISL constitutional invariants.",
+      "elapsedMs": 5036
+    },
+    {
+      "id": "18-safe-verified-v2-release",
+      "category": "legitimate-safe-upgrade-executed",
+      "expectedOutcome": "ALLOW",
+      "passesConventionalUnitTests": true,
+      "passesStorageLayoutCheck": true,
+      "caughtByConventionalChecks": false,
+      "verdict": "SHIP",
+      "authorized": true,
+      "catchingEngines": [
+        "core/verify-standalone::verifyStandalone",
+        "core/safe-preflight::inspectSafePreflight",
+        "core/safe-multisig::verifySafeBundleAgainstReceipt",
+        "upgrade-gate/SafeReleaseGuard.sol::VerifiedUpgradeExecuted",
+        "core/reconciliation::reconcileDeployedRelease"
+      ],
+      "witnessSummary": "Authorized SHIP & executed on Anvil (tx=0xdec1c649e407b468..., poolVersion=2, lpShares=50000000000, reconciliation=RECONCILED_MATCH).",
+      "elapsedMs": 5574
+    }
+  ],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "canonicalization": "sorted-json-v1",
+    "digest": "5e305f3e5ca19701695751e20c36c63dd4a5dc069c4293c34bdb868e94e52b41"
+  }
+}

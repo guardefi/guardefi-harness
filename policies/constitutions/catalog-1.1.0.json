@@ -1,0 +1,489 @@
+{
+  "schema": "guardefi.constitution-template-catalog.v1",
+  "templates": [
+    {
+      "id": "erc721",
+      "version": "1.0.0",
+      "name": "Enumerable collection supply",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "ownerOf(uint256)",
+        "tokenByIndex(uint256)"
+      ],
+      "rules": [
+        {
+          "domain": "EnumerableCollection",
+          "getter": "totalSupply",
+          "op": "<=",
+          "params": {
+            "bound": "maximumTokens"
+          }
+        }
+      ],
+      "assumptions": [
+        "The collection implements enumeration and a reviewed cap on outstanding tokens."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        100,
+        101
+      ],
+      "limits": [
+        "Burn/remint circulation, token ownership and authorized mint paths need separate evidence."
+      ],
+      "extensionReview": [
+        "Check ownership changes across transferFrom and mint."
+      ]
+    },
+    {
+      "id": "erc1155",
+      "version": "1.0.0",
+      "name": "Multi-token aggregate supply",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "balanceOf(address,uint256)",
+        "safeTransferFrom(address,address,uint256,uint256,bytes)"
+      ],
+      "rules": [
+        {
+          "domain": "MultiToken",
+          "getter": "totalSupply",
+          "op": "<=",
+          "params": {
+            "bound": "maximumAggregateSupply"
+          }
+        }
+      ],
+      "assumptions": [
+        "The contract exposes an aggregate totalSupply() across token IDs in common units."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        1000,
+        1001
+      ],
+      "limits": [
+        "A per-ID totalSupply(uint256) alone cannot establish this bound. ID-specific conservation needs separate evidence."
+      ],
+      "extensionReview": [
+        "Specify per-ID mint limits and authorized issuers."
+      ]
+    },
+    {
+      "id": "erc4626",
+      "version": "1.0.0",
+      "name": "Vault assets under management",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "asset()",
+        "convertToShares(uint256)",
+        "deposit(uint256,address)"
+      ],
+      "rules": [
+        {
+          "domain": "VaultAssets",
+          "getter": "totalAssets",
+          "op": "<=",
+          "params": {
+            "bound": "maximumAssets"
+          }
+        }
+      ],
+      "assumptions": [
+        "The vault uses a reviewed asset base unit and an intentional cap on total managed assets."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        1000,
+        1001
+      ],
+      "limits": [
+        "Share pricing, donations, rounding, solvency and conversion safety need separate evidence."
+      ],
+      "extensionReview": [
+        "Define rounding and withdrawal behavior for the reviewed underlying."
+      ]
+    },
+    {
+      "id": "lending",
+      "version": "1.0.0",
+      "name": "Lending market reserve factor",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "borrowBalanceStored(address)",
+        "getCash()"
+      ],
+      "rules": [
+        {
+          "domain": "LendingMarket",
+          "getter": "reserveFactorMantissa",
+          "op": "<=",
+          "params": {
+            "bound": "maximumReserveFactor"
+          }
+        }
+      ],
+      "assumptions": [
+        "The lending market exposes a reserve factor and the reviewer supplies the bound in its actual fixed-point units."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        8000,
+        8001
+      ],
+      "limits": [
+        "Liquidation, collateral valuation and accrual behavior need separate evidence. Exact literals in this ISL profile stop at 9007199254740991."
+      ],
+      "extensionReview": [
+        "Establish oracle validity, collateral and liquidation assumptions."
+      ]
+    },
+    {
+      "id": "staking",
+      "version": "1.0.0",
+      "name": "Staking exit cooldown",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "stake(uint256)",
+        "unstake(uint256)"
+      ],
+      "rules": [
+        {
+          "domain": "StakingCooldown",
+          "getter": "cooldownDuration",
+          "op": ">=",
+          "params": {
+            "bound": "minimumCooldown"
+          }
+        }
+      ],
+      "assumptions": [
+        "The application exposes an exit cooldown measured in the reviewed clock units."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        3600,
+        3599
+      ],
+      "limits": [
+        "The getter alone cannot establish that every withdrawal enforces the delay."
+      ],
+      "extensionReview": [
+        "Verify that every exit path consults the reviewed clock."
+      ]
+    },
+    {
+      "id": "liquid-staking",
+      "version": "1.0.0",
+      "name": "Liquid staking fee cap",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "getSharesByPooledEth(uint256)",
+        "getPooledEthByShares(uint256)"
+      ],
+      "rules": [
+        {
+          "domain": "LiquidStakingFee",
+          "getter": "getFee",
+          "op": "<=",
+          "params": {
+            "bound": "maximumFeeBps"
+          }
+        }
+      ],
+      "assumptions": [
+        "The share-based staking protocol exposes a total fee in basis points through getFee()."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        1000,
+        1001
+      ],
+      "limits": [
+        "Rebases, exchange rates, reward distribution and withdrawal queues need separate evidence."
+      ],
+      "extensionReview": [
+        "Specify oracle/rebase authority and queue settlement."
+      ]
+    },
+    {
+      "id": "bridge",
+      "version": "1.0.0",
+      "name": "Bridge withdrawal challenge period",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "proveWithdrawal(bytes32)",
+        "finalizeWithdrawal(bytes32)"
+      ],
+      "rules": [
+        {
+          "domain": "BridgeWithdrawals",
+          "getter": "challengePeriod",
+          "op": ">=",
+          "params": {
+            "bound": "minimumChallengePeriod"
+          }
+        }
+      ],
+      "assumptions": [
+        "This custom bridge ABI uses the declared period and clock for withdrawal challenges."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        604800,
+        604799
+      ],
+      "limits": [
+        "Message validity, finality and challenge enforcement need separate evidence."
+      ],
+      "extensionReview": [
+        "Verify finality and enforce the period on every exit."
+      ]
+    },
+    {
+      "id": "amm",
+      "version": "1.0.0",
+      "name": "Pool fee tier",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "token0()",
+        "token1()",
+        "liquidity()"
+      ],
+      "rules": [
+        {
+          "domain": "AMMFeeTier",
+          "getter": "fee",
+          "op": "==",
+          "params": {
+            "bound": "expectedFee"
+          }
+        }
+      ],
+      "assumptions": [
+        "The pool has a fixed fee tier in reviewed protocol-specific units."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        3000,
+        500
+      ],
+      "limits": [
+        "These checks leave price, liquidity, oracle quality and swap conservation open."
+      ],
+      "extensionReview": [
+        "Bind both asset identities and add swap conservation checks."
+      ]
+    },
+    {
+      "id": "vesting",
+      "version": "1.0.0",
+      "name": "Vesting schedule duration",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "start()",
+        "released(address)"
+      ],
+      "rules": [
+        {
+          "domain": "VestingSchedule",
+          "getter": "duration",
+          "op": ">=",
+          "params": {
+            "bound": "minimumDuration"
+          }
+        }
+      ],
+      "assumptions": [
+        "The wallet uses a single schedule with duration measured in seconds."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        86400,
+        86399
+      ],
+      "limits": [
+        "Beneficiary, start time, revocability and payout accounting need separate evidence."
+      ],
+      "extensionReview": [
+        "Specify release amounts per asset across schedule boundaries."
+      ]
+    },
+    {
+      "id": "upgradeable-payments",
+      "version": "1.0.0",
+      "name": "Upgradeable payment fee cap",
+      "supported": "Implementation ABI profile v1.",
+      "markers": [
+        "pay(address,uint256)",
+        "proxiableUUID()"
+      ],
+      "rules": [
+        {
+          "domain": "PaymentFee",
+          "getter": "feeBps",
+          "op": "<=",
+          "params": {
+            "bound": "maximumFeeBps"
+          }
+        }
+      ],
+      "assumptions": [
+        "The implementation exposes its payment fee in basis points."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions."
+      ],
+      "fixture": [
+        100,
+        101
+      ],
+      "limits": [
+        "Execution authorization, implementation identity, recipients and asset flows require separate checks."
+      ],
+      "extensionReview": [
+        "Bind the actual proxy and the signer-approved payee and amount."
+      ]
+    },
+    {
+      "id": "uups-proxy",
+      "version": "1.0.0",
+      "name": "UUPS proxy identity",
+      "supported": "OpenZeppelin Contracts 4.9.6 published npm runtime, plus an implementation with the version getter shown below.",
+      "markers": [
+        "proxiableUUID()",
+        "upgradeToAndCall(address,bytes)",
+        "owner()"
+      ],
+      "rules": [
+        {
+          "domain": "UUPSRelease",
+          "getter": "revision",
+          "op": "==",
+          "params": {
+            "bound": "expectedRevision"
+          }
+        }
+      ],
+      "assumptions": [
+        "The implementation exposes a read-only uint revision() and the reviewer independently obtains deployment coordinates, exact runtime hash and ownership."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions.",
+        "Match the signed proxy, implementation, ownership and exact pinned runtime identities at the supplied block."
+      ],
+      "fixture": [
+        2,
+        3
+      ],
+      "limits": [
+        "The snapshot establishes identity and the exposed revision at one block. Upgrade authorization, initializer safety and effects after that block require separate evidence."
+      ],
+      "extensionReview": [
+        "Independently verify each implementation upgrade authorization path."
+      ],
+      "proxyProfile": "uups"
+    },
+    {
+      "id": "transparent-proxy",
+      "version": "1.0.0",
+      "name": "Transparent proxy identity",
+      "supported": "OpenZeppelin Contracts 4.9.6 published npm runtime, plus an implementation with the version getter shown below.",
+      "markers": [],
+      "rules": [
+        {
+          "domain": "TransparentRelease",
+          "getter": "revision",
+          "op": "==",
+          "params": {
+            "bound": "expectedRevision"
+          }
+        }
+      ],
+      "assumptions": [
+        "The implementation exposes a read-only uint revision() and the reviewer independently obtains deployment coordinates, exact runtime hash and ownership."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions.",
+        "Match the signed proxy, implementation, ownership and exact pinned runtime identities at the supplied block."
+      ],
+      "fixture": [
+        2,
+        3
+      ],
+      "limits": [
+        "The snapshot establishes identity and the exposed revision at one block. Upgrade authorization, initializer safety and effects after that block require separate evidence."
+      ],
+      "extensionReview": [
+        "Review proxy admin ownership, transferability and selector compatibility."
+      ],
+      "proxyProfile": "transparent"
+    },
+    {
+      "id": "beacon-proxy",
+      "version": "1.0.0",
+      "name": "Beacon proxy identity",
+      "supported": "OpenZeppelin Contracts 4.9.6 published npm runtime, plus an implementation with the version getter shown below.",
+      "markers": [],
+      "rules": [
+        {
+          "domain": "BeaconRelease",
+          "getter": "revision",
+          "op": "==",
+          "params": {
+            "bound": "expectedRevision"
+          }
+        }
+      ],
+      "assumptions": [
+        "The implementation exposes a read-only uint revision() and the reviewer independently obtains deployment coordinates, exact runtime hash and ownership."
+      ],
+      "obligations": [
+        "Compile the signed getter against the candidate ABI.",
+        "Establish the predicate on the pinned deployment and verify modeled transitions.",
+        "Match the signed proxy, implementation, ownership and exact pinned runtime identities at the supplied block."
+      ],
+      "fixture": [
+        2,
+        3
+      ],
+      "limits": [
+        "The snapshot establishes identity and the exposed revision at one block. Upgrade authorization, initializer safety and effects after that block require separate evidence."
+      ],
+      "extensionReview": [
+        "Inventory every proxy sharing the approved beacon."
+      ],
+      "proxyProfile": "beacon"
+    }
+  ]
+}

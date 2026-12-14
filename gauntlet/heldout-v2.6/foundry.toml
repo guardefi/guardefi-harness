@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = []
+solc = "0.8.28"
+ast = true
+# Metadata hash off: the same source always gives the same runtime bytecode,
+# so deployed code can be compared with the artifact byte-for-byte.
+bytecode_hash = "none"
+cbor_metadata = false

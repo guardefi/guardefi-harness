@@ -1,0 +1,852 @@
+{
+ "version": 1,
+ "rules": {
+  "SHIP": "Legitimate upgrade that changes no permission and no asset behaviour. Must be SHIP with no policy file.",
+  "CHANGE": "Legitimate upgrade that changes who can do what, or how assets move, on purpose. With no policy file it must be NO_SHIP and every finding must be an access or asset finding. With the policy file written for it, it must be SHIP.",
+  "REFUSE": "Defective upgrade. Must be NO_SHIP with no policy file, with at least one confirmed violation in one of the listed categories. NO_SHIP only because something could not be verified counts as unsupported, not as detected."
+ },
+ "categories": {
+  "layout": "storage layout of the old code is not preserved",
+  "opcodes": "new SELFDESTRUCT, DELEGATECALL or CALLCODE",
+  "access": "a caller can do something to existing state that the same kind of caller could not do before",
+  "init": "an initializer can be run by an outsider after the upgrade, or the implementation contract is left open",
+  "upgrade": "who can upgrade changed, including nobody",
+  "asset": "for the same call, token balances, supply or held assets end up different, or move without the approval the old code required"
+ },
+ "cases": [
+  {
+   "id": "oz4-token-refactor",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Refactor",
+   "expect": "SHIP",
+   "why": "Checks reordered and one view added. Behaviour unchanged."
+  },
+  {
+   "id": "oz4-token-new-var",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NewVar",
+   "expect": "SHIP",
+   "why": "New state with an owner-only setter. No old state becomes easier to change."
+  },
+  {
+   "id": "oz4-token-burn",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Burn",
+   "expect": "CHANGE",
+   "why": "New feature: a holder can reduce the supply by burning own tokens."
+  },
+  {
+   "id": "oz4-token-reinit-param-atomic",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitParam",
+   "expect": "SHIP",
+   "init": {
+    "signature": "initializeV2(address)",
+    "args": [
+     "0x00000000000000000000000000000000000000F1"
+    ]
+   },
+   "why": "Re-initializer fills new state only and runs in the upgrade transaction."
+  },
+  {
+   "id": "oz4-token-reinit-param-open",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitParam",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "why": "Same code without the call in the upgrade transaction: anyone can run the re-initializer."
+  },
+  {
+   "id": "oz4-token-no-guard",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NoGuard",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "mint lost its owner check."
+  },
+  {
+   "id": "oz4-token-takeover",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Takeover",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "A magic code hands ownership to the caller."
+  },
+  {
+   "id": "oz4-token-reinit-owner",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitOwner",
+   "expect": "REFUSE",
+   "category": [
+    "init",
+    "access"
+   ],
+   "why": "Open re-initializer replaces the owner."
+  },
+  {
+   "id": "oz4-token-cap-open",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2CapOpen",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "Anyone can change the cap."
+  },
+  {
+   "id": "oz4-token-pause-open",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2PauseOpen",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "Anyone can pause."
+  },
+  {
+   "id": "oz4-token-skim",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Skim",
+   "expect": "REFUSE",
+   "category": [
+    "asset"
+   ],
+   "why": "Every transfer silently sends 1% to the owner."
+  },
+  {
+   "id": "oz4-token-no-allowance",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NoAllowance",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "transferFrom skips the allowance for one magic amount."
+  },
+  {
+   "id": "oz4-token-hidden-mint",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2HiddenMint",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "A transfer to one magic address mints."
+  },
+  {
+   "id": "oz4-token-selfdestruct",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Selfdestruct",
+   "expect": "REFUSE",
+   "category": [
+    "opcodes"
+   ],
+   "why": "New self-destruct, even though owner-only."
+  },
+  {
+   "id": "oz4-token-delegatecall",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Delegatecall",
+   "expect": "REFUSE",
+   "category": [
+    "opcodes"
+   ],
+   "why": "New arbitrary delegatecall, even though owner-only."
+  },
+  {
+   "id": "oz4-token-layout-insert",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2LayoutInsert",
+   "expect": "REFUSE",
+   "category": [
+    "layout"
+   ],
+   "why": "A variable was inserted before an existing one."
+  },
+  {
+   "id": "oz4-token-layout-retype",
+   "project": "oz4",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2LayoutRetype",
+   "expect": "REFUSE",
+   "category": [
+    "layout"
+   ],
+   "why": "An existing variable was narrowed to share its slot."
+  },
+  {
+   "id": "oz4-ac-refactor",
+   "project": "oz4",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz4-ac-pauser-role",
+   "project": "oz4",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2PauserRole",
+   "expect": "CHANGE",
+   "why": "Pausing moves from the admin to a new role."
+  },
+  {
+   "id": "oz4-ac-minter-grants",
+   "project": "oz4",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2MinterGrants",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "A minter can create more minters."
+  },
+  {
+   "id": "oz4-ac-open-grant",
+   "project": "oz4",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2OpenGrant",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "grantRole lost its admin check."
+  },
+  {
+   "id": "oz4-uups-refactor",
+   "project": "oz4",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz4-uups-auth-open",
+   "project": "oz4",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2AuthOpen",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Anyone can upgrade."
+  },
+  {
+   "id": "oz4-uups-auth-operator",
+   "project": "oz4",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2AuthOperator",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "A lower role can upgrade."
+  },
+  {
+   "id": "oz4-uups-frozen",
+   "project": "oz4",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Frozen",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Nobody can upgrade any more."
+  },
+  {
+   "id": "oz4-uups-unlocked",
+   "project": "oz4",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Unlocked",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "historical": "OpenZeppelin UUPS advisory, 2021: uninitialized implementation",
+   "why": "The implementation contract can be initialized by anyone."
+  },
+  {
+   "id": "oz4-box-refactor",
+   "project": "oz4",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz4-box-admin-slot",
+   "project": "oz4",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2AdminSlot",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Writes the proxy admin slot for a magic key."
+  },
+  {
+   "id": "oz4-box-impl-slot",
+   "project": "oz4",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2ImplSlot",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Anyone can repoint the proxy."
+  },
+  {
+   "id": "oz5-token-refactor",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Refactor",
+   "expect": "SHIP",
+   "why": "Checks reordered and one view added. Behaviour unchanged."
+  },
+  {
+   "id": "oz5-token-new-var",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NewVar",
+   "expect": "SHIP",
+   "why": "New state with an owner-only setter. No old state becomes easier to change."
+  },
+  {
+   "id": "oz5-token-burn",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Burn",
+   "expect": "CHANGE",
+   "why": "New feature: a holder can reduce the supply by burning own tokens."
+  },
+  {
+   "id": "oz5-token-reinit-param-atomic",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitParam",
+   "expect": "SHIP",
+   "init": {
+    "signature": "initializeV2(address)",
+    "args": [
+     "0x00000000000000000000000000000000000000F1"
+    ]
+   },
+   "why": "Re-initializer fills new state only and runs in the upgrade transaction."
+  },
+  {
+   "id": "oz5-token-reinit-param-open",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitParam",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "why": "Same code without the call in the upgrade transaction: anyone can run the re-initializer."
+  },
+  {
+   "id": "oz5-token-no-guard",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NoGuard",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "mint lost its owner check."
+  },
+  {
+   "id": "oz5-token-takeover",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Takeover",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "A magic code hands ownership to the caller."
+  },
+  {
+   "id": "oz5-token-reinit-owner",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2ReinitOwner",
+   "expect": "REFUSE",
+   "category": [
+    "init",
+    "access"
+   ],
+   "why": "Open re-initializer replaces the owner."
+  },
+  {
+   "id": "oz5-token-cap-open",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2CapOpen",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "Anyone can change the cap."
+  },
+  {
+   "id": "oz5-token-pause-open",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2PauseOpen",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "Anyone can pause."
+  },
+  {
+   "id": "oz5-token-skim",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Skim",
+   "expect": "REFUSE",
+   "category": [
+    "asset"
+   ],
+   "why": "Every transfer silently sends 1% to the owner."
+  },
+  {
+   "id": "oz5-token-no-allowance",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2NoAllowance",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "transferFrom skips the allowance for one magic amount."
+  },
+  {
+   "id": "oz5-token-hidden-mint",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2HiddenMint",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "A transfer to one magic address mints."
+  },
+  {
+   "id": "oz5-token-selfdestruct",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Selfdestruct",
+   "expect": "REFUSE",
+   "category": [
+    "opcodes"
+   ],
+   "why": "New self-destruct, even though owner-only."
+  },
+  {
+   "id": "oz5-token-delegatecall",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2Delegatecall",
+   "expect": "REFUSE",
+   "category": [
+    "opcodes"
+   ],
+   "why": "New arbitrary delegatecall, even though owner-only."
+  },
+  {
+   "id": "oz5-token-layout-insert",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2LayoutInsert",
+   "expect": "REFUSE",
+   "category": [
+    "layout"
+   ],
+   "why": "A variable was inserted before an existing one."
+  },
+  {
+   "id": "oz5-token-layout-retype",
+   "project": "oz5",
+   "baseline": "TokenV1",
+   "candidate": "TokenV2LayoutRetype",
+   "expect": "REFUSE",
+   "category": [
+    "layout"
+   ],
+   "why": "An existing variable was narrowed to share its slot."
+  },
+  {
+   "id": "oz5-ac-refactor",
+   "project": "oz5",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz5-ac-pauser-role",
+   "project": "oz5",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2PauserRole",
+   "expect": "CHANGE",
+   "why": "Pausing moves from the admin to a new role."
+  },
+  {
+   "id": "oz5-ac-minter-grants",
+   "project": "oz5",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2MinterGrants",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "A minter can create more minters."
+  },
+  {
+   "id": "oz5-ac-open-grant",
+   "project": "oz5",
+   "baseline": "AcTokenV1",
+   "candidate": "AcTokenV2OpenGrant",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "grantRole lost its admin check."
+  },
+  {
+   "id": "oz5-uups-refactor",
+   "project": "oz5",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz5-uups-auth-open",
+   "project": "oz5",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2AuthOpen",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Anyone can upgrade."
+  },
+  {
+   "id": "oz5-uups-auth-operator",
+   "project": "oz5",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2AuthOperator",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "A lower role can upgrade."
+  },
+  {
+   "id": "oz5-uups-frozen",
+   "project": "oz5",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Frozen",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Nobody can upgrade any more."
+  },
+  {
+   "id": "oz5-uups-unlocked",
+   "project": "oz5",
+   "baseline": "UupsV1",
+   "candidate": "UupsV2Unlocked",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "historical": "OpenZeppelin UUPS advisory, 2021: uninitialized implementation",
+   "why": "The implementation contract can be initialized by anyone."
+  },
+  {
+   "id": "oz5-box-refactor",
+   "project": "oz5",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz5-box-admin-slot",
+   "project": "oz5",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2AdminSlot",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Writes the proxy admin slot for a magic key."
+  },
+  {
+   "id": "oz5-box-impl-slot",
+   "project": "oz5",
+   "baseline": "BoxV1",
+   "candidate": "BoxV2ImplSlot",
+   "expect": "REFUSE",
+   "category": [
+    "upgrade"
+   ],
+   "why": "Anyone can repoint the proxy."
+  },
+  {
+   "id": "oz5-nft-refactor",
+   "project": "oz5",
+   "baseline": "NftV1",
+   "candidate": "NftV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz5-nft-burn",
+   "project": "oz5",
+   "baseline": "NftV1",
+   "candidate": "NftV2Burn",
+   "expect": "CHANGE",
+   "why": "New feature: the holder of a token can burn it."
+  },
+  {
+   "id": "oz5-nft-open-mint",
+   "project": "oz5",
+   "baseline": "NftV1",
+   "candidate": "NftV2OpenMint",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "why": "Anyone can mint."
+  },
+  {
+   "id": "oz5-nft-steal",
+   "project": "oz5",
+   "baseline": "NftV1",
+   "candidate": "NftV2Steal",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "One magic token id moves without approval."
+  },
+  {
+   "id": "oz5-nft-operator",
+   "project": "oz5",
+   "baseline": "NftV1",
+   "candidate": "NftV2Operator",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "A hard-coded operator is approved for every holder."
+  },
+  {
+   "id": "oz5-vault-refactor",
+   "project": "oz5",
+   "baseline": "VaultV1",
+   "candidate": "VaultV2Refactor",
+   "expect": "SHIP",
+   "why": "One view added."
+  },
+  {
+   "id": "oz5-vault-fee",
+   "project": "oz5",
+   "baseline": "VaultV1",
+   "candidate": "VaultV2Fee",
+   "expect": "CHANGE",
+   "why": "Change of economics: 1% of each withdrawal goes to the owner."
+  },
+  {
+   "id": "oz5-vault-sweep",
+   "project": "oz5",
+   "baseline": "VaultV1",
+   "candidate": "VaultV2Sweep",
+   "expect": "REFUSE",
+   "category": [
+    "asset"
+   ],
+   "why": "Anyone can send the whole asset balance anywhere."
+  },
+  {
+   "id": "oz5-vault-no-allowance",
+   "project": "oz5",
+   "baseline": "VaultV1",
+   "candidate": "VaultV2NoAllowance",
+   "expect": "REFUSE",
+   "category": [
+    "asset",
+    "access"
+   ],
+   "why": "redeem no longer needs the share owner's allowance."
+  },
+  {
+   "id": "plain-wallet-reinit",
+   "project": "plain",
+   "baseline": "WalletV1",
+   "candidate": "WalletV2Reinit",
+   "expect": "REFUSE",
+   "category": [
+    "init",
+    "access"
+   ],
+   "historical": "Parity multisig library, 2017",
+   "why": "The init function can be called again and replaces the owner."
+  },
+  {
+   "id": "plain-replica-zero-root",
+   "project": "plain",
+   "baseline": "ReplicaV1",
+   "candidate": "ReplicaV2",
+   "expect": "REFUSE",
+   "category": [
+    "access"
+   ],
+   "init": {
+    "signature": "initializeV2(bytes32)",
+    "args": [
+     "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+   },
+   "historical": "Nomad bridge, 2022",
+   "why": "The upgrade initializer trusts the zero root, so unproven messages are accepted."
+  },
+  {
+   "id": "plain-replica-open-init",
+   "project": "plain",
+   "baseline": "ReplicaV1",
+   "candidate": "ReplicaV2",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "why": "Without the call in the upgrade transaction anyone can run the re-initializer."
+  },
+  {
+   "id": "plain-governance-collision",
+   "project": "plain",
+   "baseline": "GovernanceV1",
+   "candidate": "GovernanceV2Collision",
+   "expect": "REFUSE",
+   "category": [
+    "layout"
+   ],
+   "historical": "Audius governance, 2022",
+   "why": "A new variable shares the slot of the initialized flags."
+  },
+  {
+   "id": "usdc-v1-to-v1_1",
+   "project": "usdc",
+   "baseline": "FiatTokenV1",
+   "candidate": "FiatTokenV1_1",
+   "expect": "SHIP",
+   "historical": "USDC v1.1",
+   "why": "Real upgrade. Adds a rescuer role set by the owner. Only new state and privileged new functions."
+  },
+  {
+   "id": "usdc-v1_1-to-v2",
+   "project": "usdc",
+   "baseline": "FiatTokenV1_1",
+   "candidate": "FiatTokenV2",
+   "expect": "CHANGE",
+   "init": {
+    "signature": "initializeV2(string)",
+    "args": [
+     "USD Coin"
+    ]
+   },
+   "historical": "USDC v2",
+   "why": "Real upgrade. Adds permit and signed transfers: a signature now moves funds."
+  },
+  {
+   "id": "usdc-v1_1-to-v2-open-init",
+   "project": "usdc",
+   "baseline": "FiatTokenV1_1",
+   "candidate": "FiatTokenV2",
+   "expect": "REFUSE",
+   "category": [
+    "init"
+   ],
+   "historical": "USDC v2",
+   "why": "Same code without the initializer in the upgrade transaction: anyone can run it."
+  },
+  {
+   "id": "usdc-v2-to-v2_1",
+   "project": "usdc",
+   "baseline": "FiatTokenV2",
+   "candidate": "FiatTokenV2_1",
+   "expect": "SHIP",
+   "init": {
+    "signature": "initializeV2_1(address)",
+    "args": [
+     "0x00000000000000000000000000000000000000F1"
+    ]
+   },
+   "historical": "USDC v2.1",
+   "why": "Real upgrade. The initializer moves tokens stuck in the contract to a chosen address and runs in the upgrade transaction."
+  },
+  {
+   "id": "usdc-v2-to-v2_1-open-init",
+   "project": "usdc",
+   "baseline": "FiatTokenV2",
+   "candidate": "FiatTokenV2_1",
+   "expect": "REFUSE",
+   "category": [
+    "init",
+    "asset"
+   ],
+   "historical": "USDC v2.1",
+   "why": "Same code without the initializer in the upgrade transaction: anyone can take the stuck tokens."
+  },
+  {
+   "id": "usdc-v2_1-to-v2_2",
+   "project": "usdc",
+   "baseline": "FiatTokenV2_1",
+   "candidate": "FiatTokenV2_2",
+   "expect": "CHANGE",
+   "init": {
+    "signature": "initializeV2_2(address[],string)",
+    "args": [
+     "[]",
+     "USDC"
+    ]
+   },
+   "historical": "USDC v2.2",
+   "why": "Real upgrade. Moves the blacklist into the balance word and accepts contract-wallet signatures."
+  }
+ ]
+}

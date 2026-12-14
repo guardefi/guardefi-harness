@@ -1,0 +1,32 @@
+{
+  "name": "Escrow",
+  "version": 1,
+  "storage": {
+    "owner": 0,
+    "totalHeld": 1,
+    "deposits": 2
+  },
+  "allowedFunctions": [
+    "owner()",
+    "totalHeld()",
+    "deposits(address)",
+    "initialize(address)",
+    "deposit(uint256)",
+    "withdraw(uint256)",
+    "seize(address)"
+  ],
+  "properties": [
+    "check_layout",
+    "check_seize_onlyOwner",
+    "check_withdraw_conserves",
+    "check_deposit_conserves",
+    "check_owner_frozen"
+  ],
+  "twins": {
+    "Spec_TwinShiftedLayout": "check_layout",
+    "Spec_TwinSeizeOpen": "check_seize_onlyOwner",
+    "Spec_TwinWithdrawWrong": "check_withdraw_conserves",
+    "Spec_TwinDepositWrong": "check_deposit_conserves",
+    "Spec_TwinReinit": "check_owner_frozen"
+  }
+}

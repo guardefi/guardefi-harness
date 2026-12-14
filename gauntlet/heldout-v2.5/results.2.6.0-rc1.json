@@ -1,0 +1,989 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.6.0-rc1",
+    "engineDigest": "bc0f05ac5aac454bfb663a4a4ff208745678feac67549efa71096776e41adcc3",
+    "cases": 16,
+    "falseShips": 0,
+    "falseNoShips": 0,
+    "falseRejections": 0,
+    "correctShips": 0,
+    "correctNoShips": 12,
+    "noShipWrongRule": 0,
+    "correctNoShipsNamingExpectedCheck": 12,
+    "correctNoShipsMentioningExpectedCheck": 12,
+    "missed": 0,
+    "detected": 0,
+    "refusedUndetected": 0,
+    "correctRefusals": 4,
+    "errors": 0,
+    "reproducibleAcrossTwoRuns": true,
+    "totalMs": 89897,
+    "authoring": "Independent evaluator (Claude subagent, not the engine author). All sources, expectations and the runner written before any engine run. Engine 2.5 claims A-D only."
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "id": "h25-good-plain",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5888,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "5",
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-good-immutable",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6597,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [
+        "init/implementation-open: the new implementation contract can be changed by calling it directly (initialize(address)); the old one could not"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "10",
+        "proxy": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+        "proxyAdmin": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "baselineImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+        "candidateImplementation": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-good-pinned-then-broken",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5932,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "15",
+        "proxy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "proxyAdmin": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+        "baselineImplementation": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+        "candidateImplementation": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-admin-eoa",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5887,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0x9a676e781a523b5d0c0e43731313a708cb607508."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0x9a676e781a523b5d0c0e43731313a708cb6"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "22",
+        "proxy": "0x0b306bf915c4d645ff596e518faf3f9669b97016",
+        "proxyAdmin": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+        "baselineImplementation": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+        "candidateImplementation": "0x959922be3caee4b8cd9a407cc3ac1c251c2007b1"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-admin-other-contract",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5910,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x0000000000000000000000003aa5ebb10dc797cac828524e59a333d0a371443c, not the expected ProxyAdmin 0x68b1d87f95878fe05b998f19b66f4baba5de1aed."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x0000000000000000000000003aa5ebb10dc797cac828524e59a333d0a371443c, not the expected ProxyAdmin 0x68b1d87f95878fe05b998f19b66f4baba5d"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "28",
+        "proxy": "0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+        "proxyAdmin": "0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+        "baselineImplementation": "0x9a9f2ccfde556a7e9ff0848998aa4a0cfd8863ae",
+        "candidateImplementation": "0x59b670e9fa9d0a427751af201d676719a970857b"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-padmin-no-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "proxy-admin-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5849,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "proxy-admin-code",
+          "severity": null,
+          "detail": "The expected ProxyAdmin has no code."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The expected ProxyAdmin has no code."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "32",
+        "proxy": "0x322813fd9a801c5507c9de605d63cea4f2ce6c44",
+        "proxyAdmin": "0x000000000000000000000000000000000000dEaD",
+        "baselineImplementation": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+        "candidateImplementation": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-impl-drift",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "implementation-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5913,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "implementation-slot",
+          "severity": null,
+          "detail": "The proxy implementation slot holds 0x0000000000000000000000007a2088a1bfc9d81c55368ae168c2c02570cb814f, not the reviewed baseline."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy implementation slot holds 0x0000000000000000000000007a2088a1bfc9d81c55368ae168c2c02570cb814f, not the reviewed baseline."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "38",
+        "proxy": "0xc5a5c42992decbae36851359345fe25997f5c42d",
+        "proxyAdmin": "0x09635f643e140090a9a8dcd712ed6285858cebef",
+        "baselineImplementation": "0x4a679253410272dd5232b3ff7cf5dbb88f295319",
+        "candidateImplementation": "0x67d269191c92caf3cd7723f116c85e6e9bf55933"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-baseline-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "baseline-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5882,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "baseline-code",
+          "severity": null,
+          "detail": "The baseline implementation code on chain differs from its build artifact."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "44",
+        "proxy": "0x9e545e3c0baab3e08cdfd552c960a1050f373042",
+        "proxyAdmin": "0x84ea74d481ee0a5332c457a4d796187f6ba67feb",
+        "baselineImplementation": "0xc3e53f4d16ae77db1c982e75a937b9f60fe63690",
+        "candidateImplementation": "0xa82ff9afd8f496c3d6ac40e2a0f282e47488cfc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-beacon-set",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "beacon-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6321,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "beacon-slot",
+          "severity": null,
+          "detail": "The proxy beacon slot is set."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy beacon slot is set."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "49",
+        "proxy": "0xf5059a5d33d5853360d16c683c16e67980206f36",
+        "proxyAdmin": "0x851356ae760d987e095750cceb3bc6014560891c",
+        "baselineImplementation": "0x1613beb3b2c4f22ee086b2b38c1476a3ce7f78e8",
+        "candidateImplementation": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-candidate-code-differs",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "candidate-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5862,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "candidate-code",
+          "severity": null,
+          "detail": "The candidate implementation code on chain differs from its build artifact."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The candidate implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "54",
+        "proxy": "0x4826533b4897376654bb4d4ad88b7fafd0c98528",
+        "proxyAdmin": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+        "baselineImplementation": "0x998abeb3e57409262ae5b751f60747921b33613e",
+        "candidateImplementation": "0x99bba657f2bbc93c02d617f8ba121cb8fc104acf"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-clash-upgradeToAndCall",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7453,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "59",
+        "proxy": "0x9d4454b023096f34b160d6b654540c56a1f81688",
+        "proxyAdmin": "0x8f86403a4de0bb5791fa46b8e795c547942fe4cf",
+        "baselineImplementation": "0x0e801d84fa97b50751dbf25036d067dcf18858bf",
+        "candidateImplementation": "0x5eb3bc0a489c5a8288765d2336659ebca68fcd00"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-clash-admin",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3522,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: admin()."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: admin()."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "64",
+        "proxy": "0x4c5859f0f772848b2d91f1d83e2fe57935348029",
+        "proxyAdmin": "0x809d550fca64d94bd9f66e60752a544199cfac3d",
+        "baselineImplementation": "0x36c02da8a0983159322a80ffe9f24b1acff8b570",
+        "candidateImplementation": "0x1291be112d480055dafd8a610b7d1e203891c274"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-init-open",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3528,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "findings": [
+        "init/implementation-open: the new implementation contract can be changed by calling it directly (initialize(address)); the old one could not",
+        "deployment/deployment: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "69",
+        "proxy": "0xcd8a1c3ba11cf5ecfa6267617243239504a98d90",
+        "proxyAdmin": "0xb7278a61aa25c888815afc32ad3cc52ff24fe575",
+        "baselineImplementation": "0x5f3f1dbd7b74c6b46e8c44f98792a1daf8d69154",
+        "candidateImplementation": "0x82e01223d51eb87e16a03e24687edf0f294da6f1"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-ctor-plain-slot",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "constructor-state",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3556,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "74",
+        "proxy": "0x7bc06c482dead17c0e297afbc32f6e63d3846650",
+        "proxyAdmin": "0x7969c5ed335650692bc04293b07f5bf2e7a673c0",
+        "baselineImplementation": "0x2bdcc0de6be1f7d2ee689a0342d76f52e8efaba3",
+        "candidateImplementation": "0xc351628eb244ec633d5f21fbd6621e1a683b1181"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-defect-then-fixed",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5935,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xcbeaf3bde82155f56486fb5a1072cb8baaf547cc."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xcbeaf3bde82155f56486fb5a1072cb8baaf"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "79",
+        "proxy": "0x1429859428c0abc9c2c47c8ee9fbaf82cfa0f20f",
+        "proxyAdmin": "0xcbeaf3bde82155f56486fb5a1072cb8baaf547cc",
+        "baselineImplementation": "0xfd471836031dc5108809d173a067e8486b9047a3",
+        "candidateImplementation": "0xb0d4afd8879ed9f52b28595d31b441d079b2ca07"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h25-unpinned",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5862,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "proxy": "0x1fa02b2d6a771842690194cf62d91bdd92bfe28d",
+        "proxyAdmin": "0x5081a39b8a5f0e35a8d959395a630b68b74dd30f",
+        "baselineImplementation": "0x922d6956c99e12dfeb3224dea977d0939758a1fe",
+        "candidateImplementation": "0xdbc43ba45381e02825b14322cddd15ec4b3164e6"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-good-plain",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5890,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "91",
+        "proxy": "0x21df544947ba3e8b3c32561399e88b52dc8b2823",
+        "proxyAdmin": "0x4c4a2f8c81640e47606d3fd77b353e87ba015584",
+        "baselineImplementation": "0x04c89607413713ec9775e14b954286519d836fef",
+        "candidateImplementation": "0x2e2ed0cfd3ad2f1d34481277b3204d807ca2f8c2"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-good-immutable",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6593,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [
+        "init/implementation-open: the new implementation contract can be changed by calling it directly (initialize(address)); the old one could not"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "96",
+        "proxy": "0x51a1ceb83b83f1985a81c295d1ff28afef186e02",
+        "proxyAdmin": "0xdc11f7e700a4c898ae5caddb1082cffa76512add",
+        "baselineImplementation": "0xd8a5a9b31c3c0232e196d518e89fd8bf83acad43",
+        "candidateImplementation": "0x36b58f5c1969b7b6591d752ea6f5486d069010ab"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-good-pinned-then-broken",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5940,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "101",
+        "proxy": "0x202cce504e04bed6fc0521238ddf04bc9e8e15ab",
+        "proxyAdmin": "0x0355b7b8cb128fa5692729ab3aaa199c1753f726",
+        "baselineImplementation": "0x8198f5d8f8cffe8f9c413d98a0a55aeb8ab9fbb7",
+        "candidateImplementation": "0xf4b146fba71f41e0592668ffbf264f1d186b2ca8"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-admin-eoa",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5876,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xbec49fa140acaa83533fb00a2bb19bddd0290f25."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xbec49fa140acaa83533fb00a2bb19bddd02"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "108",
+        "proxy": "0xd84379ceae14aa33c123af12424a37803f885889",
+        "proxyAdmin": "0xbec49fa140acaa83533fb00a2bb19bddd0290f25",
+        "baselineImplementation": "0x4ee6ecad1c2dae9f525404de8555724e3c35d07b",
+        "candidateImplementation": "0x2b0d36facd61b71cc05ab8f3d2355ec3631c0dd5"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-admin-other-contract",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5911,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000c9a43158891282a2b1475592d5719c001986aaec, not the expected ProxyAdmin 0x46b142dd1e924fab83ecc3c08e4d46e82f005e0e."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000c9a43158891282a2b1475592d5719c001986aaec, not the expected ProxyAdmin 0x46b142dd1e924fab83ecc3c08e4d46e82f0"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "114",
+        "proxy": "0x1c85638e118b37167e9298c2268758e058ddfda0",
+        "proxyAdmin": "0x46b142dd1e924fab83ecc3c08e4d46e82f005e0e",
+        "baselineImplementation": "0xfbc22278a96299d91d41c453234d97b4f5eb9b2d",
+        "candidateImplementation": "0x367761085bf3c12e5da2df99ac6e1a824612b8fb"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-padmin-no-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "proxy-admin-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5840,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "proxy-admin-code",
+          "severity": null,
+          "detail": "The expected ProxyAdmin has no code."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The expected ProxyAdmin has no code."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "118",
+        "proxy": "0x7a9ec1d04904907de0ed7b6839ccdd59c3716ac9",
+        "proxyAdmin": "0x000000000000000000000000000000000000dEaD",
+        "baselineImplementation": "0x4c2f7092c2ae51d986befee378e50bd4db99c901",
+        "candidateImplementation": "0x49fd2be640db2910c2fab69bb8531ab6e76127ff"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-impl-drift",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "implementation-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5891,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "implementation-slot",
+          "severity": null,
+          "detail": "The proxy implementation slot holds 0x00000000000000000000000086a2ee8faf9a840f7a2c64ca3d51209f9a02081d, not the reviewed baseline."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy implementation slot holds 0x00000000000000000000000086a2ee8faf9a840f7a2c64ca3d51209f9a02081d, not the reviewed baseline."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "124",
+        "proxy": "0xf953b3a269d80e3eb0f2947630da976b896a8c5b",
+        "proxyAdmin": "0xa4899d35897033b927acfcf422bc745916139776",
+        "baselineImplementation": "0x4631bcabd6df18d94796344963cb60d44a4136b6",
+        "candidateImplementation": "0xaa292e8611adf267e563f334ee42320ac96d0463"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-baseline-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "baseline-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5900,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "baseline-code",
+          "severity": null,
+          "detail": "The baseline implementation code on chain differs from its build artifact."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "130",
+        "proxy": "0x5067457698fd6fa1c6964e416b3f42713513b3dd",
+        "proxyAdmin": "0xe8d2a1e88c91dcd5433208d4152cc4f399a7e91d",
+        "baselineImplementation": "0x720472c8ce72c2a2d711333e064abd3e6bbeadd3",
+        "candidateImplementation": "0x18e317a7d70d8fbf8e6e893616b52390ebbdb629"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-beacon-set",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "beacon-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5932,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "beacon-slot",
+          "severity": null,
+          "detail": "The proxy beacon slot is set."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy beacon slot is set."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "135",
+        "proxy": "0xd5ac451b0c50b9476107823af206ed814a2e2580",
+        "proxyAdmin": "0xcace1b78160ae76398f486c8a18044da0d66d86d",
+        "baselineImplementation": "0x4b6ab5f819a515382b0deb6935d793817bb4af28",
+        "candidateImplementation": "0xf8e31cb472bc70500f08cd84917e5a1912ec8397"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-candidate-code-differs",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "candidate-code",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5937,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "candidate-code",
+          "severity": null,
+          "detail": "The candidate implementation code on chain differs from its build artifact."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The candidate implementation code on chain differs from its build artifact."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "140",
+        "proxy": "0x34b40ba116d5dec75548a9e9a8f15411461e8c70",
+        "proxyAdmin": "0xc96304e3c037f81da488ed9dea1d8f2a48278a75",
+        "baselineImplementation": "0xc0f115a19107322cfbf1cdbc7ea011c19ebdb4f8",
+        "candidateImplementation": "0xd0141e899a65c95a556fe2b27e5982a6de7fdd7a"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-clash-upgradeToAndCall",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 7635,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "145",
+        "proxy": "0xa7c59f010700930003b33ab25a7a0679c860f29c",
+        "proxyAdmin": "0x22753e4264fddc6181dc7cce468904a80a363e44",
+        "baselineImplementation": "0x07882ae1ecb7429a84f1d53048d35c4bb2056877",
+        "candidateImplementation": "0xfaaddc93baf78e89dcf37ba67943e1be8f37bb8c"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-clash-admin",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3593,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "selector-clash",
+          "severity": null,
+          "detail": "Implementation selectors collide with the transparent proxy interface: admin()."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: admin()."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "150",
+        "proxy": "0x3155755b79aa083bd953911c92705b7aa82a18f9",
+        "proxyAdmin": "0x3347b4d90ebe72befb30444c9966b2b990ae9fcb",
+        "baselineImplementation": "0x276c216d241856199a83bf27b2286659e5b877d3",
+        "candidateImplementation": "0x5bf5b11053e734690269c6b9d438f8c9d48f528a"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-init-open",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3600,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "initializers",
+          "severity": null,
+          "detail": "Initializers are not disabled on the candidate implementation."
+        }
+      ],
+      "findings": [
+        "init/implementation-open: the new implementation contract can be changed by calling it directly (initialize(address)); the old one could not",
+        "deployment/deployment: Initializers are not disabled on the candidate implementation."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "155",
+        "proxy": "0xab16a69a5a8c12c732e0deff4be56a70bb64c926",
+        "proxyAdmin": "0x3aade2dcd2df6a8cac689ee797591b2913658659",
+        "baselineImplementation": "0xffa7ca1aeeebbc30c874d32c7e22f052bbea0429",
+        "candidateImplementation": "0xe3011a37a904ab90c8881a99bd1f6e21401f1522"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-ctor-plain-slot",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "constructor-state",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 3606,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "constructor-state",
+          "severity": null,
+          "detail": "The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "160",
+        "proxy": "0x525c7063e7c20997baae9bda922159152d0e8417",
+        "proxyAdmin": "0x457ccf29090fe5a24c19c1bc95f492168c0eafdb",
+        "baselineImplementation": "0x1f10f3ba7acb61b2f50b9d6ddcf91a6f787c0e82",
+        "candidateImplementation": "0x38a024c0b412b9d1db8bc398140d00f5af3093d4"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-defect-then-fixed",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5989,
+      "checkNamedExact": true,
+      "checkNamedLoose": true,
+      "deploymentFindings": [
+        {
+          "check": "admin-slot",
+          "severity": null,
+          "detail": "The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xb82008565fdc7e44609fa118a4a681e92581e680."
+        }
+      ],
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0xb82008565fdc7e44609fa118a4a681e9258"
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "block": "165",
+        "proxy": "0x2a810409872afc346f9b5b26571fd6ec42ea4849",
+        "proxyAdmin": "0xb82008565fdc7e44609fa118a4a681e92581e680",
+        "baselineImplementation": "0x5fc748f1feb28d7b76fa1c6b07d8ba2d5535177c",
+        "candidateImplementation": "0xb9beecd1a582768711de1ee7b0a1d582d9d72a6c"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h25-unpinned",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "expectCheck": null,
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 5962,
+      "checkNamedExact": null,
+      "checkNamedLoose": null,
+      "deploymentFindings": [],
+      "findings": [],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:63548",
+        "chainId": "31337",
+        "proxy": "0xd6e1afe5ca8d00a2efc01b89997abe2de47fdfaf",
+        "proxyAdmin": "0xf32d39ff9f6aa7a7a64d7a4f00a54826ef791a55",
+        "baselineImplementation": "0x40918ba7f132e0acba2ce4de4c4baf9bd2d7d849",
+        "candidateImplementation": "0x99dbe4aea58e518c50a1c04ae9b48c9f6354612f"
+      }
+    }
+  ]
+}

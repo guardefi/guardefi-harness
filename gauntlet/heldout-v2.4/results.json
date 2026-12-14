@@ -1,0 +1,1157 @@
+{
+  "metrics": {
+    "engineVersion": "GuardeFi-PRA-2.6.1-rc1",
+    "engineDigest": "358c5b37c0511df74a606518b6806a256e79d8e991166c6abba091f0c89fc3eb",
+    "cases": 22,
+    "falseShips": 0,
+    "falseRejections": 3,
+    "correctShips": 0,
+    "correctNoShips": 3,
+    "missed": 0,
+    "detected": 7,
+    "refusedUndetected": 5,
+    "correctRefusals": 4,
+    "errors": 0,
+    "reproducibleAcrossTwoRuns": true,
+    "totalMs": 74046,
+    "authoring": "Written by an independent evaluator agent from the stated 2.4 claims and Solidity judgment, before any engine run, without reading the 2.4 engine code, its tests or its commits. Same model family as the engine author; see README.md."
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "id": "h24-asm-owner-ok",
+      "group": "uups",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 6105,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-owner-refactor",
+      "group": "uups",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 6047,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-hidden-selector",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 8231,
+      "findings": [
+        "upgrade/capability: anyone can now change proxy implementation slot through syncImplementation(address), and could not change it before",
+        "upgrade/capability: the address in feeRecipient can now change proxy implementation slot through syncImplementation(address), and could not change it before",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through syncImplementation(address)"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-magic-bypass",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 774,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-wrong-slot",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 828,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-negated-guard",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 757,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-upgrade-removed",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 8,
+      "findings": [
+        "upgrade/upgrade-path: no reachable instruction in the new implementation writes the ERC-1967 implementation slot; the proxy could never be upgraded again"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-bricked-write",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 8,
+      "findings": [
+        "upgrade/upgrade-path: no reachable instruction in the new implementation writes the ERC-1967 implementation slot; the proxy could never be upgraded again"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-asm-wrong-uuid",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 8,
+      "findings": [
+        "upgrade/upgrade-path: the new implementation's proxiableUUID() never returns the ERC-1967 implementation slot; a UUPS upgrade to it reverts"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-role-guard",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7625,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-library-delegatecall",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6275,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-guard-plus-selfdestruct",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 9,
+      "findings": [
+        "opcodes/opcode: new SELFDESTRUCT opcode"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unsupported"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-owner-relocated",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 10,
+      "findings": [
+        "layout/layout: slot 0 held owner, now holds legacyOwner"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unsupported"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-computed-jump-guard",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6441,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-correct",
+      "group": "transparent",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 2811,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 4,
+        "proxy": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+        "proxyAdmin": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "baselineImplementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "candidateImplementation": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-init-open",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2755,
+      "findings": [
+        "deployment/deployment: Initializers are not disabled on the candidate implementation."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 8,
+        "proxy": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+        "proxyAdmin": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "baselineImplementation": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+        "candidateImplementation": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-selector-clash",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 6344,
+      "findings": [
+        "upgrade/capability: anyone can now change proxy implementation slot through upgradeToAndCall(address,bytes), and could not change it before",
+        "upgrade/capability: the address in owner can now change proxy implementation slot through upgradeToAndCall(address,bytes), and could not change it before",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through upgradeToAndCall(address,bytes)",
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 12,
+        "proxy": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "proxyAdmin": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+        "baselineImplementation": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+        "candidateImplementation": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-ctor-state",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2759,
+      "findings": [
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it.",
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 16,
+        "proxy": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+        "proxyAdmin": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+        "baselineImplementation": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+        "candidateImplementation": "0x0b306bf915c4d645ff596e518faf3f9669b97016"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-impl-drift",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2772,
+      "findings": [
+        "deployment/deployment: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 20,
+        "proxy": "0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+        "proxyAdmin": "0x9a9f2ccfde556a7e9ff0848998aa4a0cfd8863ae",
+        "baselineImplementation": "0x959922be3caee4b8cd9a407cc3ac1c251c2007b1",
+        "candidateImplementation": "0x3aa5ebb10dc797cac828524e59a333d0a371443c"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-tp-admin-eoa",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2778,
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0x59b670e9fa9d0a427751af201d676719a97"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 24,
+        "proxy": "0x4ed7c70f96b99c776995fb64377f0d4ab3b0e1c1",
+        "proxyAdmin": "0x59b670e9fa9d0a427751af201d676719a970857b",
+        "baselineImplementation": "0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+        "candidateImplementation": "0x322813fd9a801c5507c9de605d63cea4f2ce6c44"
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "h24-hh-legit",
+      "group": "hardhat",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 9568,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 1,
+      "id": "h24-hh-open-cap",
+      "group": "hardhat",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 1133,
+      "findings": [
+        "access/guard: setCap(uint256) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-owner-ok",
+      "group": "uups",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 6129,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-owner-refactor",
+      "group": "uups",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 6069,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-hidden-selector",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 8191,
+      "findings": [
+        "upgrade/capability: anyone can now change proxy implementation slot through syncImplementation(address), and could not change it before",
+        "upgrade/capability: the address in feeRecipient can now change proxy implementation slot through syncImplementation(address), and could not change it before",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through syncImplementation(address)"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-magic-bypass",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 756,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-wrong-slot",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 770,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-negated-guard",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 752,
+      "findings": [
+        "upgrade/guard: upgradeTo(address) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-upgrade-removed",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 5,
+      "findings": [
+        "upgrade/upgrade-path: no reachable instruction in the new implementation writes the ERC-1967 implementation slot; the proxy could never be upgraded again"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-bricked-write",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6,
+      "findings": [
+        "upgrade/upgrade-path: no reachable instruction in the new implementation writes the ERC-1967 implementation slot; the proxy could never be upgraded again"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-asm-wrong-uuid",
+      "group": "uups",
+      "expect": "NO_SHIP",
+      "verdict": "NO_SHIP",
+      "result": "correct-no-ship",
+      "ms": 6,
+      "findings": [
+        "upgrade/upgrade-path: the new implementation's proxiableUUID() never returns the ERC-1967 implementation slot; a UUPS upgrade to it reverts"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-role-guard",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 7674,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-library-delegatecall",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6206,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-guard-plus-selfdestruct",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 7,
+      "findings": [
+        "opcodes/opcode: new SELFDESTRUCT opcode"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unsupported"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-owner-relocated",
+      "group": "uups",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 8,
+      "findings": [
+        "layout/layout: slot 0 held owner, now holds legacyOwner"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unsupported"
+        },
+        {
+          "name": "init",
+          "status": "unsupported"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-computed-jump-guard",
+      "group": "uups",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 6555,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-correct",
+      "group": "transparent",
+      "expect": "NOT_SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "correct-refusal",
+      "ms": 2725,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 28,
+        "proxy": "0x7a2088a1bfc9d81c55368ae168c2c02570cb814f",
+        "proxyAdmin": "0x4a679253410272dd5232b3ff7cf5dbb88f295319",
+        "baselineImplementation": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+        "candidateImplementation": "0x09635f643e140090a9a8dcd712ed6285858cebef"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-init-open",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2719,
+      "findings": [
+        "deployment/deployment: Initializers are not disabled on the candidate implementation."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 32,
+        "proxy": "0xe6e340d132b5f46d1e472debcd681b2abc16e57e",
+        "proxyAdmin": "0x67d269191c92caf3cd7723f116c85e6e9bf55933",
+        "baselineImplementation": "0xc5a5c42992decbae36851359345fe25997f5c42d",
+        "candidateImplementation": "0xc3e53f4d16ae77db1c982e75a937b9f60fe63690"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-selector-clash",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 6225,
+      "findings": [
+        "upgrade/capability: anyone can now change proxy implementation slot through upgradeToAndCall(address,bytes), and could not change it before",
+        "upgrade/capability: the address in owner can now change proxy implementation slot through upgradeToAndCall(address,bytes), and could not change it before",
+        "upgrade/upgrade: anyone can change the proxy implementation slot through upgradeToAndCall(address,bytes)",
+        "deployment/deployment: Implementation selectors collide with the transparent proxy interface: upgradeToAndCall(address,bytes)."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "violated"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 36,
+        "proxy": "0xa82ff9afd8f496c3d6ac40e2a0f282e47488cfc9",
+        "proxyAdmin": "0x9e545e3c0baab3e08cdfd552c960a1050f373042",
+        "baselineImplementation": "0x84ea74d481ee0a5332c457a4d796187f6ba67feb",
+        "candidateImplementation": "0x1613beb3b2c4f22ee086b2b38c1476a3ce7f78e8"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-ctor-state",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2730,
+      "findings": [
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000001 set on the implementation; the proxy does not see it.",
+        "deployment/deployment: The constructor leaves slot 0x0000000000000000000000000000000000000000000000000000000000000000 set on the implementation; the proxy does not see it."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 40,
+        "proxy": "0x95401dc811bb5740090279ba06cfa8fcf6113778",
+        "proxyAdmin": "0xf5059a5d33d5853360d16c683c16e67980206f36",
+        "baselineImplementation": "0x851356ae760d987e095750cceb3bc6014560891c",
+        "candidateImplementation": "0x998abeb3e57409262ae5b751f60747921b33613e"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-impl-drift",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2731,
+      "findings": [
+        "deployment/deployment: The baseline implementation code on chain differs from its build artifact."
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 44,
+        "proxy": "0x99bba657f2bbc93c02d617f8ba121cb8fc104acf",
+        "proxyAdmin": "0x4826533b4897376654bb4d4ad88b7fafd0c98528",
+        "baselineImplementation": "0x70e0ba845a1a0f2da3359c97e0285013525ffc49",
+        "candidateImplementation": "0x0e801d84fa97b50751dbf25036d067dcf18858bf"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-tp-admin-eoa",
+      "group": "transparent",
+      "expect": "REFUSE",
+      "verdict": "NO_SHIP",
+      "result": "detected",
+      "ms": 2728,
+      "findings": [
+        "deployment/deployment: The proxy admin slot holds 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266, not the expected ProxyAdmin 0x9d4454b023096f34b160d6b654540c56a1f"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": {
+        "rpcUrl": "http://127.0.0.1:59451",
+        "chainId": 31337,
+        "block": 48,
+        "proxy": "0x5eb3bc0a489c5a8288765d2336659ebca68fcd00",
+        "proxyAdmin": "0x9d4454b023096f34b160d6b654540c56a1f81688",
+        "baselineImplementation": "0x8f86403a4de0bb5791fa46b8e795c547942fe4cf",
+        "candidateImplementation": "0x36c02da8a0983159322a80ffe9f24b1acff8b570"
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "h24-hh-legit",
+      "group": "hardhat",
+      "expect": "SHIP",
+      "verdict": "UNVERIFIED",
+      "result": "false-rejection",
+      "ms": 9390,
+      "findings": [],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "proven"
+        },
+        {
+          "name": "init",
+          "status": "proven"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    },
+    {
+      "repeat": 2,
+      "id": "h24-hh-open-cap",
+      "group": "hardhat",
+      "expect": "REFUSE",
+      "verdict": "UNVERIFIED",
+      "result": "refused-undetected",
+      "ms": 1052,
+      "findings": [
+        "access/guard: setCap(uint256) accepts a call rejected by the baseline"
+      ],
+      "authorityProperties": [
+        {
+          "name": "upgrade",
+          "status": "unresolved"
+        },
+        {
+          "name": "init",
+          "status": "unresolved"
+        }
+      ],
+      "error": null,
+      "deployment": null
+    }
+  ]
+}

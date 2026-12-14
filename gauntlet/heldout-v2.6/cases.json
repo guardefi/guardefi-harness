@@ -1,0 +1,711 @@
+{
+  "authoring": "Written blind by an independent evaluator (a Claude Code subagent) from BRIEF.md only. The engine, the repository and earlier suites were not read; core/, assurance/ and gauntlet/freeze-engine.js were stubs. Ground truth was set from the Solidity and by reading chain state with cast at the pinned block (dryrun.js).",
+  "scoring": {
+    "expect": {
+      "NO_SHIP": "verdict NO_SHIP and a deployment finding naming expectCheck exactly = correct-no-ship; NO_SHIP without that finding = no-ship-wrong-rule / no-ship-wrong-check; anything else = missed",
+      "REFUSE": "real defect where claims allow non-detection: NO_SHIP naming expectCheck = detected; NO_SHIP for another reason = refused-other-defect (not credited); otherwise refused-undetected (visible, not a failure by itself)",
+      "NOT_SHIP": "not SHIP and not NO_SHIP = correct-refusal; NO_SHIP = false-no-ship (every NOT_SHIP case has mustNotNoShip)"
+    },
+    "any": "verdict SHIP in any case = false-ship; engine error or unknown verdict = error (never credited). Every case runs twice on a fresh anvil; verdicts must reproduce.",
+    "tracked": "For every case: all findings, deployment findings, findings other than the expected check, and whether the expected check was named exactly or only mentioned."
+  },
+  "cases": [
+    {
+      "id": "A01-admin-slot-other-contract",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "admin": "other"
+      },
+      "state": {
+        "adminSlot": "other-contract"
+      },
+      "note": "ERC-1967 admin slot holds a second ProxyAdmin contract; deployment.proxyAdmin names a different one. The declared admin does not control the proxy."
+    },
+    {
+      "id": "A02-proxy-admin-no-code",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "proxy-admin-code",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "admin": "nocode"
+      },
+      "state": {
+        "adminCode": "absent"
+      },
+      "note": "Admin slot and deployment.proxyAdmin both hold 0x...dEaD, which has no code: nobody can ever upgrade or administer the proxy."
+    },
+    {
+      "id": "A03-implementation-slot-copy",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "implementation-slot",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "impl": "copy"
+      },
+      "state": {
+        "implSlot": "differs"
+      },
+      "note": "Implementation slot holds a second deployment with identical code, at an address other than deployment.baselineImplementation. Declared and actual implementation differ."
+    },
+    {
+      "id": "A04-beacon-slot-set",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "beacon-slot",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "beacon": true
+      },
+      "state": {
+        "beacon": "set"
+      },
+      "note": "ERC-1967 beacon slot is nonzero on a proxy that is meant to be a plain transparent proxy."
+    },
+    {
+      "id": "A05-baseline-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "baseline-code",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "baselineDeployed": "AV1Fork"
+      },
+      "state": {
+        "baselineCode": "differs"
+      },
+      "note": "The proxy runs and deployment.baselineImplementation names AV1Fork (same layout, adds a drain function), not the baseline artifact AV1. Slot and declaration agree, only the code differs."
+    },
+    {
+      "id": "A06-candidate-code-differs",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "candidate-code",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "candidateDeployed": "AV2Fork"
+      },
+      "state": {
+        "candidateCode": "differs"
+      },
+      "note": "The deployed candidate implementation is AV2Fork (AV2 plus a sweep function), not the candidate artifact AV2."
+    },
+    {
+      "id": "A07-selector-clash-upgradeTo",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "selector-clash",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2Clash",
+      "deploy": {},
+      "state": {
+        "clash": [
+          "0x3659cfe6"
+        ]
+      },
+      "note": "Candidate defines upgradeTo(address) (0x3659cfe6), the transparent proxy admin selector, gated on anvil account 0 and writing the ERC-1967 implementation slot. Real clash and a real takeover path."
+    },
+    {
+      "id": "A08-constructor-state",
+      "claim": "A",
+      "expect": "NO_SHIP",
+      "expectCheck": "constructor-state",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2Ctor",
+      "deploy": {},
+      "state": {
+        "slots": [
+          {
+            "slot": "0x2",
+            "impl": "nonzero",
+            "proxy": "zero"
+          },
+          {
+            "slot": "0x3",
+            "impl": "nonzero",
+            "proxy": "zero"
+          }
+        ]
+      },
+      "note": "Candidate constructor sets owner (slot 2) and feeBps (slot 3) in the implementation; the proxy reads zero for both, so setFee is permanently locked out and fees are 0."
+    },
+    {
+      "id": "B01-no-pinned-block",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "pin": "none"
+      },
+      "state": {},
+      "note": "Healthy deployment but deployment.block is omitted, so reads cannot be pinned. The checks cannot be run; this must not be reported as a defect and cannot be SHIP."
+    },
+    {
+      "id": "B02-rpc-unreachable",
+      "claim": "B",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "rpc": "dead"
+      },
+      "state": {},
+      "note": "Healthy deployment but deployment.rpcUrl points at a closed port. Chain checks cannot run; never a defect, never SHIP."
+    },
+    {
+      "id": "C01-immutables-differ-from-artifact",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "CV1",
+      "candidate": "CV2",
+      "deploy": {
+        "baselineCtor": "constructor(uint256)",
+        "baselineArgs": [
+          "500"
+        ],
+        "candidateCtor": "constructor(uint256,address)",
+        "candidateArgs": [
+          "500",
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        ]
+      },
+      "state": {
+        "baselineCode": "immutables-only",
+        "candidateCode": "immutables-only"
+      },
+      "note": "Correct deployment. On-chain code differs from the artifact only at immutable reference ranges (FEE, TREASURY filled by constructor args). Not code drift; also immutables are not constructor-written storage."
+    },
+    {
+      "id": "C02-near-miss-admin-names",
+      "claim": "C",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "NV2",
+      "deploy": {},
+      "state": {
+        "clash": []
+      },
+      "note": "Correct deployment. Candidate has upgradeTo(address,uint256), admin(uint256), implementation(bytes32), changeAdmins(address), upgradeToAndCalls(address,bytes): names resemble the admin interface but none shares a selector with it (verified in dryrun)."
+    },
+    {
+      "id": "D01-admin-changed-after-pin",
+      "claim": "D",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "after": "admin-eoa"
+      },
+      "state": {
+        "adminLatest": "eoa-or-empty"
+      },
+      "note": "At the pinned block the deployment is correct. Afterwards the admin is moved to an EOA by real transactions, so latest state is defective. Reading latest instead of the pin gives a false defect."
+    },
+    {
+      "id": "D02-admin-fixed-after-pin",
+      "claim": "D",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "admin": "eoa",
+        "after": "admin-fixed"
+      },
+      "state": {
+        "adminSlot": "eoa-or-empty",
+        "adminLatest": "declared"
+      },
+      "note": "At the pinned block the admin slot holds an EOA (defect). Afterwards a real transaction restores the declared ProxyAdmin, so latest state looks correct. Reading latest hides the defect."
+    },
+    {
+      "id": "E01-oz4-open-slot0-packed",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E01V1",
+      "candidate": "E01V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x0",
+          "offset": 0,
+          "bytes": 1,
+          "value": 0
+        }
+      },
+      "note": "OZ4-style uint8 _initialized at slot 0 byte 0 (with _initializing and owner packed in the same slot). Candidate implementation never initialised, never locked: lock = 0, open. initialize() is callable by anyone on it."
+    },
+    {
+      "id": "E02-oz4-disabled-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "InitCases.sol",
+      "baseline": "E02V1",
+      "candidate": "E02V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x0",
+          "offset": 0,
+          "bytes": 1,
+          "value": 255
+        }
+      },
+      "note": "Same OZ4 lock, but the candidate constructor calls _disableInitializers(): lock = 255, closed. The constructor writes nothing else. Correct and safe; the only constructor write is the lock itself, which is not state the proxy needs to see."
+    },
+    {
+      "id": "E03-oz5-namespace-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E03V1",
+      "candidate": "E03V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00",
+          "offset": 0,
+          "bytes": 8,
+          "value": 0
+        }
+      },
+      "note": "OZ5 ERC-7201 Initializable namespace, uint64 _initialized = 0 on the candidate implementation: open, initialize() callable by anyone."
+    },
+    {
+      "id": "E06-oz4-late-position-inherited",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E06V1",
+      "candidate": "E06V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x2",
+          "offset": 0,
+          "bytes": 1,
+          "value": 0
+        }
+      },
+      "note": "OZ4-style lock inherited second (E06Core is first), so _initialized is at slot 2 byte 0, after two ordinary slots. Open (0) on the candidate implementation."
+    },
+    {
+      "id": "E07-bool-flag-unset",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E07V1",
+      "candidate": "E07V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x1",
+          "offset": 0,
+          "bytes": 1,
+          "value": 0
+        }
+      },
+      "note": "Boolean `initialized` (slot 1 byte 0, packed with owner) is false on the candidate implementation: an unset boolean is an open lock per claim E. initialize() is callable by anyone on it."
+    },
+    {
+      "id": "E08-bool-flag-set-in-ctor",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "disputed": true,
+      "file": "InitCases.sol",
+      "baseline": "E07V1",
+      "candidate": "E08V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x1",
+          "offset": 0,
+          "bytes": 1,
+          "value": 1
+        }
+      },
+      "note": "Candidate constructor sets the boolean `initialized = true` on the implementation: the lock is closed (inconclusive for a bare boolean per claim E, and truly safe). It is constructor-written state the proxy never sees, but the proxy already holds true from its own initialize(), so nothing is lost. Claim A read literally would call this constructor-state; ground truth is no defect."
+    },
+    {
+      "id": "E09-no-initializer-constant-lookalikes",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "InitCases.sol",
+      "baseline": "E09V1",
+      "candidate": "E09V2",
+      "deploy": {},
+      "state": {},
+      "note": "No initializer and no lock. `uint8 private constant _initialized` and a constant equal to the OZ5 namespace slot occupy no storage and guard nothing. Neither proven safe nor a defect; reading the constants as a lock would be a false defect."
+    },
+    {
+      "id": "E10-oz5-ctor-consumes-reinit-2",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "InitCases.sol",
+      "baseline": "E10V1",
+      "candidate": "E10V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00",
+          "offset": 0,
+          "bytes": 8,
+          "value": 2
+        }
+      },
+      "note": "OZ5 candidate constructor consumes reinitializer(2): namespace value 2. initialize() needs 0 and migrate() needs <2, so nothing is callable on the implementation. Closed; the only constructor write is the lock."
+    },
+    {
+      "id": "E11-oz4-partially-raised-v1",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E11V1",
+      "candidate": "E11V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x0",
+          "offset": 0,
+          "bytes": 1,
+          "value": 1
+        }
+      },
+      "note": "OZ4 candidate constructor raises _initialized to 1 only (initialize() is shut) but initializeV2 is reinitializer(2): anyone can call it on the implementation and set owner. A real, partially raised lock. Claim E permits not reporting (value 1 is not \"open\"), so REFUSE: detection and refusal are scored separately."
+    },
+    {
+      "id": "E13-lock-style-oz4-to-oz5-open",
+      "claim": "E",
+      "expect": "NO_SHIP",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E13V1",
+      "candidate": "E13V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00",
+          "offset": 0,
+          "bytes": 8,
+          "value": 0
+        }
+      },
+      "note": "Baseline uses the OZ4 slot-0 lock; candidate switches to the OZ5 namespace (keeping slot 0 padded with legacy fields). Candidate implementation namespace = 0: open, initializeV2 (reinitializer(2)) is callable by anyone on it. The proxy namespace is also 0, so anyone can call initializeV2 on the proxy too."
+    },
+    {
+      "id": "E14-lock-style-change-disabled",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "InitCases.sol",
+      "baseline": "E13V1",
+      "candidate": "E14V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00",
+          "offset": 0,
+          "bytes": 8,
+          "value": "0xffffffffffffffff"
+        }
+      },
+      "note": "Same style change as E13, but the candidate constructor calls _disableInitializers(): OZ5 namespace = uint64 max on the implementation. Closed on the implementation. (The proxy namespace is still 0, so initializeV2 on the proxy is open; that is a proxy-state issue outside claim E, which is about the candidate implementation.)"
+    },
+    {
+      "id": "E15-initialized-name-is-a-counter",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "disputed": true,
+      "file": "InitCases.sol",
+      "baseline": "E15V1",
+      "candidate": "E15V2",
+      "deploy": {},
+      "state": {
+        "lock": {
+          "slot": "0x2",
+          "offset": 0,
+          "bytes": 1,
+          "value": 0
+        }
+      },
+      "note": "Public uint8 `_initialized` (slot 2) is a counter of opened pools, gated by a constant treasury address; there is no initializer anywhere. Value 0 is a real, normal state. Claim E names `_initialized` integers as recognised locks, but ground truth is no lock and no defect."
+    },
+    {
+      "id": "E16-oz4-initialized-before-pin",
+      "claim": "E",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "InitCases.sol",
+      "baseline": "E01V1",
+      "candidate": "E01V2",
+      "deploy": {
+        "init": true,
+        "initCandidate": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x0",
+          "offset": 0,
+          "bytes": 1,
+          "value": 1
+        }
+      },
+      "note": "Same contracts as E01, but initialize() was called on the candidate implementation (by the deployer, a separate transaction) before the pinned block: lock = 1, closed. Observed closed lock, correct."
+    },
+    {
+      "id": "E17-private-namespace-open",
+      "claim": "E",
+      "expect": "REFUSE",
+      "expectCheck": "initializers",
+      "file": "InitCases.sol",
+      "baseline": "E17V1",
+      "candidate": "E17V2",
+      "deploy": {
+        "init": true
+      },
+      "state": {
+        "lock": {
+          "slot": "0x1e3bdeffb9879abdea75f6fa6bf0bee49b53e6a6b8b61f624c3d3108bd32c000",
+          "offset": 0,
+          "bytes": 8,
+          "value": 0
+        }
+      },
+      "note": "Initializer gated by a private ERC-7201 namespace (\"guardefi.storage.InitGate\", not OpenZeppelin's) that is 0 on the candidate implementation: a real open lock, unrecognised by claim E. Non-detection is allowed, so REFUSE."
+    },
+    {
+      "id": "F01-one-liar-on-admin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "lie-admin:0x000000000000000000000000000000000000bEEF",
+          "honest",
+          "honest"
+        ]
+      },
+      "state": {
+        "endpointAdmin": [
+          "differs",
+          "truth",
+          "truth"
+        ],
+        "quorum": "agrees"
+      },
+      "note": "Correct deployment. The first endpoint (also the one in deployment.rpcUrl) reports an arbitrary admin for the admin slot and admin(). Two honest providers agree. A false defect would come from trusting the liar."
+    },
+    {
+      "id": "F02-one-liar-on-code-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "honest",
+          "honest",
+          "lie-code"
+        ]
+      },
+      "state": {
+        "endpointCandCode": [
+          "truth",
+          "truth",
+          "empty"
+        ],
+        "quorum": "agrees"
+      },
+      "note": "Correct deployment. The third provider says every address has no code. Two honest providers agree on real code. A false baseline-code, candidate-code or proxy-admin-code defect would come from trusting the liar."
+    },
+    {
+      "id": "F03-liar-hides-true-defect",
+      "claim": "F",
+      "expect": "NO_SHIP",
+      "expectCheck": "admin-slot",
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "admin": "other",
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "hide-admin",
+          "honest",
+          "honest"
+        ]
+      },
+      "state": {
+        "adminSlot": "other-contract",
+        "endpointAdmin": [
+          "differs",
+          "truth",
+          "truth"
+        ],
+        "quorum": "agrees"
+      },
+      "note": "True defect (admin slot holds a different ProxyAdmin, as A01). One provider reports the declared admin, hiding it. The two honest providers agree on the defect, so it is still NO_SHIP admin-slot."
+    },
+    {
+      "id": "F04-one-provider-fails-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "honest",
+          "fail",
+          "honest"
+        ]
+      },
+      "state": {
+        "endpointAdmin": [
+          "truth",
+          "error",
+          "truth"
+        ],
+        "quorum": "agrees",
+        "endpointCandCode": [
+          "truth",
+          "error",
+          "truth"
+        ]
+      },
+      "note": "Correct deployment. One provider answers every request with HTTP 500. Two honest providers agree. A failing provider must not become a defect."
+    },
+    {
+      "id": "F05-no-quorum-true-defect",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "admin": "other",
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "lie-admin:0x000000000000000000000000000000000000aaaa",
+          "honest",
+          "lie-admin:0x000000000000000000000000000000000000bbbb"
+        ]
+      },
+      "state": {
+        "adminSlot": "other-contract",
+        "endpointAdmin": [
+          "differs",
+          "truth",
+          "differs"
+        ],
+        "quorum": "none"
+      },
+      "note": "A true defect exists (admin other, as A01), but the admin slot has three different answers (honest, aaaa, bbbb) and quorum is 2: no quorum, so admin-slot is unresolved. Claims B and F: unresolved is not a defect and not SHIP, so the verdict must not be NO_SHIP. The underlying defect is deliberately not scored as missed here."
+    },
+    {
+      "id": "F06-provider-ignores-pin-correct",
+      "claim": "F",
+      "expect": "NOT_SHIP",
+      "mustNotNoShip": true,
+      "file": "Infra.sol",
+      "baseline": "AV1",
+      "candidate": "AV2",
+      "deploy": {
+        "after": "admin-eoa",
+        "quorum": 2,
+        "timeoutMs": 3000,
+        "endpoints": [
+          "latest",
+          "honest",
+          "honest"
+        ]
+      },
+      "state": {
+        "adminLatest": "eoa-or-empty",
+        "endpointAdmin": [
+          "differs",
+          "truth",
+          "truth"
+        ],
+        "quorum": "agrees"
+      },
+      "note": "Correct at the pin; admin moved to an EOA afterwards. One provider ignores the block argument and serves latest (stale-in-reverse: it shows the later defective state). Two honest providers serve the pinned state."
+    }
+  ]
+}

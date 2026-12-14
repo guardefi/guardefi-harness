@@ -1,0 +1,182 @@
+domain EscrowVaultEVM {
+  version: "1.0.0"
+
+  entity Account {
+    id: String [unique]
+    owner: Address
+    available: Int
+    reserved: Int
+    status: String
+
+    invariants {
+      available >= 0
+      reserved >= 0
+    }
+
+    permissions {
+      read: owner
+      write: owner
+      delete: owner
+    }
+
+    lifecycle {
+      active -> frozen
+      frozen -> closed
+    }
+  }
+
+  entity Transfer {
+    key: String [unique]
+    actor: Address
+    sender: Address
+    reviewedRecipient: Address
+    requestedRecipient: Address
+    amount: Int
+    status: String
+    providerTxId: String
+
+    invariants {
+      amount > 0
+      requestedRecipient == reviewedRecipient
+      actor == sender
+    }
+
+    lifecycle {
+      reserved -> unknown
+      unknown -> reserved
+      reserved -> confirmed
+      unknown -> confirmed
+      confirmed -> completed
+      reserved -> failed
+      unknown -> failed
+    }
+  }
+
+  entity ProviderReceipt {
+    key: String [unique]
+    providerTxId: String
+    providerStatus: String
+    amount: Int
+    recipient: Address
+  }
+
+  behavior SubmitTransfer [effects: "reserve, submit, lookup, settle"] {
+    description: "Execute an owner-authorized EVM escrow vault transfer while strictly conserving total available and reserved balances."
+
+    actors {
+      Owner {
+        must: authenticated
+      }
+    }
+
+    input {
+      key: String
+      actor: Address
+      sender: Address
+      reviewedRecipient: Address
+      requestedRecipient: Address
+      amount: Int
+    }
+
+    output {
+      success: Transfer
+    }
+
+    preconditions {
+      input.actor == input.sender
+      input.requestedRecipient == input.reviewedRecipient
+      input.amount > 0
+      sender.available >= input.amount
+      sender.status == "active"
+    }
+
+    postconditions {
+      success implies {
+        result.status == "completed"
+        result.recipient == input.reviewedRecipient
+        old(sender.available) - input.amount == sender.available
+        old(reviewedRecipient.available) + input.amount == reviewedRecipient.available
+        all(Account, a => a.available >= 0 and a.reserved >= 0)
+        sum(Account, a => a.available + a.reserved) == old(sum(Account, a => a.available + a.reserved))
+        count(Transfer, t => t.key == input.key and t.status == "completed") == 1
+        any(ProviderReceipt, r => r.key == input.key and r.providerStatus == "confirmed")
+      }
+    }
+
+    invariants {
+      all(Account, a => a.available >= 0 and a.reserved >= 0)
+      sum(Account, a => a.available + a.reserved) == old(sum(Account, a => a.available + a.reserved))
+    }
+  }
+
+  behavior HandleSettlementWebhook [effects: "webhook, settle"] {
+    description: "Process asynchronous bridge or oracle settlement confirmation idempotently without violating vault conservation."
+
+    actors {
+      ProviderWebhook {
+        must: authenticated
+      }
+    }
+
+    input {
+      deliveryId: String
+      key: String
+      providerStatus: String
+      amount: Int
+      recipient: Address
+    }
+
+    output {
+      success: Transfer
+    }
+
+    preconditions {
+      input.amount > 0
+      input.providerStatus == "confirmed" or input.providerStatus == "failed"
+    }
+
+    postconditions {
+      success implies {
+        old(transfer.status) == "completed" implies recipient.available == old(recipient.available)
+        sum(Account, a => a.available + a.reserved) == old(sum(Account, a => a.available + a.reserved))
+        count(Transfer, t => t.key == input.key and t.status == "completed") <= 1
+      }
+    }
+  }
+
+  behavior FreezeAccount [effects: "freeze"] {
+    description: "Freeze a vault account once all pending or indeterminate escrow transfers have settled."
+
+    actors {
+      Owner {
+        must: authenticated
+      }
+    }
+
+    input {
+      accountId: String
+      actor: Address
+    }
+
+    output {
+      success: Account
+    }
+
+    preconditions {
+      input.actor == account.owner
+      count(Transfer, t => t.sender == input.accountId and (t.status == "reserved" or t.status == "unknown")) == 0
+    }
+
+    postconditions {
+      success implies {
+        result.status == "frozen"
+        all(Account, a => a.available >= 0 and a.reserved >= 0)
+      }
+    }
+  }
+
+  invariants VaultConservation {
+    all(Account, a => a.available >= 0 and a.reserved >= 0)
+    sum(Account, a => a.available + a.reserved) == old(sum(Account, a => a.available + a.reserved))
+  }
+}

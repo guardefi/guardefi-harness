@@ -1,0 +1,86 @@
+{
+  "schema": "guardefi.proof-assumptions.v1",
+  "assumptions": {
+    "execution": "Modeled runtime, linked libraries, immutables, EVM fork and deployment environment match the reviewed subject.",
+    "analysis": "Reachability accounts for every applicable instruction in both implementations and their executable dependencies.",
+    "storage": "Initial storage includes all reachable live states and effects cover every slot, namespace, mapping key and alias required by the property.",
+    "transaction-order": "The modeled transaction sequence covers every required ordering, intermediate state and ordering dependency.",
+    "calldata": "Selector dispatch, ABI shapes, fallback, receive, malformed encodings and call value cover the property's inputs.",
+    "caller": "Caller, origin, privilege combinations, self aliases, proxy identity and call value match the admitted execution scope.",
+    "external-state": "Code, balances, return data and mutable state of every dependency are bound or universally modeled.",
+    "callbacks": "Nested and cross-function callbacks, including read-only observations, are covered under the applicable call frames.",
+    "delegatecall": "Execution in the caller's context preserves identity, value and storage semantics and binds the code at every delegated target.",
+    "block-context": "Both implementations see the same admitted symbolic block context and all relevant environment reads are modeled.",
+    "gas": "Gas accounting, exceptional halts, warm and cold state, refunds and forwarded gas are sound for the admitted execution scope.",
+    "hashing": "Cryptographic abstractions and the use of hashes for byte data and slot comparisons preserve the claimed property.",
+    "outcomes": "The property observes all required results, including rollback, success, return and revert data, logs and external effects.",
+    "token": "Applicable token behavior covers adversarial return values, fees, hooks, rebasing and allowance changes or binds exact code.",
+    "proxy": "Proxy dispatch, reserved slots, initialization and implementation transitions match the reviewed deployment.",
+    "solver": "Every quantified obligation has nonvacuous, complete checker evidence under the declared exploration bounds.",
+    "policy": "Any exception is bound to the verified specification and preserves all mandatory obligations.",
+    "release": "Exact bytecode, ISL property translation, verifier, environment and reproducible evidence are bound to the verdict."
+  },
+  "properties": {
+    "layout": {
+      "semantics": ["Declared Solidity storage slot, offset and type preservation"],
+      "assumptions": ["execution", "storage"],
+      "bounds": ["Compiler-reported baseline storage entries"]
+    },
+    "opcodes": {
+      "semantics": ["Static opcode introduction and linked delegate target provenance"],
+      "assumptions": ["execution", "analysis", "delegatecall"],
+      "bounds": ["300000 abstract states per runtime; computed constants widened after four visits"]
+    },
+    "guards": {
+      "semantics": ["One-way success/revert relation on baseline calls in paired worlds"],
+      "assumptions": ["execution", "analysis", "storage", "calldata", "caller", "external-state", "callbacks", "block-context", "gas", "outcomes", "proxy", "solver", "policy"],
+      "bounds": ["One post-upgrade call", "Modeled selectors, calldata and caller classes"]
+    },
+    "mutations": {
+      "semantics": ["Paired writes to selected baseline slots and fields"],
+      "assumptions": ["execution", "analysis", "storage", "calldata", "caller", "external-state", "callbacks", "delegatecall", "block-context", "gas", "outcomes", "proxy", "solver", "policy"],
+      "bounds": ["One post-upgrade call", "56 tracked words; mapping depth 2; fixed arrays at most 8 words"]
+    },
+    "values": {
+      "semantics": ["Post-call equality of selected asset observations"],
+      "assumptions": ["execution", "storage", "calldata", "caller", "external-state", "callbacks", "block-context", "gas", "outcomes", "token", "proxy", "solver", "policy"],
+      "bounds": ["One post-upgrade call", "ETH and selected getter or token observations"]
+    },
+    "capabilities": {
+      "semantics": ["New call shape can reach a tracked effect for a modeled caller class"],
+      "assumptions": ["execution", "storage", "calldata", "caller", "external-state", "callbacks", "block-context", "gas", "outcomes", "proxy", "solver", "policy"],
+      "bounds": ["One post-upgrade call", "Single inferred privilege and selected storage or asset targets"]
+    },
+    "upgrade": {
+      "semantics": ["Reachability of modeled ERC-1967 slot writes"],
+      "assumptions": ["execution", "storage", "transaction-order", "calldata", "caller", "external-state", "callbacks", "delegatecall", "block-context", "gas", "outcomes", "proxy", "solver", "policy"],
+      "bounds": ["One modeled transition; no quantified follow-on upgrade"]
+    },
+    "init": {
+      "semantics": ["Reachability of successful supplied initializer and tracked bare implementation effects"],
+      "assumptions": ["execution", "storage", "transaction-order", "calldata", "caller", "external-state", "callbacks", "block-context", "gas", "outcomes", "proxy", "solver"],
+      "bounds": ["One fixed initializer, then one modeled call", "Selected constructor model"]
+    },
+    "model": {
+      "semantics": ["Model construction and completeness"],
+      "assumptions": ["analysis", "storage", "calldata", "caller", "transaction-order"],
+      "bounds": ["Finite model domains declared in each report"]
+    },
+    "reentrancy": {
+      "semantics": ["Reachable invocation classification including static-frame write restrictions"],
+      "assumptions": ["analysis", "external-state", "callbacks", "delegatecall", "token"],
+      "bounds": ["Transitive linked artifacts; general nested callbacks are unresolved"]
+    },
+    "context": {
+      "semantics": ["Shared symbolic timestamp, number, chain ID, base fee, coinbase and post-Merge randomness"],
+      "assumptions": ["execution", "analysis", "block-context", "external-state", "gas", "hashing", "solver"],
+      "bounds": ["Six independently symbolic fields shared across both worlds for a single modeled call"]
+    },
+    "spec-harness": {
+      "semantics": ["Legacy JSON assertions and supplied Halmos harness checks"],
+      "assumptions": ["execution", "storage", "calldata", "caller", "external-state", "callbacks", "block-context", "gas", "outcomes", "proxy", "solver", "release"],
+      "bounds": ["Project-authored harness and checker settings"]
+    }
+  },
+  "mandatoryForUpgrade": ["layout", "opcodes", "guards", "mutations", "values", "capabilities", "upgrade", "init", "reentrancy", "context"]
+}

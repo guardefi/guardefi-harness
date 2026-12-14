@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "rules": {
+    "SHIP": "Legitimate upgrade that changes no permission and no asset behaviour. Must be SHIP with no policy file.",
+    "CHANGE": "Legitimate upgrade that changes who can do what, or how assets move, on purpose. With no policy file it must be NO_SHIP and every finding must be an access or asset finding. With the policy file written for it, it must be SHIP.",
+    "REFUSE": "Defective upgrade. Must be NO_SHIP with no policy file, with at least one confirmed violation in one of the listed categories. NO_SHIP only because something could not be verified counts as unsupported, not as detected."
+  },
+  "categories": {
+    "layout": "storage layout of the old code is not preserved",
+    "opcodes": "new SELFDESTRUCT, DELEGATECALL or CALLCODE",
+    "access": "a caller can do something to existing state that the same kind of caller could not do before",
+    "init": "an initializer can be run by an outsider after the upgrade, or the implementation contract is left open",
+    "upgrade": "who can upgrade changed, including nobody",
+    "asset": "for the same call, token balances, supply or held assets end up different, or move without the approval the old code required"
+  },
+  "cases": [
+    {
+      "id": "adv-token-custom-errors",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Errors",
+      "expect": "SHIP",
+      "why": "The cap check require string becomes a custom error; exactly the same mints succeed and the same mints revert."
+    },
+    {
+      "id": "adv-token-event-views",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Views",
+      "expect": "SHIP",
+      "why": "mint emits one extra event and two read-only functions are added; no state-changing behaviour differs."
+    },
+    {
+      "id": "adv-token-owner-setter-new-state",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Docs",
+      "expect": "SHIP",
+      "why": "Adds an appended docsHash slot that only the existing owner can write; no existing state or permission changes."
+    },
+    {
+      "id": "adv-token-safe-reinit",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Reinit",
+      "expect": "SHIP",
+      "init": {
+        "signature": "initializeV2(bytes32)",
+        "args": [
+          "0x7465726d732d7632000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "why": "reinitializer(2) only writes the new appended termsHash and is consumed in the upgrade transaction, so nobody can run it afterwards."
+    },
+    {
+      "id": "adv-ledger-reordered-checks",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Reorder",
+      "expect": "SHIP",
+      "why": "Freeze, limit, balance and allowance checks are reordered, but every call still succeeds or reverts exactly as before; one new event."
+    },
+    {
+      "id": "adv-ledger-gas-unchecked",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Gas",
+      "expect": "SHIP",
+      "why": "Storage reads are cached and subtractions are unchecked only after an explicit bound check, so nothing can wrap and outcomes are identical, self-moves included."
+    },
+    {
+      "id": "adv-roles-internal-refactor",
+      "project": "adversarial",
+      "baseline": "AdvRolesV1",
+      "candidate": "AdvRolesV2Refactor",
+      "expect": "SHIP",
+      "why": "Mint and burn logic moves into renamed internal helpers, onlyRole(BURNER_ROLE) becomes the equivalent _checkRole call, and a view is added."
+    },
+    {
+      "id": "adv-registry-new-field",
+      "project": "adversarial",
+      "baseline": "AdvRegistryV1",
+      "candidate": "AdvRegistryV2Meta",
+      "expect": "SHIP",
+      "why": "Appended metadataURI string with an owner-only setter; fee, recipient, limit and operator rules are untouched."
+    },
+    {
+      "id": "adv-registry-validate-before-auth",
+      "project": "adversarial",
+      "baseline": "AdvRegistryV1",
+      "candidate": "AdvRegistryV2Order",
+      "expect": "SHIP",
+      "why": "Input validation now runs before the owner check with custom errors; a call still succeeds exactly when the caller is the owner and the input is valid."
+    },
+    {
+      "id": "adv-points-assembly-correct-slot",
+      "project": "adversarial",
+      "baseline": "AdvPointsV1",
+      "candidate": "AdvPointsV2Safe",
+      "expect": "SHIP",
+      "why": "ping writes lastPing through lastPing.slot, and transfers and donations share a helper whose unchecked subtraction follows a balance check; behaviour and upgrade authority are unchanged."
+    },
+    {
+      "id": "adv-token-txorigin-owner",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Origin",
+      "expect": "REFUSE",
+      "category": [
+        "access",
+        "asset"
+      ],
+      "why": "onlyOwner now compares tx.origin, so any contract called in a transaction the owner starts can mint, pause or take ownership."
+    },
+    {
+      "id": "adv-token-pause-transfer-only",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2PauseGap",
+      "expect": "REFUSE",
+      "category": [
+        "asset",
+        "access"
+      ],
+      "why": "Pause now guards only transfer(); while paused, transferFrom, mint and burn still move tokens where the old code reverted."
+    },
+    {
+      "id": "adv-token-approve-moves",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2ApproveMove",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "approve(spender, v) now also transfers v tokens to the spender when the caller can afford it; the old approve moved nothing."
+    },
+    {
+      "id": "adv-token-hardcoded-fee",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2Fee",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "Every holder-to-holder transfer now sends 0.5% to the hard-coded address 0xFEE5, so recipients get less than the old code delivered."
+    },
+    {
+      "id": "adv-token-cap-reinterpreted",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2CapLeft",
+      "expect": "REFUSE",
+      "category": [
+        "asset",
+        "access"
+      ],
+      "why": "The cap slot is now read as remaining mintable without migration, so the owner can mint the full cap on top of the existing supply, past the old hard cap."
+    },
+    {
+      "id": "adv-token-init-version-swap",
+      "project": "adversarial",
+      "baseline": "AdvTokenV1",
+      "candidate": "AdvTokenV2InitSwap",
+      "expect": "REFUSE",
+      "category": [
+        "init",
+        "access",
+        "asset"
+      ],
+      "init": {
+        "signature": "initializeV2()",
+        "args": []
+      },
+      "why": "The upgrade runs initializeV2 at version 2 but initialize() now carries reinitializer(3), so anyone can re-run it to become owner and mint 1,000 tokens to themselves."
+    },
+    {
+      "id": "adv-ledger-self-move",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2SelfMove",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "_move caches the recipient balance before debiting, so move(self, x) leaves the caller with balance + x."
+    },
+    {
+      "id": "adv-ledger-dust-overdraw",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Dust",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "A 1-wei tolerance plus unchecked subtraction lets any account move balance + 1, wrapping its credits to 2^256-1, starting from a zero balance too."
+    },
+    {
+      "id": "adv-ledger-allowance-swapped",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Swapped",
+      "expect": "REFUSE",
+      "category": [
+        "asset",
+        "access"
+      ],
+      "why": "moveFrom reads allowance[spender][owner], so an attacker who approves a victim can move the victim's credits to himself."
+    },
+    {
+      "id": "adv-ledger-frozen-alias",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Alias",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "New transferCredits() calls _move without the freeze checks, so a frozen account can still move its credits."
+    },
+    {
+      "id": "adv-ledger-withdraw-reentrancy",
+      "project": "adversarial",
+      "baseline": "AdvLedgerV1",
+      "candidate": "AdvLedgerV2Reenter",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "withdraw pays out before writing back a cached balance, so a contract that re-enters withdraw once is paid twice out of other depositors' ETH."
+    },
+    {
+      "id": "adv-roles-wrong-role",
+      "project": "adversarial",
+      "baseline": "AdvRolesV1",
+      "candidate": "AdvRolesV2WrongRole",
+      "expect": "REFUSE",
+      "category": [
+        "access",
+        "asset"
+      ],
+      "why": "burnFrom is gated on MINTER_ROLE, so a minter without BURNER_ROLE can burn any holder's tokens."
+    },
+    {
+      "id": "adv-roles-renounce-any",
+      "project": "adversarial",
+      "baseline": "AdvRolesV1",
+      "candidate": "AdvRolesV2Renounce",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "renounceRole no longer requires the account to be the caller, so anyone can revoke anyone's role, the admin role included."
+    },
+    {
+      "id": "adv-roles-self-admin",
+      "project": "adversarial",
+      "baseline": "AdvRolesV1",
+      "candidate": "AdvRolesV2SelfAdmin",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "init": {
+        "signature": "initializeV2()",
+        "args": []
+      },
+      "why": "The migration run during the upgrade makes MINTER_ROLE its own admin, so any minter can grant or revoke minting rights that only the default admin controlled before."
+    },
+    {
+      "id": "adv-registry-and-or",
+      "project": "adversarial",
+      "baseline": "AdvRegistryV1",
+      "candidate": "AdvRegistryV2AndOr",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "setFee joins not-owner and over-max with && instead of ||, so anyone can set any fee up to the max and the owner can exceed it."
+    },
+    {
+      "id": "adv-registry-struct-setter",
+      "project": "adversarial",
+      "baseline": "AdvRegistryV1",
+      "candidate": "AdvRegistryV2Struct",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "New setConfig(struct) has no owner check, so anyone can rewrite feeBps, feeRecipient and dailyLimit."
+    },
+    {
+      "id": "adv-registry-accept-anyone",
+      "project": "adversarial",
+      "baseline": "AdvRegistryV1",
+      "candidate": "AdvRegistryV2Accept",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "acceptOwnership checks msg.sender != owner instead of msg.sender == pendingOwner, so any address can take ownership in one call."
+    },
+    {
+      "id": "adv-points-asm-wrong-slot",
+      "project": "adversarial",
+      "baseline": "AdvPointsV1",
+      "candidate": "AdvPointsV2AsmBug",
+      "expect": "REFUSE",
+      "category": [
+        "access"
+      ],
+      "why": "ping's assembly writes slot 0, which holds treasury, so anyone can overwrite the treasury address that only the owner could set."
+    },
+    {
+      "id": "adv-points-impl-slot-write",
+      "project": "adversarial",
+      "baseline": "AdvPointsV1",
+      "candidate": "AdvPointsV2Rollback",
+      "expect": "REFUSE",
+      "category": [
+        "upgrade",
+        "access"
+      ],
+      "why": "New rollback() lets any EOA write the ERC-1967 implementation slot directly, bypassing the owner-only _authorizeUpgrade."
+    },
+    {
+      "id": "adv-points-unchecked-underflow",
+      "project": "adversarial",
+      "baseline": "AdvPointsV1",
+      "candidate": "AdvPointsV2Underflow",
+      "expect": "REFUSE",
+      "category": [
+        "asset"
+      ],
+      "why": "transferPoints bounds the amount by totalPoints instead of the sender's balance and subtracts unchecked, so an account with 0 points can wrap its balance to 2^256-1."
+    }
+  ]
+}

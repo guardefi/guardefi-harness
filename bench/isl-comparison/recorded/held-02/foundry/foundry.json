@@ -1,0 +1,1 @@
+{"test/Checks.t.sol:NativeChecks":{"duration":"228µs 334ns","test_results":{"test_decimals()":{"status":"Failure","reason":"panic: assertion failed (0x01)","counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Unit":{"gas":90455}},"traces":[],"labeled_addresses":{},"duration":"85µs 959ns","breakpoints":{},"gas_snapshots":{}}},"warnings":[]}}

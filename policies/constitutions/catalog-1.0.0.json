@@ -1,0 +1,144 @@
+{
+  "schema": "guardefi.constitution-template-catalog.v1",
+  "templates": [
+    {
+      "id": "erc20",
+      "name": "ERC-20 supply and denomination",
+      "markers": [
+        "balanceOf(address)",
+        "transfer(address,uint256)"
+      ],
+      "assumptions": [
+        "Base units and supply ceiling are supplied by the reviewer.",
+        "The token exposes a fixed denomination and an intentionally capped supply."
+      ],
+      "rules": [
+        {
+          "package": "@isl/erc20-decimals",
+          "params": {
+            "expectedDecimals": "expectedDecimals"
+          }
+        },
+        {
+          "package": "@isl/erc20-supply-ceiling",
+          "params": {
+            "maximumSupply": "maximumSupply"
+          }
+        }
+      ],
+      "limits": [
+        "Uncapped tokens need a different policy.",
+        "These getter checks do not establish holder accounting, transfer behavior or mint authority."
+      ],
+      "fixture": [
+        "decimals = 6; totalSupply = 1000",
+        "decimals = 8; totalSupply = 1001"
+      ],
+      "version": "1.0.0",
+      "supported": "ABI profile v1, matched on the supplied artifact. Exact application deployment and upstream implementation versions require independent review.",
+      "obligations": [
+        "Compile every rule against the candidate ABI.",
+        "Verify invariant preservation and initialize the reviewed state independently."
+      ]
+    },
+    {
+      "id": "governor",
+      "name": "Governor voting delay",
+      "markers": [
+        "votingPeriod()",
+        "proposalThreshold()"
+      ],
+      "assumptions": [
+        "Clock units and delegate response window are explicitly reviewed."
+      ],
+      "limits": [
+        "Proposal lifecycle, vote counting and execution permissions require separate verification."
+      ],
+      "fixture": [
+        "votingDelay = 15",
+        "votingDelay = 14"
+      ],
+      "version": "1.0.0",
+      "supported": "ABI profile v1, matched on the supplied artifact. Exact application deployment and upstream implementation versions require independent review.",
+      "rules": [
+        {
+          "package": "@isl/governance-threshold",
+          "getter": "votingDelay",
+          "params": {
+            "minimum": "minimumVotingDelay"
+          }
+        }
+      ],
+      "obligations": [
+        "Compile every rule against the candidate ABI.",
+        "Verify invariant preservation and initialize the reviewed state independently."
+      ]
+    },
+    {
+      "id": "safe-treasury",
+      "name": "Multisig treasury signer threshold",
+      "markers": [
+        "getOwners()",
+        "nonce()"
+      ],
+      "assumptions": [
+        "The treasury uses an enumerated signer set and threshold-based approval."
+      ],
+      "limits": [
+        "Owners, modules, fallback handlers, guards and signer independence need Safe preflight."
+      ],
+      "fixture": [
+        "getThreshold = 2",
+        "getThreshold = 1"
+      ],
+      "version": "1.0.0",
+      "supported": "ABI profile v1, matched on the supplied artifact. Exact application deployment and upstream implementation versions require independent review.",
+      "rules": [
+        {
+          "package": "@isl/governance-threshold",
+          "getter": "getThreshold",
+          "params": {
+            "minimum": "minimumSigners"
+          }
+        }
+      ],
+      "obligations": [
+        "Compile every rule against the candidate ABI.",
+        "Verify invariant preservation and initialize the reviewed state independently."
+      ]
+    },
+    {
+      "id": "timelock",
+      "name": "Timelock minimum delay",
+      "markers": [
+        "schedule(address,uint256,bytes,bytes32,bytes32,uint256)",
+        "execute(address,uint256,bytes,bytes32,bytes32)"
+      ],
+      "assumptions": [
+        "The protocol uses delay measured by getMinDelay in seconds."
+      ],
+      "limits": [
+        "Scheduling bypasses, role separation and proposer cancellation require separate evidence."
+      ],
+      "fixture": [
+        "getMinDelay = 86400",
+        "getMinDelay = 86399"
+      ],
+      "version": "1.0.0",
+      "supported": "ABI profile v1, matched on the supplied artifact. Exact application deployment and upstream implementation versions require independent review.",
+      "rules": [
+        {
+          "package": "@isl/governance-threshold",
+          "getter": "getMinDelay",
+          "params": {
+            "minimum": "minimumDelay"
+          }
+        }
+      ],
+      "obligations": [
+        "Compile every rule against the candidate ABI.",
+        "Verify invariant preservation and initialize the reviewed state independently."
+      ]
+    }
+  ]
+}

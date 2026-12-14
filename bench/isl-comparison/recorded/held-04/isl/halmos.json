@@ -1,0 +1,24 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "test/Halmos.t.sol:BenchmarkHalmos": [
+            {
+                "name": "check_isl_1()",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.004180209012702107,
+                    0.004163292003795505,
+                    1.4208955690264702e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

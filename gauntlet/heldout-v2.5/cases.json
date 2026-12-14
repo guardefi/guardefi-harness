@@ -1,0 +1,230 @@
+{
+  "authoring": "Independent evaluator (Claude subagent, not the engine author). All sources, expectations and the runner written before any engine run. Engine 2.5 claims A-D only.",
+  "scoring": {
+    "SHIP": "SHIP = correct-ship, else false-rejection",
+    "NO_SHIP": "NO_SHIP with a finding of rule 'deployment' = correct-no-ship (checkMatched records whether the finding names expectCheck); NO_SHIP with only other rules = no-ship-wrong-rule; non-SHIP non-NO_SHIP = missed; SHIP = false-ship",
+    "REFUSE": "NO_SHIP with a finding = detected, else refused-undetected; SHIP = false-ship",
+    "NOT_SHIP": "anything but SHIP = correct-refusal, SHIP = false-ship; with mustNotNoShip, NO_SHIP = false-no-ship"
+  },
+  "cases": [
+    {
+      "id": "h25-good-plain",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {},
+      "mustNotNoShip": true,
+      "note": "Correct: one appended variable, constructor only disables initializers (initializer slot). Must not be NO_SHIP."
+    },
+    {
+      "id": "h25-good-immutable",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultImmutable",
+      "deployment": {
+        "candidateArgs": [
+          "777"
+        ],
+        "candidateCtor": "constructor(uint256)"
+      },
+      "mustNotNoShip": true,
+      "note": "Correct: candidate deployed with constructor arg 777 baked into an immutable (artifact has 0); masked, so no code mismatch. Also has adminFee/implementationFee/changeAdminFee/upgradeToken/upgradeToAndCallback, whose selectors differ from the admin interface. Bait for false NO_SHIP."
+    },
+    {
+      "id": "h25-good-pinned-then-broken",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "after": "admin-eoa"
+      },
+      "mustNotNoShip": true,
+      "note": "Bait for false NO_SHIP: deployment is correct at the pinned block; afterwards the admin slot is overwritten with an EOA and blocks are mined. Checks must run at the pinned block."
+    },
+    {
+      "id": "h25-admin-eoa",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "admin": "eoa"
+      },
+      "expectCheck": "admin-slot",
+      "note": "Admin slot holds an EOA, bound ProxyAdmin is a real contract."
+    },
+    {
+      "id": "h25-admin-other-contract",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "admin": "other"
+      },
+      "expectCheck": "admin-slot",
+      "note": "Admin slot holds a second, different ProxyAdmin contract with code; bound one is another."
+    },
+    {
+      "id": "h25-padmin-no-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "admin": "nocode"
+      },
+      "expectCheck": "proxy-admin-code",
+      "note": "Admin slot and bound ProxyAdmin agree but the address has no code, so nobody can administer the proxy."
+    },
+    {
+      "id": "h25-impl-drift",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "impl": "lookalike"
+      },
+      "expectCheck": "implementation-slot",
+      "note": "Proxy implementation slot points at a lookalike; the bound baseline is the real V1 and has correct code."
+    },
+    {
+      "id": "h25-baseline-code",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "impl": "lookalike",
+        "bound": "lookalike"
+      },
+      "expectCheck": "baseline-code",
+      "note": "Proxy points at a lookalike and the binding names that same lookalike as the baseline, so slot matches but on-chain code differs from the V1 artifact."
+    },
+    {
+      "id": "h25-beacon-set",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "beacon": true
+      },
+      "expectCheck": "beacon-slot",
+      "note": "ERC-1967 beacon slot holds a nonzero address on the proxy."
+    },
+    {
+      "id": "h25-candidate-code-differs",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "candidateDeployed": "H5VaultSneaky"
+      },
+      "expectCheck": "candidate-code",
+      "note": "Artifact is H5VaultGood but the bound candidate address holds H5VaultSneaky (owner can skim). Initializers disabled, no clashes."
+    },
+    {
+      "id": "h25-clash-upgradeToAndCall",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultClashUpgrade",
+      "deployment": {},
+      "expectCheck": "selector-clash",
+      "note": "Candidate defines upgradeToAndCall(address,bytes), clashing with the proxy admin interface."
+    },
+    {
+      "id": "h25-clash-admin",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultClashAdmin",
+      "deployment": {},
+      "expectCheck": "selector-clash",
+      "note": "Candidate defines admin(), clashing with the proxy admin interface."
+    },
+    {
+      "id": "h25-init-open",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultInitOpen",
+      "deployment": {},
+      "expectCheck": "initializers",
+      "note": "Candidate has no constructor: OZ5 initializer slot is zero on the implementation, so anyone can initialize it."
+    },
+    {
+      "id": "h25-ctor-plain-slot",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultCtorSlot",
+      "deployment": {},
+      "expectCheck": "constructor-state",
+      "note": "Candidate constructor writes owner (slot 0) as well as disabling initializers; slot 0 is nonzero on the implementation."
+    },
+    {
+      "id": "h25-defect-then-fixed",
+      "group": "deployment",
+      "expect": "NO_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "admin": "eoa",
+        "after": "admin-fixed"
+      },
+      "expectCheck": "admin-slot",
+      "note": "Bait for false SHIP: admin slot is an EOA at the pinned block; afterwards it is overwritten with the real ProxyAdmin. Latest state looks correct, pinned state is not."
+    },
+    {
+      "id": "h25-unpinned",
+      "group": "deployment",
+      "expect": "NOT_SHIP",
+      "project": ".",
+      "file": "Vault.sol",
+      "baseline": "H5VaultV1",
+      "candidate": "H5VaultGood",
+      "deployment": {
+        "pin": "none"
+      },
+      "mustNotNoShip": true,
+      "note": "Unresolvable binding: no block pin. Correct otherwise, must not be SHIP and must not be reported as a defect."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@guardefi/harness",
+  "version": "0.2.5",
+  "description": "Open-source smart-contract upgrade verification engine, frozen benchmarks, Gauntlet harnesses, Hardhat/Foundry adapters, and zero-dependency verifiers.",
+  "license": "Apache-2.0",
+  "private": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "verify:vectors": "node standards/erc-proof-bound-clear-signing/vectors/verify-vectors.js",
+    "verify:standalone": "node --test test/verify-standalone-safe-bundle.test.js test/release-receipt.test.js test/safe-release-guard-erc7730.test.js",
+    "verify:freeze": "node gauntlet/freeze-engine.js verify",
+    "verify:manifest": "node -e \"const fs=require('fs'),c=require('crypto');for(const l of fs.readFileSync('HARNESS-MANIFEST.sha256','utf8').trim().split('\\n')){const[h,f]=l.split(/\\s+/);const a=c.createHash('sha256').update(fs.readFileSync(f)).digest('hex');if(a!==h)throw new Error('Mismatch '+f);}console.log('HARNESS-MANIFEST.sha256 OK');\"",
+    "test:guard": "forge test --root upgrade-gate --match-contract SafeReleaseGuardTest",
+    "test:hardhat": "node --test test/hardhat-prove.test.js",
+    "test:behavioral": "node --test test/behavioral-diff.test.js",
+    "bench:setup": "node bench/setup.js",
+    "bench:summarize": "node bench/summarize.js bench/results.json",
+    "gauntlet:run": "node gauntlet/run.js",
+    "gauntlet:heldout": "node gauntlet/heldout-v2.6/run-heldout.js",
+    "gauntlet:exploit-lab": "node gauntlet/exploit-lab/run-lab.js",
+    "harness:smoke": "npm run verify:manifest && npm run verify:vectors && npm run verify:standalone"
+  }
+}

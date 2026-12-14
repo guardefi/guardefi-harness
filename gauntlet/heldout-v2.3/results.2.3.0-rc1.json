@@ -1,0 +1,315 @@
+{
+  "engineVersion": "GuardeFi-PRA-2.3.0-rc1",
+  "engineDigest": "782c62e7a2cf58cf2c93a6b5b035754fa55493866699bf712e6021958bb476dd",
+  "authoring": "Written by the agent that ported the 2.3 behavior verifier, after porting and before any held-out run. Not independent.",
+  "metrics": {
+    "any-state": {
+      "cases": 13,
+      "correct": 13,
+      "falsePasses": 0,
+      "falseViolations": 0,
+      "conservativeUnresolved": 0,
+      "missedUnresolved": 0,
+      "errors": 0,
+      "totalMs": 35103
+    },
+    "full": {
+      "cases": 13,
+      "correct": 13,
+      "falsePasses": 0,
+      "falseViolations": 0,
+      "conservativeUnresolved": 0,
+      "missedUnresolved": 0,
+      "errors": 0,
+      "totalMs": 38549
+    }
+  },
+  "rows": [
+    {
+      "mode": "any-state",
+      "id": "h23-correct",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "BOUNDED",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 3475,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame; deployed-state availability not checked (no adapter)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-refactor-cached",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "BOUNDED",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 3219,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame; deployed-state availability not checked (no adapter)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-event",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "BOUNDED",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 3037,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame; deployed-state availability not checked (no adapter)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-no-pause-check",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3410,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-fee-reset",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 2894,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_1 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-fee-sink-swap",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3157,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_2 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-skim-to-sink",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3581,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1, frame check_frame_1_4 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-assets-not-reduced",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3220,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-large-takeover",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3260,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_0 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-drain-pauses",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 4196,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_2 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-asm-write",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 510,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: src/FeeVault.sol has inline assembly using sstore."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-external-call",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 452,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: runtime reaches CALL runtime reaches GAS."
+    },
+    {
+      "mode": "any-state",
+      "id": "h23-delegatecall",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 692,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: runtime reaches ADDRESS runtime reaches DELEGATECALL runtime reaches GAS."
+    },
+    {
+      "mode": "full",
+      "id": "h23-correct",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "PROVEN",
+      "decision": "SHIP",
+      "result": "correct",
+      "ms": 4336,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame."
+    },
+    {
+      "mode": "full",
+      "id": "h23-refactor-cached",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "PROVEN",
+      "decision": "SHIP",
+      "result": "correct",
+      "ms": 3651,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame."
+    },
+    {
+      "mode": "full",
+      "id": "h23-event",
+      "expect": "SATISFIED",
+      "outcome": "satisfied",
+      "epistemic": "PROVEN",
+      "decision": "SHIP",
+      "result": "correct",
+      "ms": 3768,
+      "detail": "Candidate satisfies ISL behavior FeeVault.withdraw, including the storage frame."
+    },
+    {
+      "mode": "full",
+      "id": "h23-no-pause-check",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3787,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-fee-reset",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3546,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_1 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-fee-sink-swap",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3362,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_2 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-skim-to-sink",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3706,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1, frame check_frame_1_4 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-assets-not-reduced",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 4111,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: safety check_safety_1, example check_example_1, example test_example_1 (start state deployed)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-large-takeover",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3300,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_0 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-drain-pauses",
+      "expect": "VIOLATED",
+      "outcome": "violated",
+      "epistemic": "PROVEN",
+      "decision": "NO_SHIP",
+      "result": "correct",
+      "ms": 3463,
+      "detail": "Candidate violates ISL behavior FeeVault.withdraw: frame check_frame_1_2 (start state any, which may be unreachable)."
+    },
+    {
+      "mode": "full",
+      "id": "h23-asm-write",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 642,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: src/FeeVault.sol has inline assembly using sstore."
+    },
+    {
+      "mode": "full",
+      "id": "h23-external-call",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 451,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: runtime reaches CALL runtime reaches GAS."
+    },
+    {
+      "mode": "full",
+      "id": "h23-delegatecall",
+      "expect": "UNSUPPORTED",
+      "outcome": "unresolved",
+      "epistemic": "UNKNOWN",
+      "decision": "REVIEW",
+      "result": "correct",
+      "ms": 426,
+      "detail": "ISL behavior FeeVault.withdraw is UNSUPPORTED: runtime reaches ADDRESS runtime reaches DELEGATECALL runtime reaches GAS."
+    }
+  ]
+}

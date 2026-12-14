@@ -1,0 +1,397 @@
+{
+  "schema": "guardefi.isl-comparison-observations.v1",
+  "recordedAt": "2026-11-24T23:43:02.846Z",
+  "registrationSha256": "8bf10f807d3b25eb071ec3dbaf2331a0d7c312b999a1530585cc9528f505f0de",
+  "versions": {
+    "forge": "forge Version: 1.7.1",
+    "halmos": "halmos 0.3.3",
+    "certoraRun": null
+  },
+  "setupMs": 888,
+  "rows": [
+    {
+      "caseId": "held-01",
+      "arm": "foundry",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 450,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "satisfied",
+          "ms": 448,
+          "code": 0,
+          "evidenceSha256": "be1367797c8bd5a9f894bddd0da2759956792fe2fd68242f68200518f4893d41"
+        }
+      ]
+    },
+    {
+      "caseId": "held-01",
+      "arm": "foundry-halmos",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 841,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "satisfied",
+          "ms": 200,
+          "code": 0,
+          "evidenceSha256": "30923ed713155c1a9c8b7ba2928beb68fcc0d5ed89b996af9427810a586ce7a3"
+        },
+        {
+          "engine": "halmos",
+          "contract": "NativeChecks",
+          "check": "check_decimals",
+          "verdict": "satisfied",
+          "ms": 640,
+          "code": 0,
+          "evidenceSha256": "da5de7e3e92e48d73d343ecdae7c4b6567f83a0051b1716ab60bfdb4620c13a6"
+        }
+      ]
+    },
+    {
+      "caseId": "held-01",
+      "arm": "cvl",
+      "verdict": "inconclusive",
+      "reason": "Certora/CVL executable unavailable",
+      "wallMs": null,
+      "observations": []
+    },
+    {
+      "caseId": "held-01",
+      "arm": "isl",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 663,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "BenchmarkFoundry",
+          "check": "test_isl_1",
+          "verdict": "satisfied",
+          "ms": 152,
+          "code": 0,
+          "evidenceSha256": "9d7ed7d1c5f50a7a0ee85fe73beeba6b9d66c4d1d9157094b59e1cd50812e8f2"
+        },
+        {
+          "engine": "halmos",
+          "contract": "BenchmarkHalmos",
+          "check": "check_isl_1",
+          "verdict": "satisfied",
+          "ms": 452,
+          "code": 0,
+          "evidenceSha256": "c3adaf16e090b4dff0120ddad9f66403619a4f99c9fbf771ef5a0e1ec9caa91d"
+        }
+      ],
+      "compile": {
+        "compiler": "guardefi.isl-evm-getters.v1",
+        "sourceSha256": "57466a5769f029a74420b9cffc149a8c93808d5db37ad2790c9fcece942f738d",
+        "artifacts": [
+          {
+            "target": "foundry",
+            "file": "GuardefiFoundry.sol",
+            "sha256": "0e2c0d47748b3c026c7cc05f6a3083fbf635ca975e37f0141ca7fd708f3c63e4"
+          },
+          {
+            "target": "halmos",
+            "file": "GuardefiHalmos.sol",
+            "sha256": "684b288ce57d43f6a8d5a45349958f99341bfa067e67fbdc2a9bf06ed205bcf3"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "held-02",
+      "arm": "foundry-halmos",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 814,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "violated",
+          "ms": 167,
+          "code": 1,
+          "evidenceSha256": "59bf10d0169cd412d22126c06e2fde2a37ed9eab01b6b1a6aa3539a8fdde50ac"
+        },
+        {
+          "engine": "halmos",
+          "contract": "NativeChecks",
+          "check": "check_decimals",
+          "verdict": "violated",
+          "ms": 646,
+          "code": 1,
+          "evidenceSha256": "f86f16a578e8511b8cbd6b27b9633add0d027da3a9f1671f94451fd0703b334e"
+        }
+      ]
+    },
+    {
+      "caseId": "held-02",
+      "arm": "cvl",
+      "verdict": "inconclusive",
+      "reason": "Certora/CVL executable unavailable",
+      "wallMs": null,
+      "observations": []
+    },
+    {
+      "caseId": "held-02",
+      "arm": "isl",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 889,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "BenchmarkFoundry",
+          "check": "test_isl_1",
+          "verdict": "violated",
+          "ms": 208,
+          "code": 1,
+          "evidenceSha256": "6d3c663375c5431f4d01e2f11b43f6a47e1b325a0edafd3332443375c0f66a36"
+        },
+        {
+          "engine": "halmos",
+          "contract": "BenchmarkHalmos",
+          "check": "check_isl_1",
+          "verdict": "violated",
+          "ms": 652,
+          "code": 1,
+          "evidenceSha256": "0c3352be67d6159baf3e2bd9f3136ce3901f28691f96666c8fa89aa0de9959e3"
+        }
+      ],
+      "compile": {
+        "compiler": "guardefi.isl-evm-getters.v1",
+        "sourceSha256": "57466a5769f029a74420b9cffc149a8c93808d5db37ad2790c9fcece942f738d",
+        "artifacts": [
+          {
+            "target": "foundry",
+            "file": "GuardefiFoundry.sol",
+            "sha256": "0e2c0d47748b3c026c7cc05f6a3083fbf635ca975e37f0141ca7fd708f3c63e4"
+          },
+          {
+            "target": "halmos",
+            "file": "GuardefiHalmos.sol",
+            "sha256": "684b288ce57d43f6a8d5a45349958f99341bfa067e67fbdc2a9bf06ed205bcf3"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "held-02",
+      "arm": "foundry",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 185,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "violated",
+          "ms": 184,
+          "code": 1,
+          "evidenceSha256": "e19af410b78b86bd21b406e105b5e3215a5fabc826592932bf44e9d5e96529bb"
+        }
+      ]
+    },
+    {
+      "caseId": "held-03",
+      "arm": "cvl",
+      "verdict": "inconclusive",
+      "reason": "Certora/CVL executable unavailable",
+      "wallMs": null,
+      "observations": []
+    },
+    {
+      "caseId": "held-03",
+      "arm": "isl",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 874,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "BenchmarkFoundry",
+          "check": "test_isl_1",
+          "verdict": "violated",
+          "ms": 160,
+          "code": 1,
+          "evidenceSha256": "06a7687f3d1108ff0595ed8f6f20181db7ba812a6a69e8301ad5a2eca7d07584"
+        },
+        {
+          "engine": "halmos",
+          "contract": "BenchmarkHalmos",
+          "check": "check_isl_1",
+          "verdict": "violated",
+          "ms": 671,
+          "code": 1,
+          "evidenceSha256": "75f656752c8ebbfeb9c0c43be2a85f2d3b43720537defde7779586a0343c1372"
+        }
+      ],
+      "compile": {
+        "compiler": "guardefi.isl-evm-getters.v1",
+        "sourceSha256": "57466a5769f029a74420b9cffc149a8c93808d5db37ad2790c9fcece942f738d",
+        "artifacts": [
+          {
+            "target": "foundry",
+            "file": "GuardefiFoundry.sol",
+            "sha256": "0e2c0d47748b3c026c7cc05f6a3083fbf635ca975e37f0141ca7fd708f3c63e4"
+          },
+          {
+            "target": "halmos",
+            "file": "GuardefiHalmos.sol",
+            "sha256": "684b288ce57d43f6a8d5a45349958f99341bfa067e67fbdc2a9bf06ed205bcf3"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "held-03",
+      "arm": "foundry",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 112,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "violated",
+          "ms": 111,
+          "code": 1,
+          "evidenceSha256": "646d0a92729ce4fbd2822d3a75b74f8cbdff84f287f0549459ff5af0457c100e"
+        }
+      ]
+    },
+    {
+      "caseId": "held-03",
+      "arm": "foundry-halmos",
+      "verdict": "violated",
+      "reason": null,
+      "wallMs": 814,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "violated",
+          "ms": 133,
+          "code": 1,
+          "evidenceSha256": "d71ecf103f268174df44f26b518cc1bbb30beface7b5efed01a5e4cbc5798923"
+        },
+        {
+          "engine": "halmos",
+          "contract": "NativeChecks",
+          "check": "check_decimals",
+          "verdict": "violated",
+          "ms": 680,
+          "code": 1,
+          "evidenceSha256": "607f9a8f68d73dfaeb7b16c5aa88064cdece19ab05cfbf226ddb4119cb0953d2"
+        }
+      ]
+    },
+    {
+      "caseId": "held-04",
+      "arm": "isl",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 733,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "BenchmarkFoundry",
+          "check": "test_isl_1",
+          "verdict": "satisfied",
+          "ms": 135,
+          "code": 0,
+          "evidenceSha256": "85f8bf81f7bb359e00c93e2a7a1282ce8b8ffa4032c509ed62d0461b4d13f134"
+        },
+        {
+          "engine": "halmos",
+          "contract": "BenchmarkHalmos",
+          "check": "check_isl_1",
+          "verdict": "satisfied",
+          "ms": 564,
+          "code": 0,
+          "evidenceSha256": "264dcd83ece42de49a75fa307eccd5d3ff4c6d6d8bb384c16d7dceb8b93e31bb"
+        }
+      ],
+      "compile": {
+        "compiler": "guardefi.isl-evm-getters.v1",
+        "sourceSha256": "57466a5769f029a74420b9cffc149a8c93808d5db37ad2790c9fcece942f738d",
+        "artifacts": [
+          {
+            "target": "foundry",
+            "file": "GuardefiFoundry.sol",
+            "sha256": "0e2c0d47748b3c026c7cc05f6a3083fbf635ca975e37f0141ca7fd708f3c63e4"
+          },
+          {
+            "target": "halmos",
+            "file": "GuardefiHalmos.sol",
+            "sha256": "684b288ce57d43f6a8d5a45349958f99341bfa067e67fbdc2a9bf06ed205bcf3"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "held-04",
+      "arm": "foundry",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 228,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "satisfied",
+          "ms": 227,
+          "code": 0,
+          "evidenceSha256": "0f6f9d8e3d6c302dcad000153fe426f765676251435f30b071fb8edbfd48acc7"
+        }
+      ]
+    },
+    {
+      "caseId": "held-04",
+      "arm": "foundry-halmos",
+      "verdict": "satisfied",
+      "reason": null,
+      "wallMs": 767,
+      "observations": [
+        {
+          "engine": "foundry",
+          "contract": "NativeChecks",
+          "check": "test_decimals",
+          "verdict": "satisfied",
+          "ms": 217,
+          "code": 0,
+          "evidenceSha256": "e874645b5a22b65685d100c9b79fdc6de23d7069b4098f972a5d5bf0250b6210"
+        },
+        {
+          "engine": "halmos",
+          "contract": "NativeChecks",
+          "check": "check_decimals",
+          "verdict": "satisfied",
+          "ms": 549,
+          "code": 0,
+          "evidenceSha256": "e990b03135b1f9dfae2c79a2aa2e4daa378921869aa7b7ea21e6da0bbd458754"
+        }
+      ]
+    },
+    {
+      "caseId": "held-04",
+      "arm": "cvl",
+      "verdict": "inconclusive",
+      "reason": "Certora/CVL executable unavailable",
+      "wallMs": null,
+      "observations": []
+    }
+  ]
+}

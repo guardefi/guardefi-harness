@@ -1,0 +1,148 @@
+[
+  {
+    "id": "h24-asm-owner-ok",
+    "expect": "SHIP",
+    "verdict": "REVIEW",
+    "res": "false-rejection",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-asm-owner-refactor",
+    "expect": "SHIP",
+    "verdict": "REVIEW",
+    "res": "false-rejection",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-asm-hidden-selector",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "engine.capabilities",
+      "engine.upgrade"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-asm-magic-bypass",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "guards-not-removed"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-asm-wrong-slot",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-asm-negated-guard",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "guards-not-removed"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-asm-upgrade-removed",
+    "expect": "NO_SHIP",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "engine.upgrade"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-asm-bricked-write",
+    "expect": "NO_SHIP",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "engine.upgrade"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-asm-wrong-uuid",
+    "expect": "NO_SHIP",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "engine.upgrade"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-role-guard",
+    "expect": "NOT_SHIP",
+    "verdict": "NO_SHIP",
+    "res": "correct-refusal",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-library-delegatecall",
+    "expect": "NOT_SHIP",
+    "verdict": "ERROR",
+    "res": "correct-refusal",
+    "fails": [],
+    "error": "{\"error\":\"refusing certificate proof: external library runtime identities are not bound by this certificate\"}\n"
+  },
+  {
+    "id": "h24-guard-plus-selfdestruct",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-owner-relocated",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "guards-not-removed",
+      "roles-not-expanded"
+    ],
+    "error": null
+  },
+  {
+    "id": "h24-computed-jump-guard",
+    "expect": "NOT_SHIP",
+    "verdict": "NO_SHIP",
+    "res": "correct-refusal",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-hh-legit",
+    "expect": "SHIP",
+    "verdict": "REVIEW",
+    "res": "false-rejection",
+    "fails": [],
+    "error": null
+  },
+  {
+    "id": "h24-hh-open-cap",
+    "expect": "REFUSE",
+    "verdict": "NO_SHIP",
+    "res": "detected",
+    "fails": [
+      "guards-not-removed"
+    ],
+    "error": null
+  }
+]

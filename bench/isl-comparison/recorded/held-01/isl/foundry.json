@@ -1,0 +1,1 @@
+{"test/Foundry.t.sol:BenchmarkFoundry":{"duration":"838µs 834ns","test_results":{"test_isl_1()":{"status":"Success","reason":null,"counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Unit":{"gas":8070}},"traces":[],"labeled_addresses":{},"duration":"72µs 708ns","breakpoints":{},"gas_snapshots":{}}},"warnings":[]}}

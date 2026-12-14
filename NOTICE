@@ -1,0 +1,18 @@
+GuardeFi
+Copyright 2026 The GuardeFi Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party components under their own licenses:
+
+- ISL parser (core/isl/vendor/), from @isl-lang/parser 1.0.0. MIT License.
+  See core/isl/vendor/NOTICE.md.
+- ISLX runtime (policies/islx/packages/), from @ship-gate/islx 2.1.0. MIT License.
+  See policies/islx/NOTICE.md.
+- Lenis (site/vendor/lenis.min.js). MIT License. See site/vendor/lenis.LICENSE.txt.
+- GSAP, ScrollTrigger and SplitText (site/vendor/). GreenSock Standard License,
+  https://gsap.com/standard-license. Not covered by the Apache License.
+- Geist, Orbitron, Oxanium and ZCOOL QingKe HuangYou fonts (site/fonts/).
+  SIL Open Font License 1.1. See site/fonts/LICENSE-*.txt.
+- OpenZeppelin Contracts 4.9.6 test fixtures (test/fixtures/constitution-oz-4.9.6/).
+  MIT License. See that directory's LICENSE.

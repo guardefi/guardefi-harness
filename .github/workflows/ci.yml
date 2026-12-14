@@ -1,0 +1,29 @@
+name: GuardeFi Open-Source Harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke-and-verifiers:
+    name: Manifest, Clear-Signing Vectors & Standalone Verifiers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - name: Run harness smoke checks
+        run: npm run harness:smoke
+
+  foundry-guard-suite:
+    name: SafeReleaseGuard Foundry Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+      - name: Run SafeReleaseGuard Foundry tests
+        run: npm run test:guard
