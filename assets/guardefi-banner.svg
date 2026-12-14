@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" fill="none" role="img" aria-label="GuardeFi — Smart contract security before and after launch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050b0a"/>
+      <stop offset="55%" stop-color="#071311"/>
+      <stop offset="100%" stop-color="#040909"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(155 165) rotate(20) scale(290 230)">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07100f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 155) scale(280 210)">
+      <stop offset="0%" stop-color="#a6f0cc" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#07100f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="100" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#d7f7e7"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="topRule" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a6f0cc" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#a6f0cc" stop-opacity="0.5"/>
+      <stop offset="72%" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#a6f0cc" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frameClip">
+      <rect x="0.5" y="0.5" width="1279" height="339" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <rect width="1280" height="340" fill="url(#bg)"/>
+    <rect width="1280" height="340" fill="url(#grid)"/>
+    <rect width="1280" height="340" fill="url(#glowLeft)"/>
+    <rect width="1280" height="340" fill="url(#glowRight)"/>
+    <rect x="0" y="0" width="1280" height="2" fill="url(#topRule)"/>
+
+    <g stroke="#a6f0cc" stroke-opacity="0.28" stroke-width="1">
+      <path d="M24 24 H38 M24 24 V38"/>
+      <path d="M1256 24 H1242 M1256 24 V38"/>
+      <path d="M24 316 H38 M24 316 V302"/>
+      <path d="M1256 316 H1242 M1256 316 V302"/>
+    </g>
+
+    <g transform="translate(64 62)">
+      <rect x="0" y="0" width="176" height="216" rx="22" fill="#091614" stroke="#a6f0cc" stroke-opacity="0.22" stroke-width="1.2"/>
+      <rect x="10" y="10" width="156" height="196" rx="14" fill="#060f0d" stroke="#10b981" stroke-opacity="0.14" stroke-width="1"/>
+      <g transform="translate(33 34) scale(1.10)">
+        <path fill="url(#shieldGrad)" d="M2.0,28.88L2.17,42.45L3.19,42.28L2.17,43.3L2.0,51.95L2.85,65.18L5.22,74.85L8.11,81.8L12.69,89.94L18.79,98.08L34.82,114.79L39.06,118.86L40.33,118.78L39.99,119.63L49.92,129.72L76.46,103.17L86.3,90.79L89.86,84.86L93.25,77.39L95.63,70.1L97.66,59.58L46.78,59.58L46.86,73.41L52.8,65.27L90.88,65.35L87.31,77.56L81.55,88.59L72.73,99.1L54.75,115.22L54.75,105.04L81.04,83.67L81.38,70.78L55.17,70.69L51.7,74.34L76.63,74.51L76.63,81.8L49.83,102.66L49.75,119.88L44.91,114.71L45.25,99.44L22.52,82.48L22.86,75.19L19.13,75.19L19.13,84.69L40.5,101.31L40.5,110.98L27.1,99.1L15.4,84.86L15.57,69.93L22.01,69.76L22.01,44.15L47.96,28.88L47.96,15.48L27.53,27.95L10.99,36.69L10.99,60.43L14.47,60.35L14.72,39.06L44.23,22.44L43.98,26.76L18.11,41.94L18.28,65.69L11.84,65.86L11.92,77.14L9.46,71.63L7.43,62.47L7.09,32.45L26.34,23.37L50.08,8.61L62.13,16.93L71.8,22.69L92.74,32.28L92.49,53.9L97.66,53.48L98.0,28.88L83.67,23.03L71.8,16.93L61.96,10.82L50.08,2.0L35.5,12.35L25.32,18.45L13.28,24.39Z M25.75,46.52L26.25,56.53L25.75,79.26L27.36,79.34L49.92,96.47L72.56,78.75L66.03,78.66L50.76,89.18L33.55,75.36L33.21,49.24L50.76,37.96L69.42,47.29L87.74,47.29L87.91,35.92L71.46,28.12L57.55,20.32L57.12,15.31L53.48,12.69L53.05,27.53L57.04,29.14L57.12,24.98L69.42,31.34L83.84,38.3L83.41,42.96L76.37,43.05L51.1,30.49Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(278 68)">
+      <rect x="0" y="0" width="340" height="26" rx="13" fill="#0c201c" stroke="#a6f0cc" stroke-opacity="0.24" stroke-width="1"/>
+      <circle cx="16" cy="13" r="4" fill="#10b981"/>
+      <text x="29" y="17" fill="#a6f0cc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">PROOF-GATED EVM SECURITY · CLI + MCP</text>
+
+      <text x="0" y="88" fill="#f4f7f5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2.4">Guarde<tspan fill="#a6f0cc">Fi</tspan></text>
+      <text x="0" y="124" fill="#d7e4de" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="-0.4">Smart contract security before and after launch.</text>
+      <text x="0" y="154" fill="#8ca39a" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Storage collisions · Halmos symbolic proofs · Safe Anvil fork-proofs · 12-tool MCP server</text>
+
+      <g transform="translate(0 176)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle">
+        <rect x="0" y="0" width="144" height="28" rx="7" fill="#0b1a17" stroke="#a6f0cc" stroke-opacity="0.2"/>
+        <text x="72" y="18" fill="#e4eee8">FOUNDRY + HARDHAT</text>
+
+        <rect x="154" y="0" width="114" height="28" rx="7" fill="#0b1a17" stroke="#a6f0cc" stroke-opacity="0.2"/>
+        <text x="211" y="18" fill="#e4eee8">HALMOS + Z3</text>
+
+        <rect x="278" y="0" width="132" height="28" rx="7" fill="#0b1a17" stroke="#a6f0cc" stroke-opacity="0.2"/>
+        <text x="344" y="18" fill="#e4eee8">SAFE FORK-PROOF</text>
+
+        <rect x="420" y="0" width="124" height="28" rx="7" fill="#0c261f" stroke="#10b981" stroke-opacity="0.5"/>
+        <text x="482" y="18" fill="#a6f0cc">READ-ONLY MCP</text>
+      </g>
+    </g>
+
+    <g transform="translate(888 54)">
+      <rect x="0" y="0" width="332" height="232" rx="14" fill="#091513" stroke="#a6f0cc" stroke-opacity="0.2" stroke-width="1"/>
+      <rect x="0" y="0" width="332" height="34" rx="14" fill="#0d1e1b"/>
+      <rect x="0" y="20" width="332" height="14" fill="#0d1e1b"/>
+      <line x1="0" y1="34" x2="332" y2="34" stroke="#a6f0cc" stroke-opacity="0.14"/>
+      <circle cx="18" cy="17" r="4" fill="#ef4444" fill-opacity="0.7"/>
+      <circle cx="32" cy="17" r="4" fill="#f59e0b" fill-opacity="0.7"/>
+      <circle cx="46" cy="17" r="4" fill="#10b981" fill-opacity="0.8"/>
+      <text x="64" y="21" fill="#8ca39a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">guardefi check · pre-sign gate</text>
+
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+        <text x="18" y="60" fill="#6ee7b7">$</text>
+        <text x="30" y="60" fill="#e4eee8">npx -y @guardefi/cli mcp</text>
+
+        <line x1="18" y1="74" x2="314" y2="74" stroke="#a6f0cc" stroke-opacity="0.1"/>
+
+        <text x="18" y="96" fill="#8ca39a">STORAGE DIFF</text>
+        <rect x="216" y="83" width="98" height="18" rx="4" fill="#0c2a21" stroke="#10b981" stroke-opacity="0.45"/>
+        <text x="265" y="96" text-anchor="middle" fill="#a6f0cc" font-size="10.5" font-weight="700">PROVEN</text>
+
+        <text x="18" y="124" fill="#8ca39a">HALMOS ISL</text>
+        <rect x="216" y="111" width="98" height="18" rx="4" fill="#231c0b" stroke="#f59e0b" stroke-opacity="0.45"/>
+        <text x="265" y="124" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">BOUNDED</text>
+
+        <text x="18" y="152" fill="#8ca39a">HUNTER2 DIFF</text>
+        <rect x="216" y="139" width="98" height="18" rx="4" fill="#0d1e2b" stroke="#38bdf8" stroke-opacity="0.45"/>
+        <text x="265" y="152" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">OBSERVED</text>
+
+        <line x1="18" y1="170" x2="314" y2="170" stroke="#a6f0cc" stroke-opacity="0.1"/>
+
+        <text x="18" y="194" fill="#8ca39a">SAFE GATE</text>
+        <text x="18" y="214" fill="#647d73" font-size="10.5">guardefi.net · zero fake scores</text>
+        <rect x="216" y="182" width="98" height="24" rx="6" fill="#2d0f13" stroke="#ef4444" stroke-opacity="0.55"/>
+        <text x="265" y="198" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">NO_SHIP</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="339" rx="18" stroke="#a6f0cc" stroke-opacity="0.18"/>
+</svg>
